@@ -1,0 +1,33 @@
+21-Jan-22 09:16 PM                                                      Page 1
+                         MPL$DATA:[MPL.TKB.FIELDS]TEST
+
+                                 TEST DSC LIST
+
+Fld  Location   Len Explanation                    Field Name      Flags   DP
+     Prompt Text       Edit Mask                        Code Prefix
+-----------------------------------------------------------------------------
+  1)    1,5       5 Key                            .KEY           ( NITK )  0
+     <Explanation>     <No mask>                        <No prefix>  Key 0
+
+  2)    6,25     20 Text                           .TEXT          (U IT  )
+     <Explanation>     <No mask>                        <No prefix>
+
+  3)   36,37      2 Code                           .CODE          (U IT  )
+     <Explanation>     <No mask>                        <No prefix>
+
+  4)  Path 1     20 Description                    .CODE_DESC     (   T  )
+     <Explanation>     <No mask>                        <No prefix>
+
+  5)   38,45      8 Date in MDY format             .DATE_MDY      (UMIT  )
+     <Explanation>     "0@/@@/@@@@"                     <No prefix>
+
+  6)   46,53      8 Date in YMD format             .DATE_YMD      (UYIT  )
+     <Explanation>     "@@@@/@@/@@"                     <No prefix>
+
+  7)   54,61      8 Scaled Number                  .SCALED_NUM    (UNIT  )  2
+     <Explanation>     <No mask>                        <No prefix>
+
+
+The following are paths from virtual fields to actual data fields:
+
+ 1) CODES

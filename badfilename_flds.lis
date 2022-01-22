@@ -1,0 +1,8 @@
+ACTION.DSC
+1;.KEY;1;5;0;non-updatable,numeric,initial entry,non-date,key,no duplicate keys
+2;.TEXT;6;20;0;non-numeric,initial entry,non-date
+3;.CODE;36;2;0;non-numeric,initial entry,non-date
+4;.CODE_DESC;16385;20;0;non-updatable,non-numeric,non-date,virtual
+5;.DATE_MDY;38;8;0;numeric,initial entry,MDY date
+6;.DATE_YMD;46;8;0;numeric,initial entry,YMD date
+7;.SCALED_NUM;54;8;-2;numeric,initial entry,non-date

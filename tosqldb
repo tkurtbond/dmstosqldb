@@ -1,0 +1,164 @@
+#! /usr/bin/env python3
+
+import argparse
+import os
+import sqlite3
+import sys
+
+parser = argparse.ArgumentParser (description='Read field definitions, create a SQL table to store them,\nand read the data from a data file')
+parser.add_argument ('db_file', help='The SQLite3 database to use.')
+parser.add_argument ('fields_file', help='The file containing the field definitions.')
+parser.add_argument ('data_file', help='The file containing the data.')
+args = parser.parse_args ()
+
+sqlite_keywords = {'abort','action','add','after','all','alter','always','analyze','and','as','asc','attach','autoincrement','before','begin','between','by','cascade','case','cast','check','collate','column','commit','conflict','constraint','create','cross','current','current_date','current_time','current_timestamp','database','default','deferrable','deferred','delete','desc','detach','distinct','do','drop','each','else','end','escape','except','exclude','exclusive','exists','explain','fail','filter','first','following','for','foreign','from','full','generated','glob','group','groups','having','if','ignore','immediate','in','index','indexed','initially','inner','insert','instead','intersect','into','is','isnull','join','key','last','left','like','limit','match','materialized','natural','no','not','nothing','notnull','null','nulls','of','offset','on','or','order','others','outer','over','partition','plan','pragma','preceding','primary','query','raise','range','recursive','references','regexp','reindex','release','rename','replace','restrict','returning','right','rollback','row','rows','savepoint','select','set','table','temp','temporary','then','ties','to','transaction','trigger','unbounded','union','unique','update','using','vacuum','values','view','virtual','when','where','window','with','without'}
+
+class DMS_File:
+    def __init__ (self, name, fields):
+        self.name = name
+        self.fields = dict ()
+        for field in fields:
+            self.fields[field.name] = field
+    def __str__ (self):
+        s = f'DMS_File(name="{self.name}",fields={self.fields})'
+        return s
+    def __repr__ (self):
+        return self.__str__ ()
+
+class DMS_Field:
+    def __init__ (self, number, name, location, length, scale, flags):
+        self.number = number
+        self.name = name
+        self.location = location
+        self.length = length
+        self.scale = scale
+        self.flags = set (flags)
+    def __str__ (self):
+        return f'DMS_Field(number={self.number},name="{self.name}",location={self.location},scale={self.location},flags={self.flags}'
+    def __repr__ (self):
+        return self.__str__ ()
+    def is_numeric (self):
+        return not 'non-numeric' in self.flags
+    def is_unique (self):
+        return 'key' in self.flags and 'no duplicate keys' in self.flags
+    def is_virtual (self):
+        return 'virtual' in self.flags
+    def is_mdy (self):
+        return 'MDY date' in self.flags
+    def is_ymd (self):
+        return 'YMD date' in self.flags
+
+def read_fields_file (fields_file):
+    with open (fields_file) as f:
+        filename = f.readline ().rstrip ().lower ()
+        filename = os.path.splitext (filename)[0]
+        if filename in sqlite_keywords: filename += '_'
+        fields = []
+        for line in f:
+            line = line.rstrip()
+            [number, name, location, length, scale, flags]= line.split (';')
+            number = int (number)
+            location = int (location)
+            name = name[1:].lower ()
+            if name in sqlite_keywords: name = name + '_'
+            length = int (length)
+            scale = int (scale)
+            flags = flags.split (',')
+            field = DMS_Field (number, name, location, length, scale, flags)
+            fields.append (field)
+            print 
+        return DMS_File (filename, fields)
+
+dms_file = read_fields_file (args.fields_file)
+
+create = f'CREATE TABLE {dms_file.name} (\n'
+
+i = 0
+for field in dms_file.fields.values():
+    i = i + 1
+    if field.is_virtual ():
+        continue
+    if i > 1: create += ', '
+    else: create += '  '
+    # SQLite wants dates to be stored as datatype TEXT.
+    if field.is_numeric () and not (field.is_mdy () or field.is_ymd ()):
+        if field.scale > 0:
+            data_type = 'REAL'
+        else:
+            data_type = 'INTEGER'
+    else:
+        data_type  = 'TEXT'
+    unique = ' UNIQUE' if field.is_unique () else ''
+    create += f'{field.name} {data_type}{unique}\n'
+create += ');\n'
+
+print (create)
+
+con = sqlite3.connect (args.db_file)
+cur = con.cursor ()
+
+cur.execute (f'DROP TABLE IF EXISTS {dms_file.name};\n')
+cur.execute (create)
+
+insert_head = f'INSERT INTO {dms_file.name} ('
+i = 0
+for field in dms_file.fields.values():
+    i = i + 1
+    if field.is_virtual ():
+        continue
+    if i > 1: insert_head += ','
+    insert_head += f'{field.name}'
+insert_head += ') '
+
+
+with open (args.data_file) as f:
+    f.readline()                # get rid of the header line
+    lineno = 1
+    num_rows = 0
+    for data in f:
+        lineno = lineno + 1
+        data = data.rstrip ()
+        if data[0] == '\x00':
+            # print (f'skipping line {lineno}')
+            continue
+        # print (data)
+        num_rows += 1
+        insert = insert_head + 'VALUES ('
+        i = 0
+        for field in dms_file.fields.values ():
+            i = i + 1
+            if field.is_virtual ():
+                continue
+            if i > 1: insert += ','
+            # POISE field locations start at 1, but Python string indexes
+            # start at 0
+            start = field.location - 1
+            end = start + field.length
+            v = data[start:end].strip ()
+            if field.is_mdy ():
+                # POISE stores dates as numeric, which means that they need
+                # zero padded 
+                if field.length == 6 or field.length == 8:
+                    v = v.zfill (field.length)
+                else:
+                    sys.stderr.write (f'Unexpected date length {field.length} in field {field.name} on line number {lineno}\n')
+            if field.is_numeric () and field.scale < 0:
+                v = int (v) * 10 ** field.scale
+                v = str (v)
+            # SQLite wants dates to be stored as datatype TEXT.
+            if (not field.is_numeric ()) or field.is_mdy () or field.is_ymd ():
+                v = "'" + v + "'"
+            insert += v
+        insert += ');'
+        # print (insert)
+        cur.execute (insert)
+    
+con.commit ()
+
+print (f'Wrote {num_rows} rows')
+
+
+for row in cur.execute (f'SELECT * FROM {dms_file.name};'):
+    print (row)
+
+con.close ()

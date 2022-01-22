@@ -1,0 +1,68 @@
+21-Jan-22 09:16 PM                                                      Page 1
+                         MPL$DATA:[MPL.TKB.FIELDS]TEST
+
+                                 TEST DSC LIST
+
+Field 1:     .KEY            
+  1) Fst,Lst:    1,5    (   5)  Key 0        6) Update ? NO
+  2) Explain: Key                            7) Transf ? YES
+  3) Heading: "Key"                          8) CPrefix: <None>
+  4) Prompt : <Explanation>                  9) EditMsk: <None>
+  5) Initial? YES                           10) Numeric? YES
+                                            11) Decimal: 0
+
+Field 2:     .TEXT           
+  1) Fst,Lst:    6,25   (  20)               6) Update ? YES
+  2) Explain: Text                           7) Transf ? YES
+  3) Heading: "Text"                         8) CPrefix: <None>
+  4) Prompt : <Explanation>                  9) EditMsk: <None>
+  5) Initial? YES                           10) Numeric? NO
+
+Field 3:     .CODE           
+  1) Fst,Lst:   36,37   (   2)               6) Update ? YES
+  2) Explain: Code                           7) Transf ? YES
+  3) Heading: "Code"                         8) CPrefix: <None>
+  4) Prompt : <Explanation>                  9) EditMsk: <None>
+  5) Initial? YES                           10) Numeric? NO
+
+Field 4:     .CODE_DESC      
+  1) Length :   20                           6) Update ? NO
+  2) Explain: Description                    7) Transf ? YES
+  3) Heading: "Description"                  8) CPrefix: <None>
+  4) Prompt : <Explanation>                  9) EditMsk: <None>
+  5) Initial? NO                            10) Numeric? NO
+  Path to actual data:
+     Field .CODE in current file
+       locates key .CODE in CODES
+         (MPL$DATA:[MPL.TKB.FIELDS]CODES)
+       where data comes from field .DESCRIPTION
+
+Field 5:     .DATE_MDY       
+  1) Fst,Lst:   38,45   (   8)               6) Update ? YES
+  2) Explain: Date in MDY format             7) Transf ? YES
+  3) Heading: "Date in MDY format"           8) CPrefix: <None>
+  4) Prompt : <Explanation>                  9) EditMsk: "0@/@@/@@@@"
+  5) Initial? YES                           10) Numeric? YES/DATE=MDY
+                                            11) Decimal: 0
+
+Field 6:     .DATE_YMD       
+  1) Fst,Lst:   46,53   (   8)               6) Update ? YES
+  2) Explain: Date in YMD format             7) Transf ? YES
+  3) Heading: "Date in YMD format"           8) CPrefix: <None>
+  4) Prompt : <Explanation>                  9) EditMsk: "@@@@/@@/@@"
+  5) Initial? YES                           10) Numeric? YES/DATE=YMD
+                                            11) Decimal: 0
+
+21-Jan-22 09:16 PM                                                      Page 2
+                         MPL$DATA:[MPL.TKB.FIELDS]TEST
+
+                                 TEST DSC LIST
+
+Field 7:     .SCALED_NUM     
+  1) Fst,Lst:   54,61   (   8)               6) Update ? YES
+  2) Explain: Scaled Number                  7) Transf ? YES
+  3) Heading: "Scaled Number"                8) CPrefix: <None>
+  4) Prompt : <Explanation>                  9) EditMsk: <None>
+  5) Initial? YES                           10) Numeric? YES
+                                            11) Decimal: 2
+
