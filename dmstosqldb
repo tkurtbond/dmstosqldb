@@ -1,4 +1,9 @@
 #! /usr/bin/env python3
+#!> dmstosql - read descriptions of POISE DMS files and load the data into SQL.
+#
+# Run "dmstosql -h" for help.
+# This example uses SQLite3 specifically, but should be easy to adapt to other
+# SQL databases.
 
 import argparse
 import os
@@ -6,11 +11,12 @@ import sqlite3
 import sys
 
 parser = argparse.ArgumentParser (description='Read field definitions, create a SQL table to store them,\nand read the data from a data file')
-parser.add_argument ('db_file', help='The SQLite3 database to use.')
-parser.add_argument ('fields_file', help='The file containing the field definitions.')
-parser.add_argument ('data_file', help='The file containing the data.')
+parser.add_argument ('db_file', help='The SQLite3 database to use. (Created if necessary.)')
+parser.add_argument ('fields_file', help='The file containing the POISE DMS file description.')
+parser.add_argument ('data_file', help='The file containing the POISE DMS .DTA data.')
 args = parser.parse_args ()
 
+# See https://www.sqlite.org/lang_keywords.html
 sqlite_keywords = {'abort','action','add','after','all','alter','always','analyze','and','as','asc','attach','autoincrement','before','begin','between','by','cascade','case','cast','check','collate','column','commit','conflict','constraint','create','cross','current','current_date','current_time','current_timestamp','database','default','deferrable','deferred','delete','desc','detach','distinct','do','drop','each','else','end','escape','except','exclude','exclusive','exists','explain','fail','filter','first','following','for','foreign','from','full','generated','glob','group','groups','having','if','ignore','immediate','in','index','indexed','initially','inner','insert','instead','intersect','into','is','isnull','join','key','last','left','like','limit','match','materialized','natural','no','not','nothing','notnull','null','nulls','of','offset','on','or','order','others','outer','over','partition','plan','pragma','preceding','primary','query','raise','range','recursive','references','regexp','reindex','release','rename','replace','restrict','returning','right','rollback','row','rows','savepoint','select','set','table','temp','temporary','then','ties','to','transaction','trigger','unbounded','union','unique','update','using','vacuum','values','view','virtual','when','where','window','with','without'}
 
 class DMS_File:
