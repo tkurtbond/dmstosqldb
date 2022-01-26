@@ -1,0 +1,24 @@
+#! /usr/bin/env bash
+
+[[ $# == 3 ]] || {
+   echo 1>&2 "Expected 3 arguments, got $#.  Arguments: " "$@"
+   exit 2
+}
+
+# Should be a complete pathname to the dmstosqldb program if that is
+# not in the path, or just dmstosqldb if it is in the path.
+converter="$1"
+# Should be a complete pathname to the db file.
+db_name="$2"
+# Base of directory hierarchy containing the .DTA files.
+base_directory="$3" 
+
+(cd $base_directory
+ find . -iname \*.dta -print | sed 's#^\./##' |
+     while read dta_filename
+     do
+         flds_filename=$(basename $dta_filename .dta)_flds.lis
+         $converter --drop=2 $db_name $flds_filename $dta_filename 
+     done
+ )
+
