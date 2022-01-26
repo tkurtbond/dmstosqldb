@@ -1,1 +1,9 @@
-* TODO Check that dmstosqldb works with overlays
+* DONE Check that dmstosqldb works with overlays
+* TODO Check that dmstosqldb works with deleted records.
+
+  Add a run to the command procedure that loads the test records to
+  delete one of the records in the middle.
+* TODO Check that dmstosqldb works with unnamed fields.
+
+  Check that DMSFIELDS.EXE works properly with them, too.
+* TODO Check that dmstosqldb works with filenames that have version numbers in them.
