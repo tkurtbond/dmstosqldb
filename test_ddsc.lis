@@ -1,4 +1,4 @@
-21-Jan-22 09:16 PM                                                      Page 1
+25-Jan-22 01:48 PM                                                      Page 1
                          MPL$DATA:[MPL.TKB.FIELDS]TEST
 
                                  TEST DSC LIST
@@ -25,6 +25,24 @@ Fld  Location   Len Explanation                    Field Name      Flags   DP
      <Explanation>     "@@@@/@@/@@"                     <No prefix>
 
   7)   54,61      8 Scaled Number                  .SCALED_NUM    (UNIT  )  2
+     <Explanation>     <No mask>                        <No prefix>
+
+  8)   38,39      2 MDY Month                      .DATE_MDY_MON  (   T  )
+     <Explanation>     <No mask>                        <No prefix>
+
+  9)   40,41      2 MDY Day                        .DATE_MDY_DAY  (   T  )
+     <Explanation>     <No mask>                        <No prefix>
+
+ 10)   42,45      4 MDY Year                       .DATE_MDY_YR   (  IT  )
+     <Explanation>     <No mask>                        <No prefix>
+
+ 11)   46,49      4 YMD Year                       .DATE_YMD_YR   (   T  )
+     <Explanation>     <No mask>                        <No prefix>
+
+ 12)   50,51      2 YMD Mon                        .DATE_YMD_MON  (   T  )
+     <Explanation>     <No mask>                        <No prefix>
+
+ 13)   52,53      2 YMD Day                        .DATE_YMD_DAY  (   T  )
      <Explanation>     <No mask>                        <No prefix>
 
 
