@@ -14,14 +14,18 @@ parser = argparse.ArgumentParser (description='Read field definitions, create a 
 parser.add_argument ('db_file', help='The SQLite3 database to use. (Created if necessary.)')
 parser.add_argument ('fields_file', help='The file containing the POISE DMS file description.')
 parser.add_argument ('data_file', help='The file containing the POISE DMS .DTA data.')
+parser.add_argument ('--drop-directories', dest='drop_directories', nargs='?', default=0, type=int, help='Drop N directories from original VMS data file name to create the table name.')
+
 args = parser.parse_args ()
 
 # See https://www.sqlite.org/lang_keywords.html
 sqlite_keywords = {'abort','action','add','after','all','alter','always','analyze','and','as','asc','attach','autoincrement','before','begin','between','by','cascade','case','cast','check','collate','column','commit','conflict','constraint','create','cross','current','current_date','current_time','current_timestamp','database','default','deferrable','deferred','delete','desc','detach','distinct','do','drop','each','else','end','escape','except','exclude','exclusive','exists','explain','fail','filter','first','following','for','foreign','from','full','generated','glob','group','groups','having','if','ignore','immediate','in','index','indexed','initially','inner','insert','instead','intersect','into','is','isnull','join','key','last','left','like','limit','match','materialized','natural','no','not','nothing','notnull','null','nulls','of','offset','on','or','order','others','outer','over','partition','plan','pragma','preceding','primary','query','raise','range','recursive','references','regexp','reindex','release','rename','replace','restrict','returning','right','rollback','row','rows','savepoint','select','set','table','temp','temporary','then','ties','to','transaction','trigger','unbounded','union','unique','update','using','vacuum','values','view','virtual','when','where','window','with','without'}
 
 class DMS_File:
-    def __init__ (self, name, fields):
-        self.name = name
+    def __init__ (self, filename, fields):
+        # Note that this is the original VMS filename, in all it's possibly
+        # baroque VMS file specification glory.
+        self.filename = filename
         self.fields = dict ()
         for field in fields:
             self.fields[field.name] = field
@@ -57,12 +61,10 @@ class DMS_Field:
 def read_fields_file (fields_file):
     with open (fields_file) as f:
         filename = f.readline ().rstrip ().lower ()
-        filename = os.path.splitext (filename)[0]
-        if filename in sqlite_keywords: filename += '_'
         fields = []
         for line in f:
             line = line.rstrip()
-            [number, name, location, length, scale, flags]= line.split (';')
+            [number, name, location, length, scale, flags] = line.split (';')
             number = int (number)
             location = int (location)
             name = name[1:].lower ()
@@ -72,12 +74,66 @@ def read_fields_file (fields_file):
             flags = flags.split (',')
             field = DMS_Field (number, name, location, length, scale, flags)
             fields.append (field)
-            print 
+            print
+        # We want the original filename, since that may help us figure out
+        # where to look for the data file.
         return DMS_File (filename, fields)
 
 dms_file = read_fields_file (args.fields_file)
 
-create = f'CREATE TABLE {dms_file.name} (\n'
+# The filename may look like any of the following, depending on how the
+# filename was specified to the program that produced the field
+# listing:
+# * TEST
+# * TEST.DSC
+# * MPL$DATA:[MPL.TKB.FIELDS]TEST
+# * MPL$DATA:[MPL.TKB.FIELDS]TEST.DSC
+# This may be useful for finding the data file to read in the proper
+# location in the directory hierarchy.
+filename = dms_file.filename
+# Always get rid of the device portion of the name.
+pos = filename.find (':')
+if pos >= 0: filename = filename[pos + 1:]
+# We need the directory names part to create the name of the table SQL, since
+# there may be DMS files in multiple directories with the same name.
+dirnames = ''
+pos = filename.find ('[')
+if pos >= 0:
+    print ('found a [')
+    pos2 = filename.find (']')
+    dirnames = filename[pos+1:pos2]
+    filename = filename[pos2 + 1:]
+if dirnames == '':
+    dirnames = []
+else:
+    dirnames = dirnames.split ('.')
+print ('dirnames: ', dirnames)
+if len (dirnames) < args.drop_directories:
+    sys.exit ('Not enough directories in original VMS filename; expected %d.' %
+              (args.drop_directories,))
+dirnames = dirnames[args.drop_directories:]
+# By the time we get here we filename should have something that looks
+# like FILENAME.EXT, possibly with the .EXT missing.  We're creating
+# an SQL table name so we need to get rid of the .EXT if it is there.
+tablename = os.path.splitext (filename)[0]
+
+# So, one tricky thing is: what do we make the tablename?  Because
+# there can be multiple DMS files with the same name in different
+# directories.  (That's why the program that generates the parsable
+# description of the file includes the entire filename, so that
+# information can be carried along if needed.)  So, if everything is
+# going into one database, we need to include the directory names in
+# the table names.
+
+if len (dirnames) > 0:
+    tablename = dirnames + [tablename]
+    tablename = '_'.join (tablename)
+
+if tablename in sqlite_keywords: tablename += '_'
+print ('tablename: ', tablename)
+
+exit
+create = f'CREATE TABLE {tablename} (\n'
 
 i = 0
 for field in dms_file.fields.values():
@@ -103,10 +159,10 @@ print (create)
 con = sqlite3.connect (args.db_file)
 cur = con.cursor ()
 
-cur.execute (f'DROP TABLE IF EXISTS {dms_file.name};\n')
+cur.execute (f'DROP TABLE IF EXISTS {tablename};\n')
 cur.execute (create)
 
-insert_head = f'INSERT INTO {dms_file.name} ('
+insert_head = f'INSERT INTO {tablename} ('
 i = 0
 for field in dms_file.fields.values():
     i = i + 1
@@ -164,7 +220,7 @@ con.commit ()
 print (f'Wrote {num_rows} rows')
 
 
-for row in cur.execute (f'SELECT * FROM {dms_file.name};'):
+for row in cur.execute (f'SELECT * FROM {tablename};'):
     print (row)
 
 con.close ()
