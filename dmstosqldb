@@ -14,7 +14,7 @@ parser = argparse.ArgumentParser (description='Read field definitions, create a 
 parser.add_argument ('db_file', help='The SQLite3 database to use. (Created if necessary.)')
 parser.add_argument ('fields_file', help='The file containing the field descriptions for the POISE DMS .DTA file.')
 parser.add_argument ('data_file', help='The POISE DMS .DTA data file.')
-parser.add_argument ('--drop-directories', dest='drop_directories', nargs='?', default=0, type=int, help='Drop N directories from original VMS data file name to create the table name.')
+parser.add_argument ('--drop-directories', dest='drop_directories', default=0, type=int, help='Drop N directories from original VMS data file name to create the table name.')
 parser.add_argument ('--print-create', dest='print_create', action='store_true', help='Print the CREATE TABLE statement.')
 parser.add_argument ('--print-inserts', dest='print_inserts', action='store_true', help='Print the INSERT statements.')
 parser.add_argument ('--verbose', dest='verbose', action='store_true', help='Use verbose output.')
@@ -172,7 +172,13 @@ create += ');'
 
 if args.print_create: print (create)
 
-con = sqlite3.connect (args.db_file)
+try:
+    con = sqlite3.connect (args.db_file)
+except sqlite3.OperationalError as ex:
+    print (f'{sys.argv[0]}: unable to open SQLite db file: {args.db_file}')
+    print (ex)
+    raise ex
+    
 cur = con.cursor ()
 
 cur.execute (f'DROP TABLE IF EXISTS {tablename};\n')
