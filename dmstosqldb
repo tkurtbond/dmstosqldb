@@ -1,7 +1,7 @@
 #! /usr/bin/env python3
-#!> dmstosql - read descriptions of POISE DMS files and load the data into SQL.
+#!> dmstosqldb - read description of POISE DMS file and load the data into SQL.
 #
-# Run "dmstosql -h" for help.
+# Run "dmstosqldb -h" for help.
 # This example uses SQLite3 specifically, but should be easy to adapt to other
 # SQL databases.
 
@@ -10,18 +10,21 @@ import os
 import sqlite3
 import sys
 
-parser = argparse.ArgumentParser (description='Read field definitions, create a SQL table to store them,\nand read the data from a data file')
+parser = argparse.ArgumentParser (description='Read field definitions, create a SQL table to store them, read the data from the .DTA file, and write it to the SQL table.')
 parser.add_argument ('db_file', help='The SQLite3 database to use. (Created if necessary.)')
-parser.add_argument ('fields_file', help='The file containing the POISE DMS file description.')
-parser.add_argument ('data_file', help='The file containing the POISE DMS .DTA data.')
+parser.add_argument ('fields_file', help='The file containing the field descriptions for the POISE DMS .DTA file.')
+parser.add_argument ('data_file', help='The POISE DMS .DTA data file.')
 parser.add_argument ('--drop-directories', dest='drop_directories', nargs='?', default=0, type=int, help='Drop N directories from original VMS data file name to create the table name.')
+parser.add_argument ('--print-create', dest='print_create', action='store_true', help='Print the CREATE TABLE statement.')
+parser.add_argument ('--print-inserts', dest='print_inserts', action='store_true', help='Print the INSERT statements.')
+parser.add_argument ('--verbose', dest='verbose', action='store_true', help='Use verbose output.')
 
 args = parser.parse_args ()
 
 # See https://www.sqlite.org/lang_keywords.html
 sqlite_keywords = {'abort','action','add','after','all','alter','always','analyze','and','as','asc','attach','autoincrement','before','begin','between','by','cascade','case','cast','check','collate','column','commit','conflict','constraint','create','cross','current','current_date','current_time','current_timestamp','database','default','deferrable','deferred','delete','desc','detach','distinct','do','drop','each','else','end','escape','except','exclude','exclusive','exists','explain','fail','filter','first','following','for','foreign','from','full','generated','glob','group','groups','having','if','ignore','immediate','in','index','indexed','initially','inner','insert','instead','intersect','into','is','isnull','join','key','last','left','like','limit','match','materialized','natural','no','not','nothing','notnull','null','nulls','of','offset','on','or','order','others','outer','over','partition','plan','pragma','preceding','primary','query','raise','range','recursive','references','regexp','reindex','release','rename','replace','restrict','returning','right','rollback','row','rows','savepoint','select','set','table','temp','temporary','then','ties','to','transaction','trigger','unbounded','union','unique','update','using','vacuum','values','view','virtual','when','where','window','with','without'}
 
-class DMS_File:
+class DMS_File:                 # Hold information about a Poise DMS file.
     def __init__ (self, filename, fields):
         # Note that this is the original VMS filename, in all it's possibly
         # baroque VMS file specification glory.
@@ -35,10 +38,10 @@ class DMS_File:
     def __repr__ (self):
         return self.__str__ ()
 
-class DMS_Field:
+class DMS_Field:                # Hold information about a POISE DMS field.
     def __init__ (self, number, name, location, length, scale, flags):
-        self.number = number
-        self.name = name
+        self.number = number    # Field number
+        self.name = name        # Field name (could be the empty string)
         self.location = location
         self.length = length
         self.scale = scale
@@ -66,40 +69,53 @@ def read_fields_file (fields_file):
             line = line.rstrip()
             [number, name, location, length, scale, flags] = line.split (';')
             number = int (number)
-            location = int (location)
-            name = name[1:].lower ()
+            if name == '':      # Fields do NOT have to have a name...
+                name = f'field_{number}'
+            else:
+                # SQL keywords in upper case, table and field names in
+                # lower case.
+                name = name[1:].lower () 
             if name in sqlite_keywords: name = name + '_'
+            location = int (location)
             length = int (length)
             scale = int (scale)
             flags = flags.split (',')
             field = DMS_Field (number, name, location, length, scale, flags)
             fields.append (field)
-            print
         # We want the original filename, since that may help us figure out
-        # where to look for the data file.
+        # what the table name should be.
         return DMS_File (filename, fields)
 
+if args.verbose: print (f'===> Processing field definitions file: {args.fields_file}')
 dms_file = read_fields_file (args.fields_file)
 
-# The filename may look like any of the following, depending on how the
-# filename was specified to the program that produced the field
+# The filename may look like any of the following, depending on how
+# the filename was specified to the program that produced the field
 # listing:
+#
 # * TEST
 # * TEST.DSC
 # * MPL$DATA:[MPL.TKB.FIELDS]TEST
 # * MPL$DATA:[MPL.TKB.FIELDS]TEST.DSC
-# This may be useful for finding the data file to read in the proper
-# location in the directory hierarchy.
+#
+# A full VMS filename is DEVICE:[DIRECTORIES]FILENAME.EXTENSION;VERSION
+# This is useful for figuring out the name the SQL table should have.
 filename = dms_file.filename
+
 # Always get rid of the device portion of the name.
 pos = filename.find (':')
 if pos >= 0: filename = filename[pos + 1:]
-# We need the directory names part to create the name of the table SQL, since
-# there may be DMS files in multiple directories with the same name.
+
+# Always get rid of the version portion of the name.
+pos = filename.find (';')
+if pos >= 0: filename = filename[:pos - 1]
+
+# We need the directory names part to create the name of the table
+# SQL, since there may be DMS files in multiple directories with the
+# same name.  Oh, the horror!
 dirnames = ''
 pos = filename.find ('[')
 if pos >= 0:
-    print ('found a [')
     pos2 = filename.find (']')
     dirnames = filename[pos+1:pos2]
     filename = filename[pos2 + 1:]
@@ -107,12 +123,12 @@ if dirnames == '':
     dirnames = []
 else:
     dirnames = dirnames.split ('.')
-print ('dirnames: ', dirnames)
 if len (dirnames) < args.drop_directories:
     sys.exit ('Not enough directories in original VMS filename; expected %d.' %
               (args.drop_directories,))
 dirnames = dirnames[args.drop_directories:]
-# By the time we get here we filename should have something that looks
+
+# By the time we get here filename should have something that looks
 # like FILENAME.EXT, possibly with the .EXT missing.  We're creating
 # an SQL table name so we need to get rid of the .EXT if it is there.
 tablename = os.path.splitext (filename)[0]
@@ -130,9 +146,9 @@ if len (dirnames) > 0:
     tablename = '_'.join (tablename)
 
 if tablename in sqlite_keywords: tablename += '_'
-print ('tablename: ', tablename)
 
-exit
+if args.verbose: print (f'===> SQL table name: {tablename}') 
+
 create = f'CREATE TABLE {tablename} (\n'
 
 i = 0
@@ -152,9 +168,9 @@ for field in dms_file.fields.values():
         data_type  = 'TEXT'
     unique = ' UNIQUE' if field.is_unique () else ''
     create += f'{field.name} {data_type}{unique}\n'
-create += ');\n'
+create += ');'
 
-print (create)
+if args.print_create: print (create)
 
 con = sqlite3.connect (args.db_file)
 cur = con.cursor ()
@@ -173,18 +189,17 @@ for field in dms_file.fields.values():
 insert_head += ') '
 
 
+if args.verbose: print (f'===> Processing .DTA file: {args.data_file}')
 with open (args.data_file) as f:
     f.readline()                # get rid of the header line
     lineno = 1
-    num_rows = 0
+    num_records = 0
     for data in f:
         lineno = lineno + 1
         data = data.rstrip ()
-        if data[0] == '\x00':
-            # print (f'skipping line {lineno}')
+        if data[0] == '\x00':   # it is deleted, skip it.
             continue
-        # print (data)
-        num_rows += 1
+        num_records += 1
         insert = insert_head + 'VALUES ('
         i = 0
         for field in dms_file.fields.values ():
@@ -212,15 +227,13 @@ with open (args.data_file) as f:
                 v = "'" + v + "'"
             insert += v
         insert += ');'
-        # print (insert)
+        if args.print_inserts: print (insert)
         cur.execute (insert)
     
 con.commit ()
 
-print (f'Wrote {num_rows} rows')
+if args.verbose:
+    print (f'===> Processed {num_records} records')
 
-
-for row in cur.execute (f'SELECT * FROM {tablename};'):
-    print (row)
 
 con.close ()
