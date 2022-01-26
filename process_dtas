@@ -1,24 +1,54 @@
 #! /usr/bin/env bash
 
-[[ $# == 3 ]] || {
-   echo 1>&2 "Expected 3 arguments, got $#.  Arguments: " "$@"
-   exit 2
+(( $# >= 3 )) || {
+    echo 1>&2 "$0: Expected at least 3 arguments, got $#.  Arguments: " "$@"
+    cat <<EOF 1>&2
+usage: $0 converter db_name base_directory [converter_args ...]
+
+converter is the path to the program that reads a field description
+file and a .DTA file and writes the data therein to an SQLite
+database, or just the program name if it is in the path.
+
+db_name is the path to the SQLite database in which to put the data.
+It does not have to already exist.
+
+base_directory is the path to the directory hierarchy holding the 
+field description files (*_flds.lis) and .DTA files.
+EOF
+    exit 1
 }
 
-# Should be a complete pathname to the dmstosqldb program if that is
+# Should be the path to the dmstosqldb program if that is
 # not in the path, or just dmstosqldb if it is in the path.
 converter="$1"
 # Should be a complete pathname to the db file.
 db_name="$2"
 # Base of directory hierarchy containing the .DTA files.
-base_directory="$3" 
+base_directory="$3"
+
+shift 3
+
+full_converter="$(type -P -p)"
+if [[ $full_converter == '' ]]; then
+    # Not in path.  Is it in current directory, or relative to it?
+    full_converter="$(pwd)/$converter"
+    if [[ ! -x $full_converter ]]; then
+        # Does exist, or isn't executable.
+        echo 1>&2 "$0: unable to find full pathname to executable converter $converter"
+        exit 2
+    fi
+fi
+
+[[ $db_name = /* ]] || {
+    db_name="$(pwd)/$db_name"
+}
 
 (cd $base_directory
  find . -iname \*.dta -print | sed 's#^\./##' |
      while read dta_filename
      do
          flds_filename=$(basename $dta_filename .dta)_flds.lis
-         $converter --drop=2 $db_name $flds_filename $dta_filename 
+         $converter "$@" $db_name $flds_filename $dta_filename 
      done
  )
 
