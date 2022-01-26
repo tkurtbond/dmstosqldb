@@ -1,3 +1,3 @@
 #! /usr/bin/env bash
 
-./dmstosqldb --drop=2 --verbose test.db test_flds.lis test.dta
+./dmstosqldb --drop=2 --verbose test/test.db test/test_flds.lis test/test.dta
