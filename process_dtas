@@ -3,6 +3,7 @@
 (( $# >= 3 )) || {
     echo 1>&2 "$0: Expected at least 3 arguments, got $#.  Arguments: " "$@"
     cat <<EOF 1>&2
+
 usage: $0 converter db_name base_directory [converter_args ...]
 
 converter is the path to the program that reads a field description
@@ -14,6 +15,10 @@ It does not have to already exist.
 
 base_directory is the path to the directory hierarchy holding the 
 field description files (*_flds.lis) and .DTA files.
+
+Any other arguments after that are passed to the converter program,
+before the other three arguments.
+
 EOF
     exit 1
 }
@@ -28,6 +33,8 @@ base_directory="$3"
 
 shift 3
 
+# We get the full pathname to the converter program, because we run it in the
+# directory with the .DTA file and the field definitions file.
 full_converter="$(type -P -p)"
 if [[ $full_converter == '' ]]; then
     # Not in path.  Is it in current directory, or relative to it?
