@@ -14,10 +14,14 @@ parser = argparse.ArgumentParser (description='Read field definitions, create a 
 parser.add_argument ('db_file', help='The SQLite3 database to use. (Created if necessary.)')
 parser.add_argument ('fields_file', help='The file containing the field descriptions for the POISE DMS .DTA file.')
 parser.add_argument ('data_file', help='The POISE DMS .DTA data file.')
-parser.add_argument ('--drop-directories', dest='drop_directories', default=0, type=int, help='Drop N directories from original VMS data file name to create the table name.')
-parser.add_argument ('--print-create', dest='print_create', action='store_true', help='Print the CREATE TABLE statement.')
-parser.add_argument ('--print-inserts', dest='print_inserts', action='store_true', help='Print the INSERT statements.')
-parser.add_argument ('--verbose', dest='verbose', action='store_true', help='Use verbose output.')
+parser.add_argument ('--drop-directories', '-D', dest='drop_directories', default=0, type=int, help='Drop N directories from original VMS data file name to create the table name.')
+parser.add_argument ('--print-create', '-C', dest='print_create', action='store_true', help='Print the CREATE TABLE statement.')
+parser.add_argument ('--print-inserts', '-I', dest='print_inserts', action='store_true', help='Print the INSERT statements.')
+parser.add_argument ('--verbose', '-v', dest='verbose', action='count', default=0, help='Use verbose output.  Specifying more than once increases verbosity.')
+parser.add_argument ('--debug', '-d', dest='debug', action='store_true', help='Use debug output.')
+parser.add_argument ('--unique', '-u', dest='unique', action='store_true', help='Do not add uniqueness constraints for keys that do not allow duplicates')
+parser.add_argument ('--no-data', dest='no_data', action='store_true', help='Do not process the .DTA file.')
+parser.add_argument ('--whole-rec', '-w', dest='whole_rec', action='store_true', help='Include .WHOLE_REC fields, which by tradition are overlays that conver the entire record and are only used for copying quickly from one file to another file with exactly the same fields, and so are not useful.')
 
 args = parser.parse_args ()
 
@@ -29,11 +33,13 @@ class DMS_File:                 # Hold information about a Poise DMS file.
         # Note that this is the original VMS filename, in all it's possibly
         # baroque VMS file specification glory.
         self.filename = filename
-        self.fields = dict ()
+        self.fields_by_name = dict ()
+        self.fields_by_number = dict ()
         for field in fields:
-            self.fields[field.name] = field
+            self.fields_by_name[field.name] = field
+            self.fields_by_number[field.number] = field
     def __str__ (self):
-        s = f'DMS_File(name="{self.name}",fields={self.fields})'
+        s = f'DMS_File(name="{self.name}",fields={self.fields_by_name})'
         return s
     def __repr__ (self):
         return self.__str__ ()
@@ -47,7 +53,7 @@ class DMS_Field:                # Hold information about a POISE DMS field.
         self.scale = scale
         self.flags = set (flags)
     def __str__ (self):
-        return f'DMS_Field(number={self.number},name="{self.name}",location={self.location},scale={self.location},flags={self.flags}'
+        return f'DMS_Field(number={self.number},name="{self.name}",location={self.location},length={self.length},scale={self.location},flags={self.flags}'
     def __repr__ (self):
         return self.__str__ ()
     def is_numeric (self):
@@ -62,31 +68,41 @@ class DMS_Field:                # Hold information about a POISE DMS field.
         return 'YMD date' in self.flags
 
 def read_fields_file (fields_file):
-    with open (fields_file) as f:
+    with open (fields_file, 'r', encoding='ascii') as f:
         filename = f.readline ().rstrip ().lower ()
         fields = []
         for line in f:
             line = line.rstrip()
             [number, name, location, length, scale, flags] = line.split (';')
             number = int (number)
-            if name == '':      # Fields do NOT have to have a name...
+            # Fields do NOT have to have a name, but if it doesn't it's the
+            # field number.
+            try:
+                n = int (name)
+                # So use the number
                 name = f'field_{number}'
-            else:
+            except:
+                # Drop the leading ".".
                 # SQL keywords in upper case, table and field names in
                 # lower case.
-                name = name[1:].lower () 
+                name = name[1:].lower ()
+            # Skip fields named ".WHOLE_REC", because those traditionally
+            # include the whole record and are used only for copying from one
+            # file to another file with exactly the same fields.
+            if name == "whole_rec" and not args.whole_rec: continue
             if name in sqlite_keywords: name = name + '_'
             location = int (location)
             length = int (length)
             scale = int (scale)
             flags = flags.split (',')
             field = DMS_Field (number, name, location, length, scale, flags)
+            if args.debug: print (field)
             fields.append (field)
         # We want the original filename, since that may help us figure out
         # what the table name should be.
         return DMS_File (filename, fields)
 
-if args.verbose: print (f'===> Processing field definitions file: {args.fields_file}')
+if args.verbose > 0: print (f'===> Processing field definitions file: {args.fields_file}')
 dms_file = read_fields_file (args.fields_file)
 
 # The filename may look like any of the following, depending on how
@@ -147,12 +163,12 @@ if len (dirnames) > 0:
 
 if tablename in sqlite_keywords: tablename += '_'
 
-if args.verbose: print (f'===> SQL table name: {tablename}') 
+if args.verbose > 0: print (f'---> SQL table name: {tablename}') 
 
 create = f'CREATE TABLE {tablename} (\n'
 
 i = 0
-for field in dms_file.fields.values():
+for field in dms_file.fields_by_name.values():
     i = i + 1
     if field.is_virtual ():
         continue
@@ -166,11 +182,14 @@ for field in dms_file.fields.values():
             data_type = 'INTEGER'
     else:
         data_type  = 'TEXT'
-    unique = ' UNIQUE' if field.is_unique () else ''
+    unique = ' UNIQUE' if field.is_unique () and args.unique else ''
     create += f'{field.name} {data_type}{unique}\n'
 create += ');'
 
 if args.print_create: print (create)
+
+if args.no_data:
+    sys.exit ('Not processing data file!')
 
 try:
     con = sqlite3.connect (args.db_file)
@@ -185,61 +204,120 @@ cur.execute (f'DROP TABLE IF EXISTS {tablename};\n')
 cur.execute (create)
 
 insert_head = f'INSERT INTO {tablename} ('
+insert_tail = 'VALUES ('
 i = 0
-for field in dms_file.fields.values():
+for field in dms_file.fields_by_name.values():
     i = i + 1
     if field.is_virtual ():
         continue
-    if i > 1: insert_head += ','
+    if i > 1:
+        insert_head += ','
+        insert_tail += ','
     insert_head += f'{field.name}'
-insert_head += ') '
+    insert_tail += f':{field.name}'
+insert_head += ')'
+insert_tail += ')'
+insert_stmt = insert_head + ' ' + insert_tail
+if args.print_inserts: print (insert_stmt)
 
 
-if args.verbose: print (f'===> Processing .DTA file: {args.data_file}')
-with open (args.data_file) as f:
+
+if args.verbose > 0: print (f'---> Processing .DTA file: {args.data_file}')
+with open (args.data_file, 'rb') as f:
     f.readline()                # get rid of the header line
     lineno = 1
     num_records = 0
+    num_records_processed = 0
     for data in f:
         lineno = lineno + 1
-        data = data.rstrip ()
-        if data[0] == '\x00':   # it is deleted, skip it.
-            continue
         num_records += 1
-        insert = insert_head + 'VALUES ('
+        #data = data.rstrip ()
+        if args.debug: print (f'data: {data}')
+        if args.verbose > 1: print (f'Working on record {num_records}')
+        if data[0] == 0:   # it is deleted, skip it.
+            if args.verbose > 1: print ('skipping deleted record {num_records}')
+            continue
+        num_records_processed += 1
         i = 0
-        for field in dms_file.fields.values ():
+        values = {}
+        for field in dms_file.fields_by_name.values ():
+            if args.debug: print (field)
             i = i + 1
             if field.is_virtual ():
                 continue
-            if i > 1: insert += ','
             # POISE field locations start at 1, but Python string indexes
             # start at 0
             start = field.location - 1
             end = start + field.length
-            v = data[start:end].strip ()
+            d = data[start:end]
+            v = ''
+            try:
+                v = d.decode('ascii').strip ()
+            except UnicodeDecodeError as ex:
+                # Everything from the VAX should be ascii, so if it can't be
+                # converted to a string using the ascii encoding there is
+                # some sort of bad data.
+                field1_name = dms_file.fields_by_number[1].name
+                field1_info = ''
+                if field1_name in values:
+                    field1_info = f', field #1 is .{field1_name} value "{values[field1_name]}"'
+                print (f'??? Invalid data {d} for field {field.name} in file {dms_file.filename} on line {lineno}, record {num_records}{field1_info}')
+                print ('    ', ex)
+            if args.debug: print (f'v: {v}')
+            # POISE stores dates as numeric, which means that they need
+            # zero padded, if they are MDY.  If not, the year is first
+            # so won't need to be zero padded.
             if field.is_mdy ():
-                # POISE stores dates as numeric, which means that they need
-                # zero padded 
                 if field.length == 6 or field.length == 8:
                     v = v.zfill (field.length)
                 else:
-                    sys.stderr.write (f'Unexpected date length {field.length} in field {field.name} on line number {lineno}\n')
-            if field.is_numeric () and field.scale < 0:
-                v = int (v) * 10 ** field.scale
-                v = str (v)
-            # SQLite wants dates to be stored as datatype TEXT.
-            if (not field.is_numeric ()) or field.is_mdy () or field.is_ymd ():
-                v = "'" + v + "'"
-            insert += v
-        insert += ');'
-        if args.print_inserts: print (insert)
-        cur.execute (insert)
+                    sys.stderr.write (f'??? Unexpected date length {field.length} in field {field.name} on line number {lineno}\n')
+            # SQLite wants dates to be stored as datatype TEXT, so we don't
+            # scale those that we know are MDY or YMD.  There may be fields
+            # that weren't entered as /DATE so POISE doesn't know those are
+            # dates.  You'll have to look at the POISE description listings
+            # to figure that out from the description of the field.
+            if field.is_numeric () and not (field.is_mdy () or field.is_ymd ()):
+                # Numeric fields without data just have blanks (because these
+                # are fixed width fields, so they have to have something),
+                # blanks which by the time we get here have been discarded.
+                if v == '': v = None
+                else:
+                    try:
+                        v = int (v)
+                        # Only adjust for decimal point if the actual data was
+                        # an integer.  
+
+                        # Numbers are stored without the decimal point, so if
+                        # the scale is negative, we need to multiply it the
+                        # scale factor.
+                        if field.scale < 0:
+                            v = v * 10 ** field.scale
+                    except ValueError as ex:
+                        field1_name = dms_file.fields_by_number[1].name
+                        field1_info = ''
+                        if field1_name in values:
+                            field1_info = f', field #1 is .{field1_name} value "{values[field1_name]}"'
+                        print (f'??? Invalid value "{v}" for numeric field {field.name} in file {dms_file.filename} on line {lineno}, record {num_records}{field1_info}')
+                        print ('    ', ex)
+            values[field.name] = v
+        try:
+            cur.execute (insert_stmt, values)
+        except sqlite3.IntegrityError as ex:
+            msg = str (ex)
+            key_field = msg.split ()[3].split ('.')[1]
+            key_data = values[key_field]
+            print (f'??? IntegrityError on data from line {lineno}, record {num_records} dms file {dms_file.filename}, field name {key_field}, key field data "{key_data}", field #1 is .{dms_file.fields_by_number[1].name} value "{values[dms_file.fields_by_number[1].name]}"')
+            print (f'    values: {values}')
+            print ('    ', ex)
+            
+
     
 con.commit ()
 
-if args.verbose:
-    print (f'===> Processed {num_records} records')
+if args.verbose > 0:
+    print (f'---> Read {num_records} records')
+    print (f'---> Processed {num_records_processed} non-deleted records')
 
 
 con.close ()
