@@ -1,1 +1,4 @@
 #! /usr/bin/env bash
+
+./process_dtas ./dmstosqldb test/test.db test --print-create --print-inserts \
+               --debug
