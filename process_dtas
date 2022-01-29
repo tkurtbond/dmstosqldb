@@ -6,9 +6,8 @@
 
 usage: $0 converter db_name base_directory [converter_args ...]
 
-converter is the path to the program that reads a field description
-file and a .DTA file and writes the data therein to an SQLite
-database, or just the program name if it is in the path.
+converter is the program that reads a field description file and a
+.DTA file and writes the data therein to an SQLite database.
 
 db_name is the path to the SQLite database in which to put the data.
 It does not have to already exist.
@@ -17,45 +16,28 @@ base_directory is the path to the directory hierarchy holding the
 field description files (*_flds.lis) and .DTA files.
 
 Any other arguments after that are passed to the converter program,
-before the other three arguments.
+before it's other three arguments, so they should be command options.
 
 EOF
     exit 1
 }
 
-# Should be the path to the dmstosqldb program if that is
-# not in the path, or just dmstosqldb if it is in the path.
 converter="$1"
-# Should be a complete pathname to the db file.
 db_name="$2"
 # Base of directory hierarchy containing the .DTA files.
 base_directory="$3"
 
 shift 3
 
-# We get the full pathname to the converter program, because we run it in the
-# directory with the .DTA file and the field definitions file.
-full_converter="$(type -P -p)"
-if [[ $full_converter == '' ]]; then
-    # Not in path.  Is it in current directory, or relative to it?
-    full_converter="$(pwd)/$converter"
-    if [[ ! -x $full_converter ]]; then
-        # Does exist, or isn't executable.
-        echo 1>&2 "$0: unable to find full pathname to executable converter $converter"
-        exit 2
-    fi
-fi
+find $base_directory -iname \*.dta -print | sed 's#^\./##' |
+    while read dta_filename
+    do
+        flds_filename=$(dirname $dta_filename)/$(basename $dta_filename .dta)_flds.lis
+        [[ -e $flds_filename ]] || {
+            echo $dta_filename has no matching $flds_filename, skipping
+            continue
+        }
+        $converter "$@" $db_name $flds_filename $dta_filename 
+    done
 
-[[ $db_name = /* ]] || {
-    db_name="$(pwd)/$db_name"
-}
-
-(cd $base_directory
- find . -iname \*.dta -print | sed 's#^\./##' |
-     while read dta_filename
-     do
-         flds_filename=$(basename $dta_filename .dta)_flds.lis
-         $converter "$@" $db_name $flds_filename $dta_filename 
-     done
- )
 
