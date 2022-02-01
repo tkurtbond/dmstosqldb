@@ -294,7 +294,8 @@ with open (args.data_file, 'rb') as f:
             # start at 0
             start = field.location - 1
             end = start + field.length
-            d = data[start:end]
+            orig_d = data[start:end]
+            d = orig_d
             v = ''
             try:
                 # Strip leading and trailing whitespace off fields.
@@ -307,7 +308,7 @@ with open (args.data_file, 'rb') as f:
                 field1_info = ''
                 if field1_name in values:
                     field1_info = f', field #1 is {field1_name} value "{values[field1_name]}"'
-                print (f'??? Invalid data {d} for field {field.name} in file {dms_file.filename} on line {lineno}, record {num_records}{field1_info}')
+                print (f'??? Invalid data {orig_d} for field {field.name} in file {dms_file.filename} on line {lineno}, record {num_records}{field1_info}')
                 print ('    ', ex)
                 # So, we'll just drop any non-ASCII characters
                 # ASCII character.
@@ -355,7 +356,7 @@ with open (args.data_file, 'rb') as f:
                         field1_info = ''
                         if field1_name in values:
                             field1_info = f', field #1 is {field1_name} value "{values[field1_name]}"'
-                        print (f'??? Invalid value "{v}" for numeric field {field.name} in file {dms_file.filename} on line {lineno}, record {num_records}{field1_info}')
+                        print (f'??? Invalid value "{v}" (data was {orig_d}) for numeric field {field.name} in file {dms_file.filename} on line {lineno}, record {num_records}{field1_info}')
                         print ('    ', ex)
             values[field.name] = v
         try:
