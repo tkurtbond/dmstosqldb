@@ -12,8 +12,14 @@
   Need to change test data on the VAX so that Record 3 has nothing in
   .SCALED_NUM. 
 * TODO Change *_*dsc.lis to *.*lis, and *_flds.lis to *.flds.
-* TODO Make sure on of the records has a negative number in it.
-* TODO Change dmsfields so that field names don't become numbers if they have no name?
+* TODO Make sure one of the records in TEST.DTA has a negative number in it.
+* TODO Change dmsfields so field names don't become numbers if they have no name?
   This way _flds.lis will have nothing in the fieldname field instead
   of a number.
-  
+* DONE Add CREATE INDEX statements.
+* TODO Add .WHOLE_REC to TEST.DTA.
+* TODO Check what unused fields show up as.
+
+  Looking at DEEP:DMINES, it looks like they show up as unnamed text
+  fields.  Looking at DMINES_FLDS.LIS it looks like they start in
+  position 1 and have a zero length.  Should I omit them entirely?
