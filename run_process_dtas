@@ -1,0 +1,40 @@
+#! /usr/bin/env bash
+# You can pass additional arguments to the process_dtas script as parameters
+# to this script.  They should be be command options.
+
+incf () {
+    # Construct a filename from PREFIX, "_YYYY-MM-DD",  optionally _N (where N
+    # is 1 or greater) if the filename already exists, and optionally SUFFIX.
+    # Example: "incf file .tar.gz" results in "file_2021-07-07.tar.gz", or
+    # "file_2021-07-07_N.tar.gz" if "file_2021-07-07.tar.gz" already exists,
+    # where N is 1 or greater.
+    local prefix suffix fileprefix i testname sep1 sep2
+    prefix="$1"
+    suffix="$2"
+    sep1="_"
+    sep2="_"
+    fileprefix="${prefix}${sep1}$(date +%F)"
+    let i=0
+    # The zeroth filename doesn't have the number.
+    testname="${fileprefix}${suffix}"
+    while true
+    do
+      [ ! -e "$testname" ] && break
+      ((i++))
+      testname="${fileprefix}${sep2}${i}${suffix}"
+    done
+    echo "$testname"
+}
+
+
+dmstosqldb_dir=~tkb/job/MPL/MHST/dmstosqldb
+work_dir=/Volumes/MHSTWork/work
+log_file=$(incf $work_dir/Log.run_process_dtas)
+
+
+time $dmstosqldb_dir/process_dtas \
+    $dmstosqldb_dir/dmstosqldb \
+    $work_dir/alldirs.db \
+    $work_dir/mines \
+    --drop-directories=1 --verbose --no-unique "$@"                      2>&1 |
+    tee $log_file
