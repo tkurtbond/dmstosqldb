@@ -29,12 +29,13 @@ incf () {
 
 dmstosqldb_dir=~tkb/job/MPL/MHST/dmstosqldb
 work_dir=/Volumes/MHSTWork/work
+data_dir=/Volumes/MHSTWork/data
 log_file=$(incf $work_dir/Log.run_process_dtas)
 
 
 time $dmstosqldb_dir/process_dtas \
     $dmstosqldb_dir/dmstosqldb \
     $work_dir/alldirs.db \
-    $work_dir/mines \
+    $data_dir/ \
     --drop-directories=1 --verbose --no-unique "$@"                      2>&1 |
     tee $log_file
