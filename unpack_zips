@@ -1,10 +1,17 @@
 #! /usr/bin/env bash
 
-# As it turns out, there are multiple drives in the logical name
-# SIS$DATA, so it is possible for there to be files with the same
-# filenames on multiple devices.  So, we need to unzip the zip files
-# with the .DTA files in separate directories named after thee device
-# they came from.
+# Because of hysterial raisons, it is possible for two .DTA files with
+# the same name to exist in directories with the same name on
+# different devices.  So, we need to unzip the zip files with the .DTA
+# files in separate directories named after the device they came from.
+# The process used to create the zip files puts them in files named
+# DEVICE-DIRECTORY.zip, where DEVICE is something like dua2 and
+# DIRECTORY is something like ton, resulting in dua2-ton.zip.  There
+# is also a dia0-ton.zip.  To keep the files in those two zips from
+# overwriting each other (if files of the same name are present in
+# both), we need to unpack them under different directories.  The
+# easiest thing to do is to use the DEVICE portion of the zip file
+# name as a directory under which to unpack them.
 
 data_dir=/Volumes/MHSTWork/data
 zips_dir=/Volumes/MHSTWork/transfer/full-drop
@@ -15,8 +22,10 @@ zips_dir=/Volumes/MHSTWork/transfer/full-drop
 find $zips_dir -name \*-\*.zip |
     while read zipname
     do
-        top_dir=$(echo $(basename $zipname) | sed -E 's/-[a-z]+\.zip//')
-        unzipping_dir=$data_dir/$top_dir
+        # Get the DEVICE part of the name, create a directory with
+        # that name, and unzip under that.
+        device_dir=$(echo $(basename $zipname) | sed -E 's/-[a-z]+\.zip//')
+        unzipping_dir=$data_dir/$device_dir
         [[ -d $unzipping_dir ]] || mkdir $unzipping_dir
         (cd $unzipping_dir &&
          unzip $zipname)

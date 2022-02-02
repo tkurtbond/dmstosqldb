@@ -32,6 +32,7 @@ work_dir=/Volumes/MHSTWork/work
 data_dir=/Volumes/MHSTWork/data
 log_file=$(incf $work_dir/Log.run_process_dtas)
 
+rm -v $work_dir/alldirs.db
 
 time $dmstosqldb_dir/process_dtas \
     $dmstosqldb_dir/dmstosqldb \

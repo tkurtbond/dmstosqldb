@@ -23,6 +23,7 @@ parser.add_argument ('--no-unique', '-U', dest='unique', action='store_false', h
 parser.add_argument ('--no-data', dest='no_data', action='store_true', help='Do not process the .DTA file.')
 parser.add_argument ('--whole-rec', '-w', dest='whole_rec', action='store_true', help='Include .WHOLE_REC fields, which by tradition are overlays that conver the entire record and are only used for copying quickly from one file to another file with exactly the same fields, and so are not useful.')
 parser.add_argument ('--no-indexes', '-i', dest='indexes', action='store_false', help='Do not generate CREATE INDEX statements.')
+parser.add_argument ('--prefix', '-p', dest='prefix', default=None, help='Supply a prefix for the sql table name.')
 
 args = parser.parse_args ()
 
@@ -116,7 +117,7 @@ def read_fields_file (fields_file):
         # what the table name should be.
         return DMS_File (filename, fields)
 
-if args.verbose > 0: print (f'===> Processing field definitions file: {args.fields_file}')
+if args.verbose > 0: print (f'===> Processing field definitions file: {args.fields_file}', flush=True)
 dms_file = read_fields_file (args.fields_file)
 
 # The filename may look like any of the following, depending on how
@@ -174,6 +175,9 @@ tablename = os.path.splitext (filename)[0]
 if len (dirnames) > 0:
     tablename = dirnames + [tablename]
     tablename = '_'.join (tablename)
+
+if args.prefix:
+    tablename = args.prefix + '_' + tablename
 
 if tablename in sqlite_keywords: tablename += '_'
 
@@ -273,7 +277,7 @@ if args.print_inserts: print (insert_stmt)
 
 
 
-if args.verbose > 0: print (f'---> Processing .DTA file: {args.data_file}')
+if args.verbose > 0: print (f'---> Processing .DTA file: {args.data_file}', flush=True)
 with open (args.data_file, 'rb') as f:
     f.readline()                # get rid of the header line
     lineno = 1
