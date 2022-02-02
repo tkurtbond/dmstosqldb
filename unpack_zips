@@ -1,0 +1,23 @@
+#! /usr/bin/env bash
+
+# As it turns out, there are multiple drives in the logical name
+# SIS$DATA, so it is possible for there to be files with the same
+# filenames on multiple devices.  So, we need to unzip the zip files
+# with the .DTA files in separate directories named after thee device
+# they came from.
+
+work_dir=/Volumes/MHSTWork/work
+zips_dir=/Volumes/MHSTWork/transfer/full-drop
+
+# log_file=$(incf $work_dir/Log.run_process_dtas)
+
+
+find $zips_dir -name \*-\*.zip |
+    while read zipname
+    do
+        top_dir=$(echo $(basename $zipname) | sed -E 's/-[a-z]+\.zip//')
+        unzipping_dir=$work_dir/$top_dir
+        [[ -d $unzipping_dir ]] || mkdir $unzipping_dir
+        (cd $unzipping_dir &&
+         unzip $zipname)
+    done
