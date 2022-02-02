@@ -18,7 +18,7 @@ parser.add_argument ('--drop-directories', '-D', dest='drop_directories', defaul
 parser.add_argument ('--print-create', '-C', dest='print_create', action='store_true', help='Print the CREATE statements.')
 parser.add_argument ('--print-inserts', '-I', dest='print_inserts', action='store_true', help='Print the INSERT statements.')
 parser.add_argument ('--verbose', '-v', dest='verbose', action='count', default=0, help='Use verbose output.  Specifying more than once increases verbosity.')
-parser.add_argument ('--debug', '-d', dest='debug', action='store_true', help='Use debug output.')
+parser.add_argument ('--debug', '-d', dest='debug', action='count', default=0, help='Use debug output.  Repeat for more debugging output.')
 parser.add_argument ('--no-unique', '-U', dest='unique', action='store_false', help='Do not add uniqueness constraints for "no duplicates" keys.')
 parser.add_argument ('--no-data', dest='no_data', action='store_true', help='Do not process the .DTA file.')
 parser.add_argument ('--whole-rec', '-w', dest='whole_rec', action='store_true', help='Include .WHOLE_REC fields, which by tradition are overlays that conver the entire record and are only used for copying quickly from one file to another file with exactly the same fields, and so are not useful.')
@@ -30,6 +30,7 @@ args = parser.parse_args ()
 sqlite_keywords = {'abort','action','add','after','all','alter','always','analyze','and','as','asc','attach','autoincrement','before','begin','between','by','cascade','case','cast','check','collate','column','commit','conflict','constraint','create','cross','current','current_date','current_time','current_timestamp','database','default','deferrable','deferred','delete','desc','detach','distinct','do','drop','each','else','end','escape','except','exclude','exclusive','exists','explain','fail','filter','first','following','for','foreign','from','full','generated','glob','group','groups','having','if','ignore','immediate','in','index','indexed','initially','inner','insert','instead','intersect','into','is','isnull','join','key','last','left','like','limit','match','materialized','natural','no','not','nothing','notnull','null','nulls','of','offset','on','or','order','others','outer','over','partition','plan','pragma','preceding','primary','query','raise','range','recursive','references','regexp','reindex','release','rename','replace','restrict','returning','right','rollback','row','rows','savepoint','select','set','table','temp','temporary','then','ties','to','transaction','trigger','unbounded','union','unique','update','using','vacuum','values','view','virtual','when','where','window','with','without'}
 
 CAPITAL_D = ord ('D')
+digits_set = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'}
 
 class DMS_File:                 # Hold information about a Poise DMS file.
     def __init__ (self, filename, fields):
@@ -56,7 +57,7 @@ class DMS_Field:                # Hold information about a POISE DMS field.
         self.scale = scale
         self.flags = set (flags)
     def __str__ (self):
-        return f'DMS_Field(number={self.number},name="{self.name}",location={self.location},length={self.length},scale={self.location},flags={self.flags}'
+        return f'DMS_Field(number={self.number},name="{self.name}",location={self.location},length={self.length},scale={self.scale},flags={self.flags}'
     def __repr__ (self):
         return self.__str__ ()
     def is_numeric (self):
@@ -72,6 +73,8 @@ class DMS_Field:                # Hold information about a POISE DMS field.
     def is_ymd (self):
         return 'YMD date' in self.flags
     def is_unused (self):
+        # Unused fields, which are reserved for future use, have
+        # location of 1 and a length of 0.
         return self.location == 1 and self.length == 0
 
 def read_fields_file (fields_file):
@@ -82,13 +85,11 @@ def read_fields_file (fields_file):
             line = line.rstrip()
             [number, name, location, length, scale, flags] = line.split (';')
             number = int (number)
-            # Fields do NOT have to have a name, but if it doesn't it's the
-            # field number.
-            try:
-                n = int (name)
+            # Fields do NOT have to have a name, so field name can be blank.
+            if name == '':
                 # So use the number
                 name = f'field_{number}'
-            except:
+            else:
                 # Drop the leading ".".
                 # SQL keywords in upper case, table and field names in
                 # lower case.
@@ -99,12 +100,17 @@ def read_fields_file (fields_file):
             if name == "whole_rec" and not args.whole_rec: continue
             # Make sure we don't use an SQLite3 keyword.
             if name in sqlite_keywords: name = name + '_'
+            # POISE field names, despite what page 4-2 of the DMS-Plus
+            # System Reference Manual (Volume 1) says, do not have to
+            # start with a letter.  Sigh.
+            if name[0] in digits_set:
+                name = '_' + name
             location = int (location)
             length = int (length)
             scale = int (scale)
             flags = flags.split (',')
             field = DMS_Field (number, name, location, length, scale, flags)
-            if args.debug: print (field)
+            if args.debug > 0: print (field)
             fields.append (field)
         # We want the original filename, since that may help us figure out
         # what the table name should be.
@@ -198,15 +204,22 @@ for field in dms_file.fields_by_name.values():
             data_type = 'INTEGER'
     else:
         data_type  = 'TEXT'
-    #unique = ' UNIQUE' if field.is_unique () and args.unique else ''
+    comment = ''
     if field.is_key ():
+        comment = ' /* key'
         indexname = tablename + '_idx_' + field.name
         create_index = 'CREATE '
-        if args.unique and field.is_unique(): create_index += 'UNIQUE '
+        if field.is_unique():
+            comment += ', no duplicates'
+            if args.unique:
+                create_index += 'UNIQUE '
         create_index += 'INDEX ' + indexname 
         create_index += ' ON ' + tablename + ' (' + field.name + ')'
+        if not args.unique and field.is_unique ():
+            create_index += ' /* Should have been UNIQUE. */'
         indexes.append (create_index)
-    create += f'{field.name} {data_type}\n'
+        comment += '*/'
+    create += f'{field.name} {data_type}{comment}\n'
 create += ')'
 
 
@@ -228,7 +241,7 @@ except sqlite3.OperationalError as ex:
 cur = con.cursor ()
 
 # In SQLite3 dropping a table drops any indexes on it.
-cur.execute (f'DROP TABLE IF EXISTS {tablename};\n')
+cur.execute (f'DROP TABLE IF EXISTS {tablename}\n')
 cur.execute (create)
 for idx in indexes:
     cur.execute (idx)
@@ -270,7 +283,7 @@ with open (args.data_file, 'rb') as f:
         lineno = lineno + 1
         num_records += 1
         #data = data.rstrip ()
-        if args.debug: print (f'data: {data}')
+        if args.debug > 0: print (f'data: {data}')
         if args.verbose > 1: print (f'---> Working on record {num_records}')
         if data[0] == 0 and data[1] == CAPITAL_D:   # it is deleted, skip it.
             if args.verbose > 1: print (f'---> Skipping deleted record {num_records}')
@@ -279,7 +292,7 @@ with open (args.data_file, 'rb') as f:
         i = 0
         values = {}
         for field in dms_file.fields_by_name.values ():
-            if args.debug: print (field)
+            if args.debug > 1: print (field)
             i = i + 1
             if field.is_virtual ():
                 if args.verbose > 3: print (f'---> Skipping virtual field {field.name} (field #{field.number}) in data extraction.')
@@ -310,8 +323,7 @@ with open (args.data_file, 'rb') as f:
                     field1_info = f', field #1 is {field1_name} value "{values[field1_name]}"'
                 print (f'??? Invalid data {orig_d} for field {field.name} in file {dms_file.filename} on line {lineno}, record {num_records}{field1_info}')
                 print ('    ', ex)
-                # So, we'll just drop any non-ASCII characters
-                # ASCII character.
+                # So, we'll just drop any non-ASCII characters.
                 d_len = len (d)
                 d = bytes ([c for c in d if c <= 127])
                 new_d_len = len (d)
@@ -321,7 +333,7 @@ with open (args.data_file, 'rb') as f:
                 v = d.decode('ascii').strip ()
                 print (f'    Dropped {num_invalid} invalid character{plural}.')
                 print (f'    Converted data: {v}')
-            if args.debug: print (f'v: {v}')
+            if args.debug > 0: print (f'v: {v}')
             # POISE stores dates as numeric, which means that they need
             # zero padded, if they are MDY.  If not, the year is first
             # so won't need to be zero padded.
@@ -338,11 +350,22 @@ with open (args.data_file, 'rb') as f:
             if field.is_numeric () and not (field.is_mdy () or field.is_ymd ()):
                 # Numeric fields without data just have blanks (because these
                 # are fixed width fields, so they have to have something),
-                # blanks which by the time we get here have been discarded.
+                # By the time we get here blanks have been discarded.
                 if v == '': v = None
                 else:
                     try:
+                        # The number "-12.23" in an 8 character numeric field
+                        # is stored as "-   12.23".  So, if the first character
+                        # of the value is "-", drop it, trim the spaces, and
+                        # use that.  Remember to multiply by -1!
+                        if v[0] == '-':
+                            v_is_neg = True
+                            v = v[1:].strip ()
+                        else:
+                            v_is_neg = False
                         v = int (v)
+                        if v_is_neg:
+                            v = v * -1 
                         # Only adjust for decimal point if the actual data was
                         # an integer.  
 
