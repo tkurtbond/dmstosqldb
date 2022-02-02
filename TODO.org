@@ -4,22 +4,27 @@
   delete one of the records in the middle.
 * DONE Check that dmstosqldb works with unnamed fields.
   Check that DMSFIELDS.EXE works properly with them, too.
-* TODO Check that dmstosqldb works with filenames that have version numbers.
-* TODO Make one of the records in TEST.DTA have no data in a numeric field.
+* DONE Check that dmstosqldb works with filenames that have version numbers.
+* DONE Make one of the records in TEST.DTA have no data in a numeric field.
   Edited TEST.DTA to put blanks in .SCALED_NUM in Record 3, and ran
   dmstosqldb and that seems to work fine.
 
   Need to change test data on the VAX so that Record 3 has nothing in
   .SCALED_NUM. 
-* TODO Change *_*dsc.lis to *.*lis, and *_flds.lis to *.flds.
-* TODO Make sure one of the records in TEST.DTA has a negative number in it.
-* TODO Change dmsfields so field names don't become numbers if they have no name?
+* DONE Change *_*dsc.lis to *.*lis, and *_flds.lis to *.flds.
+* DONE Make sure one of the records in TEST.DTA has a negative number in it.
+  I made Record 5's .SCALED_NUM be -50.05.
+* DONE Change dmsfields so field names don't become numbers if they have no name?
   This way _flds.lis will have nothing in the fieldname field instead
   of a number.
 * DONE Add CREATE INDEX statements.
-* TODO Add .WHOLE_REC to TEST.DTA.
-* TODO Check what unused fields show up as.
+* DONE Add .WHOLE_REC to TEST.DTA.
+* DONE Check what unused fields show up as.
 
   Looking at DEEP:DMINES, it looks like they show up as unnamed text
   fields.  Looking at DMINES_FLDS.LIS it looks like they start in
-  position 1 and have a zero length.  Should I omit them entirely?
+  position 1 and have a zero length.  (Checking the POISE docs, that's
+  actually specified.)  Should I omit them entirely?  Yes, because
+  they can't have any data.
+
+  Added one to TEST.DTA.
