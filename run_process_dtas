@@ -1,6 +1,16 @@
 #! /usr/bin/env bash
+
 # You can pass additional arguments to the process_dtas script as parameters
 # to this script.  They should be be command options.
+
+# This script runs process_dtas, setting things up to match the
+# specific setup of the files exported from the Safety Information
+# System.  If you are not working with those files this script will
+# need adapting.
+
+# You will probably have to adapt the definitions of the variables
+# dmstosqldb_dir, work_dir, and data_dir, found below, before running
+# this script.
 
 incf () {
     # Construct a filename from PREFIX, "_YYYY-MM-DD",  optionally _N (where N
