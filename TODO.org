@@ -28,3 +28,4 @@
   they can't have any data.
 
   Added one to TEST.DTA.
+* TODO Rename everything form TEST to EXAMPLE.
