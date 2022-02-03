@@ -28,4 +28,5 @@
   they can't have any data.
 
   Added one to TEST.DTA.
-* TODO Rename everything form TEST to EXAMPLE.
+* DONE Rename everything form TEST to EXAMPLE.
+* TODO Get prefix from device name in dbmstosqldb instead of in process_dtas.
