@@ -1,10 +1,12 @@
 #! /usr/bin/env bash
 
+[[ $1 == -p ]] && { use_prefix=true; shift 1; } || use_prefix=''
+
 (( $# >= 3 )) || {
     echo 1>&2 "$0: Expected at least 3 arguments, got $#.  Arguments: " "$@"
     cat <<EOF 1>&2
 
-usage: $0 converter db_name base_directory [converter_args ...]
+usage: $0 [-p] converter db_name base_directory [converter_args ...]
 
 converter is the program that reads a field description file and a
 .DTA file and writes the data therein to an SQLite database.
@@ -17,6 +19,10 @@ field description files (*.flds) and .DTA files.
 
 Any other arguments after that are passed to the converter program,
 before it's other three arguments, so they should be command options.
+
+If the option -p is specified, the directory prefix is extracted from
+the names of the .DTA files and used to prefix the names of the SQL
+tables.
 
 EOF
     exit 1
@@ -40,15 +46,16 @@ find $base_directory -iname \*.dta -print | sed 's#^\./##' |
         # DEVICE-DIRECTORY.zip, which the unpack_zips script uses to
         # unzip them to directories named after the DEVICE portion of
         # the zip name.  They all unpack into mines/... under that, so
-        # if we delete everything up to the portion before '/mines/'
-        # and everything after it we'll have the device name.
-        prefix=$(echo $dta_filename | sed -E 's#^.*/([a-z0-9]+)/mines/.*$#\1#')
+        # if we delete everything up to the "/" before the portion
+        # before '/mines/', save it, and delete everything after it
+        # we'll have the device name.
+        [[ -n $use_prefix ]] && {
+            prefix=--prefix=$(echo $dta_filename | sed -E 's#^.*/([a-z0-9]+)/mines/.*$#\1#')
+        } || prefix=''
         flds_filename=$(dirname $dta_filename)/$(basename $dta_filename .dta).flds
         [[ -e $flds_filename ]] || {
             echo '***> ' $dta_filename has no matching $flds_filename, skipping
             continue
         }
-        $converter --prefix=$prefix "$@" $db_name $flds_filename $dta_filename 
+        $converter $prefix "$@" $db_name $flds_filename $dta_filename 
     done
-
-
