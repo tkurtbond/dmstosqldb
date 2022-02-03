@@ -1,4 +1,4 @@
-MPL$DATA:[MPL.TKB.DMSFIELDS.TEST]TEST.DSC;0
+MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE.DSC;0
 1;.KEY;1;5;0;non-updatable,numeric,initial entry,non-date,key,no duplicate keys
 2;.TEXT;6;20;0;non-numeric,initial entry,non-date
 3;.CODE;36;2;0;non-numeric,initial entry,non-date
@@ -16,4 +16,7 @@ MPL$DATA:[MPL.TKB.DMSFIELDS.TEST]TEST.DSC;0
 15;;62;2;0;non-numeric,initial entry,non-date
 16;;1;0;0;non-updatable,non-numeric,non-transferable,non-date
 17;.UNSCALED_NUM;64;5;0;numeric,initial entry,non-date
-18;.WHOLE_REC;1;68;0;non-numeric,non-date
+18;.WHOLE_REC;1;73;0;non-numeric,non-date
+19;.ALTKEY;69;5;0;non-numeric,initial entry,non-date,key,duplicate keys
+20;.ALTPREFIX;69;3;0;non-updatable,non-numeric,non-date
+21;.ALTSUFFIX;72;2;0;non-updatable,non-numeric,non-date

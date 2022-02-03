@@ -1,6 +1,6 @@
 #! /usr/bin/env bash
 
-# This assumes the name in test.flds is 
-# MPL$DATA:[MPL.TKB.DMSFIELDS.TEST]TEST.DSC
+# This assumes the name in example_fullname.flds is 
+# MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE.DSC
 ./dmstosqldb --drop=4 --verbose --verbose --print-create --print-insert --debug \
-             test/test.db test/test_fullname.flds test/test.dta "$@"
+             example/example.db example/example_fullname.flds example/example.dta "$@"

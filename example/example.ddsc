@@ -1,7 +1,7 @@
-01-Feb-22 01:04 PM                                                      Page 1
-                     MPL$DATA:[MPL.TKB.DMSFIELDS.TEST]TEST
+03-Feb-22 09:22 AM                                                      Page 1
+                  MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
-                                 TEST DSC LIST
+                                EXAMPLE DSC LIST
 
 Fld  Location   Len Explanation                    Field Name      Flags   DP
      Prompt Text       Edit Mask                        Code Prefix
@@ -51,10 +51,10 @@ Fld  Location   Len Explanation                    Field Name      Flags   DP
  15)   62,63      2 Unnamed Field                                 (U IT  )
      <Explanation>     <No mask>                        <No prefix>
 
-01-Feb-22 01:04 PM                                                      Page 2
-                     MPL$DATA:[MPL.TKB.DMSFIELDS.TEST]TEST
+03-Feb-22 09:22 AM                                                      Page 2
+                  MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
-                                 TEST DSC LIST
+                                EXAMPLE DSC LIST
 
 Fld  Location   Len Explanation                    Field Name      Flags   DP
      Prompt Text       Edit Mask                        Code Prefix
@@ -65,7 +65,16 @@ Fld  Location   Len Explanation                    Field Name      Flags   DP
  17)   64,68      5 Unscaled Number                .UNSCALED_NUM  (UNIT  )  0
      <Explanation>     <No mask>                        <No prefix>
 
- 18)    1,68     68 Whole Record                   .WHOLE_REC     (U  T  )
+ 18)    1,73     73 Whole Record                   .WHOLE_REC     (U  T  )
+     <Explanation>     <No mask>                        <No prefix>
+
+ 19)   69,73      5 Alternate Key                  .ALTKEY        (U ITKD)
+     <Explanation>     <No mask>                        <No prefix>  Key 1
+
+ 20)   69,71      3 Alt Prefix                     .ALTPREFIX     (   T  )
+     <Explanation>     <No mask>                        <No prefix>
+
+ 21)   72,73      2 Alt Suffix                     .ALTSUFFIX     (   T  )
      <Explanation>     <No mask>                        <No prefix>
 
 

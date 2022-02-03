@@ -19,7 +19,7 @@ incf () {
     testname="${fileprefix}${suffix}"
     while true
     do
-      [ ! -e "$testname" ] && break
+      [[ ! -e "$testname" ]] && break
       ((i++))
       testname="${fileprefix}${sep2}${i}${suffix}"
     done
@@ -34,7 +34,7 @@ log_file=$(incf $work_dir/Log.run_process_dtas)
 
 rm -v $work_dir/alldirs.db
 
-time $dmstosqldb_dir/process_dtas \
+time $dmstosqldb_dir/process_dtas -p \
     $dmstosqldb_dir/dmstosqldb \
     $work_dir/alldirs.db \
     $data_dir/ \

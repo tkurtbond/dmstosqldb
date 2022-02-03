@@ -1,7 +1,7 @@
-01-Feb-22 01:04 PM                                                      Page 1
-                     MPL$DATA:[MPL.TKB.DMSFIELDS.TEST]TEST
+03-Feb-22 09:22 AM                                                      Page 1
+                  MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
-                                 TEST DSC LIST
+                                EXAMPLE DSC LIST
 
 Field 1:     .KEY            
   1) Fst,Lst:    1,5    (   5)  Key 0        6) Update ? NO
@@ -34,7 +34,7 @@ Field 4:     .CODE_DESC
   Path to actual data:
      Field .CODE in current file
        locates key .CODE in CODES
-         (MPL$DATA:[MPL.TKB.DMSFIELDS.TEST]CODES)
+         (MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES)
        where data comes from field .DESCRIPTION
 
 Field 5:     .DATE_MDY       
@@ -53,10 +53,10 @@ Field 6:     .DATE_YMD
   5) Initial? YES                           10) Numeric? YES/DATE=YMD
                                             11) Decimal: 0
 
-01-Feb-22 01:04 PM                                                      Page 2
-                     MPL$DATA:[MPL.TKB.DMSFIELDS.TEST]TEST
+03-Feb-22 09:22 AM                                                      Page 2
+                  MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
-                                 TEST DSC LIST
+                                EXAMPLE DSC LIST
 
 Field 7:     .SCALED_NUM     
   1) Fst,Lst:   54,61   (   8)               6) Update ? YES
@@ -108,10 +108,10 @@ Field 13:    .DATE_YMD_DAY
   4) Prompt : <Explanation>                  9) EditMsk: <None>
   5) Initial? NO                            10) Numeric? NO
 
-01-Feb-22 01:04 PM                                                      Page 3
-                     MPL$DATA:[MPL.TKB.DMSFIELDS.TEST]TEST
+03-Feb-22 09:22 AM                                                      Page 3
+                  MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
-                                 TEST DSC LIST
+                                EXAMPLE DSC LIST
 
 Field 14:    .OUT_OF_ORDER   
   1) Fst,Lst:   26,30   (   5)               6) Update ? YES
@@ -143,9 +143,35 @@ Field 17:    .UNSCALED_NUM
                                             11) Decimal: 0
 
 Field 18:    .WHOLE_REC      
-  1) Fst,Lst:    1,68   (  68)               6) Update ? YES
+  1) Fst,Lst:    1,73   (  73)               6) Update ? YES
   2) Explain: Whole Record                   7) Transf ? YES
   3) Heading: "Whole Record"                 8) CPrefix: <None>
+  4) Prompt : <Explanation>                  9) EditMsk: <None>
+  5) Initial? NO                            10) Numeric? NO
+
+Field 19:    .ALTKEY         
+  1) Fst,Lst:   69,73   (   5)  Key 1, Dup   6) Update ? YES
+  2) Explain: Alternate Key                  7) Transf ? YES
+  3) Heading: "Alt Key"                      8) CPrefix: <None>
+  4) Prompt : <Explanation>                  9) EditMsk: <None>
+  5) Initial? YES                           10) Numeric? NO
+
+Field 20:    .ALTPREFIX      
+  1) Fst,Lst:   69,71   (   3)               6) Update ? NO
+  2) Explain: Alt Prefix                     7) Transf ? YES
+  3) Heading: "AlP"                          8) CPrefix: <None>
+  4) Prompt : <Explanation>                  9) EditMsk: <None>
+  5) Initial? NO                            10) Numeric? NO
+
+03-Feb-22 09:22 AM                                                      Page 4
+                  MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
+
+                                EXAMPLE DSC LIST
+
+Field 21:    .ALTSUFFIX      
+  1) Fst,Lst:   72,73   (   2)               6) Update ? NO
+  2) Explain: Alt Suffix                     7) Transf ? YES
+  3) Heading: "AS"                           8) CPrefix: <None>
   4) Prompt : <Explanation>                  9) EditMsk: <None>
   5) Initial? NO                            10) Numeric? NO
 
