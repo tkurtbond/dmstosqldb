@@ -24,7 +24,7 @@ Requirements
 
 Make sure you have a recent version of Python_ installed as
 :cmd:`python3`.  :cmd:`dmstosqldb` and associated scripts assume a
-Unix style [#unix]_ environment, with bash_.  It is useful to have the 
+Unix style [#unix]_ environment, with bash_.  It is useful to have the
 `SQLite3 command line shell`_, :cmd:`sqlite3`, which allows you to
 interactively examine the example database.
 
@@ -110,22 +110,20 @@ Programs Provided
 
 * :cmd:`dmstosqldb` — The data converter.
 * :cmd:`test_dmstosqldb` — Run the data converter on the example
-  data. 
+  data.
 * :cmd:`process_dtas` — A convenient way to run the data converter on
   a large number of ``.DTA`` and ``.flds`` files, putting the results
   all in one SQLite3 database.
 * :cmd:`test_process_dtas` — Run the :cmd:`process_data` on the example
-  data. 
+  data.
 
 
 Running the Scripts on the Examples
 ===================================
 
-Execute ``./test_dmstosqldb`` to run the data converter, 
+Execute ``./test_dmstosqldb`` to run the data converter,
 :cmd:`dmstosqldb`, on the example data. This produces (if it exists
 already) or updates the SQLite3 database :file:`example/example.db`.
 
 Execute ``./test_process_dtas`` to use :cmd:`process_dtas` to run
-:cmd:`dmstosqldb` on the example data.  
-
-
+:cmd:`dmstosqldb` on the example data.
