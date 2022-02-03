@@ -2,8 +2,9 @@
 #!> dmstosqldb - read description of POISE DMS file and load the data into SQL.
 #
 # Run "dmstosqldb -h" for help.
-# This example uses SQLite3 specifically, but should be easy to adapt to other
-# SQL databases.
+#
+# This program uses SQLite3 specifically, but should be (relatively)
+# easy to adapt to other SQL databases.
 
 import argparse
 import os
@@ -171,7 +172,6 @@ tablename = os.path.splitext (filename)[0]
 # information can be carried along if needed.)  So, if everything is
 # going into one database, we need to include the directory names in
 # the table names.
-
 if len (dirnames) > 0:
     tablename = dirnames + [tablename]
     tablename = '_'.join (tablename)
