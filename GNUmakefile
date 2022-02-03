@@ -1,0 +1,7 @@
+all: AAAREADME.ms.pdf AAAREADME.html
+
+%.ms.pdf : %.rst
+	pandoc -r rst -w ms --template=tkb -V verywidemargins --lua-filter=general.lua -o $@ $<
+
+%.html : %.rst
+	pandoc -r rst -w html --lua-filter=general.lua -o $@ $<
