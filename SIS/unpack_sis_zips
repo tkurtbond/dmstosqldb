@@ -1,5 +1,7 @@
 #! /usr/bin/env bash
 
+# You can pass the name of a specific subdirectory to use in $1.
+
 # Because of hysterial raisons, it is possible for two .DTA files with
 # the same name to exist in directories with the same name on
 # different devices.  So, we need to unzip the zip files with the .DTA
@@ -12,21 +14,22 @@
 # both), we need to unpack them under different directories.  The
 # easiest thing to do is to use the DEVICE portion of the zip file
 # name as a directory under which to unpack them.
+[[ -n $1 ]] && sub_dir="$1" || sub_dir="specific-few-files"
 
-data_dir=/Volumes/MHSTWork/data
-zips_dir=/Volumes/MHSTWork/transfer/full-drop
+zips_dir=/Volumes/MHSTWork/transfer/$sub_dir
+data_dir=/Volumes/MHSTWork/data/$sub_dir
 
-# log_file=$(incf $data_dir/Log.run_process_dtas)
-
+[[ -d $data_dir ]] || mkdir -p $data_dir
 
 find $zips_dir -name \*-\*.zip |
     while read zipname
     do
+        echo zipname: $zipname
         # Get the DEVICE part of the name, create a directory with
         # that name, and unzip under that.
         device_dir=$(echo $(basename $zipname) | sed -E 's/-[a-z]+\.zip//')
         unzipping_dir=$data_dir/$device_dir
         [[ -d $unzipping_dir ]] || mkdir $unzipping_dir
-        (cd $unzipping_dir &&
-         unzip $zipname)
+        (cd $unzipping_dir && unzip $zipname)
     done
+(cd $data_dir && unzip $zips_dir/specific_field_info.zip)
