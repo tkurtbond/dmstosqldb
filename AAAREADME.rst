@@ -14,8 +14,10 @@ POISE DMS ``.DSC` file associated with the ``.DTA` file and creates a
 table in an SQLite3_ database using the Python standard library
 `module sqlite3`_ then reads all the data from the ``.DTA`` file and
 inserts it into the table.  It comes with a few other scripts for
-unpacking and processing the files from the Safety Information System,
-and a small example file showing many of its features.
+processing ``.DTA`` files and their associated field definition files,
+and a small example ``.DTA`` file and ``.flds`` file showing many of
+:cmd:`dmstosqldb`\ 's features along with supporting documentation
+about the example ``.DTA`` file.
 
 Requirements
 ============
@@ -60,16 +62,18 @@ DMS ``.DTA`` files:
 Example Files
 =============
 
-The directory :file:`test` contains the example files.
+The directory :file:`example` contains the example files.
 
-* :file:`test.dta` — The POISE DMS ``.DTA`` data file.
-* :file:`test.flds` — The field definitions file.
-* :file:`test.bdsc`, :file:`test.ddsc`, and :file:`test.fdsc` are the
+* :file:`example.dta` — The POISE DMS ``.DTA`` data file.
+* :file:`example.flds` — The field definitions file.
+* :file:`example.bdsc`, :file:`example.ddsc`, and :file:`example.fdsc` are the
   POISE description listings in the brief, double, and full formats.
   These contain additional details about the example data file.
-* :file:`test.data` — A listing of the data in :file:`test.dta`.
-* :file:`test.db` - An SQLite3 databases 
-* :file:`test_fullname.flds`, :file:`test_oddname.flds` — alternate
+* :file:`example.lis` — A listing of the data in :file:`example.dta`.
+* :file:`example.db` - An SQLite3 database created from
+  :file:`example.dta` and :file:`example.flds` or
+  :file:`example_fullname.flds`.
+* :file:`example_fullname.flds`, :file:`example_oddname.flds` — alternate
   versions of the field definitions file
 
 Format of the field definitions file
@@ -101,14 +105,6 @@ It can contain the following items:
 * virtual
 
 
-Running the Scripts on the Examples
-===================================
-
-Execute ``./test_dmstosqldb`` to run the data converter, 
-:cmd:`dmstosqldb`, on the test data. This produces (if it exists
-already) or updates the SQLite3 database :file:`test/test.db`.
-
-
 Programs Provided
 =================
 
@@ -118,7 +114,18 @@ Programs Provided
 * :cmd:`process_dtas` — A convenient way to run the data converter on
   a large number of ``.DTA`` and ``.flds`` files, putting the results
   all in one SQLite3 database.
-* :cmd:`test_process_dtas` — Run the :cmd:`process_data` on the test
+* :cmd:`test_process_dtas` — Run the :cmd:`process_data` on the example
   data. 
-* :cmd:`run_process_dtas` — A convenient way to run the data converter
-  on the data from the Safety Information System.
+
+
+Running the Scripts on the Examples
+===================================
+
+Execute ``./test_dmstosqldb`` to run the data converter, 
+:cmd:`dmstosqldb`, on the example data. This produces (if it exists
+already) or updates the SQLite3 database :file:`example/example.db`.
+
+Execute ``./test_process_dtas`` to use :cmd:`process_dtas` to run
+:cmd:`dmstosqldb` on the example data.  
+
+
