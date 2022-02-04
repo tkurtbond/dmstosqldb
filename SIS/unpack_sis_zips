@@ -32,4 +32,4 @@ find $zips_dir -name \*-\*.zip |
         [[ -d $unzipping_dir ]] || mkdir $unzipping_dir
         (cd $unzipping_dir && unzip $zipname)
     done
-(cd $data_dir && unzip $zips_dir/specific_field_info.zip)
+(cd $data_dir && unzip $zips_dir/field_info.zip)
