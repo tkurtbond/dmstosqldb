@@ -20,7 +20,7 @@ parser.add_argument ('--print-create', '-C', dest='print_create', action='store_
 parser.add_argument ('--print-inserts', '-I', dest='print_inserts', action='store_true', help='Print the INSERT statements.')
 parser.add_argument ('--verbose', '-v', dest='verbose', action='count', default=0, help='Use verbose output.  Specifying more than once increases verbosity.')
 parser.add_argument ('--debug', '-d', dest='debug', action='count', default=0, help='Use debug output.  Repeat for more debugging output.')
-parser.add_argument ('--no-unique', '-U', dest='unique', action='store_false', help='Do not add uniqueness constraints for "no duplicates" keys.')
+parser.add_argument ('--unique', '-u', dest='unique', action='store_true', help='Add uniqueness constraints for "no duplicates" keys.')
 parser.add_argument ('--no-data', dest='no_data', action='store_true', help='Do not process the .DTA file.')
 parser.add_argument ('--whole-rec', '-w', dest='whole_rec', action='store_true', help='Include .WHOLE_REC fields, which by tradition are overlays that conver the entire record and are only used for copying quickly from one file to another file with exactly the same fields, and so are not useful.')
 parser.add_argument ('--no-indexes', '-i', dest='indexes', action='store_false', help='Do not generate CREATE INDEX statements.')
