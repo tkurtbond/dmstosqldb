@@ -103,6 +103,7 @@ It can contain the following items:
 * non-date, MDY date, or YMD Date
 * key
 * virtual
+* primary key
 
 
 Programs Provided
