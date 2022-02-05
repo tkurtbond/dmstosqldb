@@ -29,4 +29,5 @@
 
   Added one to TEST.DTA.
 * DONE Rename everything form TEST to EXAMPLE.
-* TODO Get prefix from device name in dbmstosqldb instead of in process_dtas.
+* TODO Get prefix from device name in dbmstosqldb instead of in process_dtas?
+* TODO Remove "-V" from zip in zipit in dmsfields/descrip.mms.
