@@ -20,3 +20,6 @@ $1$DIA5:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE.DSC;
 19|.ALTKEY|69|5|0|non-numeric,initial entry,non-date,key,duplicate keys|
 20|.ALTPREFIX|69|3|0|non-updatable,non-numeric,non-date|
 21|.ALTSUFFIX|72|2|0|non-updatable,non-numeric,non-date|
+22|.ITEM|1|0|0|non-updatable,non-numeric,non-date,virtual|$1$DIA5:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES.DSC,.CODE,.CODE,.ITEM
+23|.OCODE|74|2|0|non-numeric,initial entry,non-date|
+24|.OCODEDESC|1|0|0|non-updatable,non-numeric,non-date,virtual|$1$DIA5:[MPL.TKB.DMSFIELDS.EXAMPLE]OCODES.DSC,.OCODE,.OCODE,.DESCRIPTION

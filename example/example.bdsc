@@ -1,7 +1,7 @@
-09-Feb-22 12:25 PM                                                      Page 1
+10-Feb-22 01:10 PM                                                      Page 1
                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
-                                EXAMPLE DSC LIST
+                             EXAMPLE BRIEF DSC LIST
 
 Fld  Location   Len Explanation                    Field Name      Flags   DP
 ---  --------   --- -----------                    ----------      -----   --
@@ -26,7 +26,11 @@ Fld  Location   Len Explanation                    Field Name      Flags   DP
  19)   69,73      5 Alternate Key                  .ALTKEY        (U ITKD)
  20)   69,71      3 Alt Prefix                     .ALTPREFIX     (   T  )
  21)   72,73      2 Alt Suffix                     .ALTSUFFIX     (   T  )
+ 22)  Path 1      8 Item                           .ITEM          (   T  )
+ 23)   74,75      2 OCode                          .OCODE         (U IT  )
+ 24)  Path 2     20 OCode Description              .OCODEDESC     (   T  )
 
 The following are paths from virtual fields to actual data fields:
 
  1) CODES
+ 2) OCODES

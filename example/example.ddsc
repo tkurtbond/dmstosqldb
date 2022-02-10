@@ -1,7 +1,7 @@
-09-Feb-22 12:25 PM                                                      Page 1
+10-Feb-22 01:10 PM                                                      Page 1
                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
-                                EXAMPLE DSC LIST
+                            EXAMPLE DOUBLE DSC LIST
 
 Fld  Location   Len Explanation                    Field Name      Flags   DP
      Prompt Text       Edit Mask                        Code Prefix
@@ -51,10 +51,10 @@ Fld  Location   Len Explanation                    Field Name      Flags   DP
  15)   62,63      2 Unnamed Field                                 (U IT  )
      <Explanation>     <No mask>                        <No prefix>
 
-09-Feb-22 12:25 PM                                                      Page 2
+10-Feb-22 01:10 PM                                                      Page 2
                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
-                                EXAMPLE DSC LIST
+                            EXAMPLE DOUBLE DSC LIST
 
 Fld  Location   Len Explanation                    Field Name      Flags   DP
      Prompt Text       Edit Mask                        Code Prefix
@@ -77,7 +77,17 @@ Fld  Location   Len Explanation                    Field Name      Flags   DP
  21)   72,73      2 Alt Suffix                     .ALTSUFFIX     (   T  )
      <Explanation>     <No mask>                        <No prefix>
 
+ 22)  Path 1      8 Item                           .ITEM          (   T  )
+     <Explanation>     <No mask>                        <No prefix>
+
+ 23)   74,75      2 OCode                          .OCODE         (U IT  )
+     <Explanation>     <No mask>                        <No prefix>
+
+ 24)  Path 2     20 OCode Description              .OCODEDESC     (   T  )
+     "OCode Desc"      <No mask>                        <No prefix>
+
 
 The following are paths from virtual fields to actual data fields:
 
  1) CODES
+ 2) OCODES
