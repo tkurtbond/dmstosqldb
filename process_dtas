@@ -35,7 +35,8 @@ base_directory="$3"
 
 shift 3
 
-find $base_directory -iname \*.dta -print | head -3 | sed 's#^\./##' |
+# add "| head -3 " after the find for debugging.
+find $base_directory -iname \*.dta -print | sed 's#^\./##' |
     while read dta_filename
     do
         flds_filename=$(dirname $dta_filename)/$(basename $dta_filename .dta).flds
