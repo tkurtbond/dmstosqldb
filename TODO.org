@@ -29,5 +29,8 @@
 
   Added one to TEST.DTA.
 * DONE Rename everything form TEST to EXAMPLE.
-* TODO Get prefix from device name in dbmstosqldb instead of in process_dtas?
+* TODO Get prefix from device name in dmstosqldb instead of in process_dtas?
 * DONE Remove "-V" from zip in zipit in dmsfields/descrip.mms.
+* TODO Check what happens when you run dmstosqldb in the C locale, or one of the ISO 8859-1.
+  Looks like macOS and Linux default to en_US.UTF-8.
+* TODO Move the SIS directory to its on repo?
