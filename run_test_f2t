@@ -1,0 +1,12 @@
+#! /usr/bin/env bash
+
+./test_f2t TEST
+./test_f2t TEST.DSC
+./test_f2t 'MPL$DATA:[MPL.TKB.FIELDS]TEST'
+./test_f2t 'MPL$DATA:[MPL.TKB.FIELDS]TEST.DSC'
+./test_f2t --use-directories 'MPL$DATA:[MPL.TKB.FIELDS]TEST.DSC'
+./test_f2t --use-directories --drop-directories=2 'MPL$DATA:[MPL.TKB.FIELDS]TEST.DSC'
+./test_f2t --use-device 'MPL$DATA:[MPL.TKB.FIELDS]TEST.DSC'
+./test_f2t --use-device '$1$DIA5:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE.DSC;10'
+./test_f2t --use-device --use-directories '$1$DIA5:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE.DSC;10'
+./test_f2t --prefix=PREFIX '$1$DIA5:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE.DSC;10'

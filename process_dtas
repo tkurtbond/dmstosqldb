@@ -35,27 +35,13 @@ base_directory="$3"
 
 shift 3
 
-find $base_directory -iname \*.dta -print | sed 's#^\./##' |
+find $base_directory -iname \*.dta -print | head -3 | sed 's#^\./##' |
     while read dta_filename
     do
-        # Because of hysterical raisins it is possible for two .DTA
-        # files with the same name to exist in directories with the
-        # same name on different devices.  So, we need to use the
-        # device name as a prefix in the SQL tablename.  The process
-        # used to create the zip files puts them in files named
-        # DEVICE-DIRECTORY.zip, which the unpack_zips script uses to
-        # unzip them to directories named after the DEVICE portion of
-        # the zip name.  They all unpack into mines/... under that, so
-        # if we delete everything up to the "/" before the portion
-        # before '/mines/', save it, and delete everything after it
-        # we'll have the device name.
-        [[ -n $use_prefix ]] && {
-            prefix=--prefix=$(echo $dta_filename | sed -E 's#^.*/([a-z0-9]+)/mines/.*$#\1#')
-        } || prefix=''
         flds_filename=$(dirname $dta_filename)/$(basename $dta_filename .dta).flds
         [[ -e $flds_filename ]] || {
             echo '***> ' $dta_filename has no matching $flds_filename, skipping
             continue
         }
-        $converter $prefix "$@" $db_name $flds_filename $dta_filename 
+        $converter "$@" $db_name $flds_filename $dta_filename 
     done

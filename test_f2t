@@ -1,0 +1,111 @@
+#! /usr/bin/env python3
+#!> test_f2t - Test filename_to_tablename.
+
+import argparse
+import os
+import sys
+
+sqlite_keywords = {'abort','action','add','after','all','alter','always','analyze','and','as','asc','attach','autoincrement','before','begin','between','by','cascade','case','cast','check','collate','column','commit','conflict','constraint','create','cross','current','current_date','current_time','current_timestamp','database','default','deferrable','deferred','delete','desc','detach','distinct','do','drop','each','else','end','escape','except','exclude','exclusive','exists','explain','fail','filter','first','following','for','foreign','from','full','generated','glob','group','groups','having','if','ignore','immediate','in','index','indexed','initially','inner','insert','instead','intersect','into','is','isnull','join','key','last','left','like','limit','match','materialized','natural','no','not','nothing','notnull','null','nulls','of','offset','on','or','order','others','outer','over','partition','plan','pragma','preceding','primary','query','raise','range','recursive','references','regexp','reindex','release','rename','replace','restrict','returning','right','rollback','row','rows','savepoint','select','set','table','temp','temporary','then','ties','to','transaction','trigger','unbounded','union','unique','update','using','vacuum','values','view','virtual','when','where','window','with','without'}
+
+parser = argparse.ArgumentParser (description='Read field definitions, create a SQL table to store them, read the data from the .DTA file, and write it to the SQL table.')
+parser.add_argument ('filenames', action='append', help='The filenames to operate on.')
+parser.add_argument ('--prefix', '-p', dest='prefix', default=None, help='Supply a prefix for the sql table name.')
+parser.add_argument ('--use-device', '-V', dest='use_device', action='store_true', help='Use the VMS device name as part of table names.')
+parser.add_argument ('--use-directories', '-U', dest='use_directories', action='store_true', help='Use the VMS directory names to create the table name.')
+parser.add_argument ('--drop-directories', '-D', dest='drop_directories', type=int, help='Drop N directories from original VMS data file name to create the table name.')
+
+
+def filename_to_tablename (filename):
+    def add (tablename, element):
+        if tablename == '':
+            tablename = element
+        else:
+            tablename = tablename + '_' + element
+        return tablename
+    
+    orig_filename = filename    # Save it for error messages
+    # The filename may look like any of the following, depending on how
+    # the filename was specified to the program that produced the field
+    # listing:
+    #
+    # * TEST
+    # * TEST.DSC
+    # * MPL$DATA:[MPL.TKB.FIELDS]TEST
+    # * MPL$DATA:[MPL.TKB.FIELDS]TEST.DSC
+    #
+    # A full VMS filename is DEVICE:[DIRECTORIES]FILENAME.EXTENSION;VERSION
+    # (We're ignoring the existance of node names entirely.)
+
+    # We may need the directory names part to create the name of the
+    # table SQL, since there may be DMS files in multiple directories
+    # with the same name.  Moreover, we may need the device name,
+    # since they can be on separate devices.  Oh, the horror!
+    # Well, ok, it's not THAT bad.
+
+    # Always get rid of the version portion of the name.
+    pos = filename.find (';')
+    if pos >= 0: filename = filename[:pos - 1]
+
+    device = ''
+    pos = filename.find (':')
+    if pos >= 0:
+        device = filename[0:pos]
+        filename = filename[pos+1:]
+
+    # Cleanup device name.
+    device = device.removeprefix ('$1$')
+    if device.find ('$'):
+        parts = device.split ('$')
+        device = '_'.join (parts)
+
+    dirnames = ''
+    pos = filename.find ('[')
+    if pos >= 0:
+        pos2 = filename.find (']')
+        dirnames = filename[pos+1:pos2]
+        filename = filename[pos2+1:]
+    if dirnames == '':
+        dirnames = []
+    else:
+        dirnames = dirnames.split ('.')
+
+    # By the time we get here, filename should be FILENAME.TYPE,
+    # possibly without the .TYPE.  Get rid of it, if it is there.
+    filename = os.path.splitext (filename)[0]
+        
+    tablename = ''
+    if args.prefix:
+        tablename = add (tablename, args.prefix)
+
+    if args.use_device:
+        if device == '':
+            sys.exit ('fatal error: No device found, but user specified to use the device in the tablename.  Filename: %s' % (orig_filename,))
+        tablename = add (tablename, device)
+
+    if args.use_directories:
+        if args.drop_directories:
+            if args.drop_directories <= 0:
+                sys.exit ('fatal error: Can only drop a positive number of directories, not %d.  Filename: %s' % (args.drop_directories, orig_filename))
+            if len (dirnames) < args.drop_directories + 1:
+                sys.exit ('Not enough directories in original VMS filename; expected %d or more, to drop %d.  Found %d.  Filename: %s.' %
+                          (args.drop_directories + 1, args.drop_directories, orig_filename))
+            dirnames = dirnames[args.drop_directories:]
+        tablename = add (tablename, '_'.join (dirnames))
+
+    # By the time we get here, filename should be FILENAME.TYPE,
+    # possibly without the .TYPE.  Get rid of it, if it is there.
+    filename = os.path.splitext (filename)[0]
+
+    tablename = add (tablename, filename)
+    if tablename in sqlite_keywords: tablename += '_'
+
+    #if args.verbose > 0: print (f'---> SQL table name: {tablename}')
+
+    return tablename
+
+args = parser.parse_args ()
+
+for filename in args.filenames:
+    filename = filename.rstrip ()
+    tablename = filename_to_tablename (filename)
+    print (f'{filename} became {tablename}')

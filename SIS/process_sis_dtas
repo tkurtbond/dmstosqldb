@@ -91,11 +91,11 @@ echo log_file: $log_file
 [[ -d $work_dir ]] || mkdir -p $work_dir || error 2 "Can't make work directory $work_dir"
 [[ -x $dmstosqldb_dir/dmstosqldb ]] || error 3 "converter program not executable: $dmstosqldb_dir/dmstosqldb"
 [[ -x $dmstosqldb_dir/process_dtas ]] || error 3 "converter program not executable: $dmstosqldb_dir/process_dtas"
-[[ -r $work_dir/$db_name ]] && rm -v $work_dir/$db_name
+[[ -r $work_dir/$db_name ]] && rm -v $work_dir/$db_name # Remove the database if it already exists.
 
 time $dmstosqldb_dir/process_dtas -p \
     $dmstosqldb_dir/dmstosqldb \
     $work_dir/$db_name \
     $data_dir/ \
-    --drop-directories=1 --verbose "$@" 2>&1 |
+    --use-directories --drop-directories=1 --verbose "$@" 2>&1 |
     tee $log_file
