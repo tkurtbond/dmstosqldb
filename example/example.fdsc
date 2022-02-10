@@ -1,4 +1,4 @@
-03-Feb-22 09:22 AM                                                      Page 1
+09-Feb-22 12:25 PM                                                      Page 1
                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                                 EXAMPLE DSC LIST
@@ -53,7 +53,7 @@ Field 6:     .DATE_YMD
   5) Initial? YES                           10) Numeric? YES/DATE=YMD
                                             11) Decimal: 0
 
-03-Feb-22 09:22 AM                                                      Page 2
+09-Feb-22 12:25 PM                                                      Page 2
                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                                 EXAMPLE DSC LIST
@@ -108,7 +108,7 @@ Field 13:    .DATE_YMD_DAY
   4) Prompt : <Explanation>                  9) EditMsk: <None>
   5) Initial? NO                            10) Numeric? NO
 
-03-Feb-22 09:22 AM                                                      Page 3
+09-Feb-22 12:25 PM                                                      Page 3
                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                                 EXAMPLE DSC LIST
@@ -163,7 +163,7 @@ Field 20:    .ALTPREFIX
   4) Prompt : <Explanation>                  9) EditMsk: <None>
   5) Initial? NO                            10) Numeric? NO
 
-03-Feb-22 09:22 AM                                                      Page 4
+09-Feb-22 12:25 PM                                                      Page 4
                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                                 EXAMPLE DSC LIST

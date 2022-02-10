@@ -44,9 +44,9 @@ error () {
 }
 
 
-dmstosqldb_path=~tkb/job/MPL/MHST/dmstosqldb/dmstosqldb
-data_dir=/Volumes/MHSTWork/data
-work_dir=/Volumes/MHSTWork/work
+dmstosqldb_dir=~tkb/job/MPL/MHST/dmstosqldb
+data_dir=/Volumes/MHSTWork/data/specific
+work_dir=/Volumes/MHSTWork/work/specific
 db_name=converted.db
 log_file=$(incf $work_dir/Log.run_process_dtas)
 
@@ -79,7 +79,7 @@ EOF
     exit 1
 }
 
-log_file=$(incf $work_dir/run_process_dta .log)
+log_file=$(incf $work_dir/process_sis_dtas .log)
 
 echo data_dir: $data_dir
 echo work_dir: $work_dir
@@ -89,12 +89,13 @@ echo log_file: $log_file
 
 [[ -d $data_dir ]] || mkdir -p $data_dir || error 1 "Can't make data directory $data_dir"
 [[ -d $work_dir ]] || mkdir -p $work_dir || error 2 "Can't make work directory $work_dir"
-[[ -x $dmstosqldb_path ]] || error 3 "converter program not executable: $dmstosqldb_path"
+[[ -x $dmstosqldb_dir/dmstosqldb ]] || error 3 "converter program not executable: $dmstosqldb_dir/dmstosqldb"
+[[ -x $dmstosqldb_dir/process_dtas ]] || error 3 "converter program not executable: $dmstosqldb_dir/process_dtas"
 [[ -r $work_dir/$db_name ]] && rm -v $work_dir/$db_name
 
 time $dmstosqldb_dir/process_dtas -p \
     $dmstosqldb_dir/dmstosqldb \
     $work_dir/$db_name \
     $data_dir/ \
-    --drop-directories=1 --verbose --no-unique "$@"                      2>&1 |
+    --drop-directories=1 --verbose "$@" 2>&1 |
     tee $log_file
