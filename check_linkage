@@ -1,0 +1,5 @@
+#! /usr/bin/env bash
+find /Volumes/MHSTWork/data/specific \
+     -type f -name \*.flds -exec grep -H -e virtual \{\} + | 
+    sed -E 's#^([^:]+):(.+)$#\1|\2#' | grep -E ',[0-9]+' |
+    ./check_linkage1

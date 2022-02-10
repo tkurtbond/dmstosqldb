@@ -1,0 +1,5 @@
+#! /usr/bin/env bash
+
+find /Volumes/MHSTWork/data/specific \
+     -type f -name \*.flds -exec head -n1 \{\} \; |
+    ./check_filenames1

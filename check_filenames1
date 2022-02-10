@@ -1,0 +1,25 @@
+#! /usr/bin/env python3
+
+import sys
+
+# filespecs look like this: ZRA6:[MINES.INSPECT]TINSPEC1993.DSC;
+
+filenames = {}
+
+for filespec in sys.stdin:
+    filespec = filespec.rstrip ()
+    rbracket = filespec.find (']')
+    version = filespec.find (';')
+    if version == -1: version = len (filespec)
+    filename = filespec[rbracket+1:version]
+    if filename in filenames:
+        filenames[filename].append (filespec)
+    else:
+        filenames[filename] = [filespec]
+
+for filename in filenames:
+    if len (filenames[filename]) > 1:
+        print (f'* Duplicated filename `{filename}` appears in:')
+        for filespec in filenames[filename]:
+            print (f'  - `{filespec}`')
+
