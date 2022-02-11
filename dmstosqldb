@@ -262,7 +262,9 @@ for field in dms_file.fields_by_name.values():
         #############################################################################################################################
         # As it turns out, SQLite3 only enforces foreign key constraints if the current connection has executed the SQL command
         # "PRAGMA foreign_keys = ON;".  See:
+        #
         #     https://www.sqlite.org/foreignkeys.html
+        #
         # This means that we can add the foreign key constraints even though the referenced table may not exist yet.  This eases
         # the task of this program considerably.  To do this with a database that does not allow turning off the foreign key
         # constraints you have two approaches:
