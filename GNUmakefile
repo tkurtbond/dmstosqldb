@@ -1,5 +1,6 @@
-all:	README.pdf README.html example/example.pdf example/example.html \
-	SIS/SIS.pdf SIS/SIS.html
+all:	README.pdf README.html example/example.pdf example/example.html example/example-graph.pdf \
+	SIS/SIS.pdf SIS/SIS.html SIS/sis-check-linkage.html SIS/sis-check-filenames.html \
+	SIS/sis-graph.partial SIS/sis-graph.dot SIS/sis-graph.pdf
 
 %.pdf : %.rst
 	pandoc -r rst -w ms --template=pandoc/tkb -V verywidemargins \
@@ -7,11 +8,30 @@ all:	README.pdf README.html example/example.pdf example/example.html \
 		--lua-filter=pandoc/general.lua \
 		-o $@ $<
 
+example/example-graph.partial: example/example.dta example/example.flds example/codes.dta example/codes.flds example/ocodes.dta example/ocodes.flds
+	./test_process_dtas
+
+SIS/sis-check-linkage.html:
+	misc/check_linkage | pandoc -r rst -w html --lua-filter=general.lua -o $@
+
+SIS/sis-check-filenames.html:
+	misc/check_filenames | pandoc -r rst --lua-filter=general.lua -w html -o $@
+
+SIS/sis-graph.partial: /Volumes/MHSTWork/work/specific/sis-graph.partial
+	cp -v $< $@
+
+%.dot : %.partial
+	./complete_graph <$< >$@
+
+%.pdf : %.dot
+	dot -Tpdf -o $@ $<
+
 %.html : %.rst
 	pandoc -r rst -w html --lua-filter=pandoc/general.lua -o $@ $<
 
 clean:
 	- rm -v README.{pdf,html} example/example.{pdf,html} SIS/SIS.{pdf,html}
+	- rm -v example/example-graph.{partial,pdf}
 
 zipit:
 	cd .. && { ZF="dmstosqldb-`date '+%Y-%m-%d'`.zip"; rm $$ZF; zip -r $$ZF dmstosqldb/ -x .\* \*/.~/\* \*/.git\* \*/.git/\*; }

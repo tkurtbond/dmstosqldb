@@ -1,5 +1,5 @@
 #! /usr/bin/env python3
-#!> dmstosqldb - read description of POISE DMS file and load the data into SQL.
+#> dmstosqldb -- read description of POISE DMS file and load the data into SQL.
 #
 # Run "dmstosqldb -h" for help.
 #
@@ -7,6 +7,7 @@
 # easy to adapt to other SQL databases.
 
 import argparse
+import collections
 import os
 import sqlite3
 import sys
@@ -24,6 +25,7 @@ parser.add_argument ('--no-data', dest='no_data', action='store_true', help='Do 
 parser.add_argument ('--whole-rec', '-w', dest='whole_rec', action='store_true', help='Include .WHOLE_REC fields, which by tradition are overlays that conver the entire record and are only used for copying quickly from one file to another file with exactly the same fields, and so are not useful.')
 parser.add_argument ('--no-indexes', '-i', dest='indexes', action='store_false', help='Do not generate CREATE INDEX statements.')
 parser.add_argument ('--prefix', '-p', dest='prefix', default=None, help='Supply a prefix for the sql table name.')
+parser.add_argument ('--partial-graph', '-G', dest='partial_graph', default=None, help='Append partial graph information for the dot command to the file PARTIAL_GRAPH.')
 parser.add_argument ('--use-device', '-V', dest='use_device', action='store_true', help='Use the VMS device name as part of table names.')
 parser.add_argument ('--use-directories', '-U', dest='use_directories', action='store_true', help='Use the VMS directory names to create the table name.')
 parser.add_argument ('--drop-directories', '-D', dest='drop_directories', default=0, type=int, help='Drop N directories from original VMS data file name to create the table name.')
@@ -238,6 +240,8 @@ def read_fields_file (fields_file):
         return DMS_File (filename, fields)
     
 if args.verbose > 0: print (f'===> Processing field definitions file: {args.fields_file}', flush=True)
+if args.verbose > 0: print (f'---> Verbosity: {args.verbose}')
+
 dms_file = read_fields_file (args.fields_file)
 
 tablename = filename_to_tablename (dms_file.filename)
@@ -250,6 +254,15 @@ class Foreign_Key:
         self.constraint = constraint
         self.destinations = [destination]
 
+if args.partial_graph:
+    if args.verbose > 3: print (f'---> Accumulating partial graph information in {args.partial_graph}')
+    partial_graph = open (args.partial_graph, 'a')
+    link_keys = collections.OrderedDict ()
+else:
+    partial_graph = None
+    link_keys = None
+
+
 i = 0
 for field in dms_file.fields_by_name.values():
     i = i + 1
@@ -258,7 +271,7 @@ for field in dms_file.fields_by_name.values():
             # It shouldn't be possible to have a virtual field without accompanying linkage.
             print ('@@@> Internal error: linkage missing for virtual field!')
             continue
-        if args.verbose > 3: print (f'---> Accumulating foreign key constraints for virtual field {field.name} (field #{field.number})')
+        if args.verbose > 3: print (f'---> Adding foreign key constraints for virtual field {field.name} (field #{field.number})')
         foreign_tablename = filename_to_tablename (field.linkage.link_file_name).lower ()
         link_key = to_sql (field.linkage.link_key[1:].lower ()) # get rid of . in field name.
         link_file_key = to_sql (field.linkage.link_file_key[1:].lower ())
@@ -270,8 +283,15 @@ for field in dms_file.fields_by_name.values():
             foreign_keys[constraint_name].destinations.append (link_file_data + ' as ' + field.name)
         else:
             foreign_keys[constraint_name] = Foreign_Key (constraint, link_file_data + ' as ' + field.name)
-        if args.verbose > 3: print (f'---> Skipping virtual field {field.name} (field #{field.number}) in CREATE statements.')
-        
+        if args.partial_graph:
+            if args.verbose > 3: print (f'---> writing edge information linkage for field {field.name} (field #{field.number})')
+            # Generate partial graph information.
+            if not link_key in link_keys: link_keys[link_key] = True
+            # Write edge information
+            #partial_graph.write (f'  "{tablename}":"{link_key}" -> "{foreign_tablename}":"{link_file_data}" [ label="{link_file_key}" ]\n')
+            partial_graph.write (f'edge|{tablename}|{link_key}|{foreign_tablename}|{link_file_key}|{link_file_data}\n')
+        # Since the field is virtual we can skip the rest of the normal field processing.
+        if args.verbose > 3: print (f'---> Skipping virtual field {field.name} (field #{field.number}), not creating a column in the CREATE statement.')
         continue
     if field.name == "whole_rec" and not args.whole_rec:
         if args.verbose > 3: print (f'---> Skipping .WHOLE_REC (field #{field.number}) in CREATE statements.')
@@ -312,11 +332,22 @@ for constraint_name in foreign_keys:
     create += ' */\n'
 create += ')'
 
-
 if args.print_create:
     print (create)
     for idx in indexes:
         print (idx)
+
+if args.partial_graph:
+    # partial_graph.write (f'  "{tablename}" [ label="{tablename}')
+    # for field in link_keys:
+    #     partial_graph.write (f' | <{field}>{field} ')
+    # partial_graph.write ('" ]\n')
+    if len (link_keys) > 0:
+        # We don't need to write a source line unless it is actually a source; i.e., has link_keys.
+        partial_graph.write (f'source|{tablename}')
+        for column in link_keys:
+            partial_graph.write (f'|{column}')
+        partial_graph.write ('\n')
 
 if args.no_data:
     sys.exit ('Not processing data file!')
@@ -395,7 +426,7 @@ with open (args.data_file, 'rb') as f:
                 if args.verbose > 3: print (f'---> Skipping .WHOLE_REC (field #{field.number}) in data extraction.')
                 continue
             if field.is_unused ():
-                if args.verbose > 3: print (f'---> Skipping unused field #{field.number}  in data extraction.')
+                if args.verbose > 3: print (f'---> Skipping unused field #{field.number} in data extraction.')
                 continue
             # POISE field locations start at 1, but Python string indexes
             # start at 0
@@ -415,8 +446,8 @@ with open (args.data_file, 'rb') as f:
                 field1_info = ''
                 if field1_name in values:
                     field1_info = f', field #1 is {field1_name} value "{values[field1_name]}"'
-                print (f'??? Invalid data {orig_d} for field {field.name} in file {dms_file.filename} on line {lineno}, record {num_records}{field1_info}')
-                print ('    ', ex)
+                print (f'???> Invalid data {orig_d} for field {field.name} in file {dms_file.filename} on line {lineno}, record {num_records}{field1_info}')
+                print ('     ', ex)
                 # So, we'll just drop any non-ASCII characters.
                 d_len = len (d)
                 d = bytes ([c for c in d if c <= 127])
@@ -435,7 +466,7 @@ with open (args.data_file, 'rb') as f:
                 if field.length == 6 or field.length == 8:
                     v = v.zfill (field.length)
                 else:
-                    sys.stderr.write (f'??? Unexpected date length {field.length} in field {field.name} on line number {lineno}\n')
+                    sys.stderr.write (f'???> Unexpected date length {field.length} in field {field.name} on line number {lineno}\n')
             # SQLite wants dates to be stored as datatype TEXT, so we don't
             # scale those that we know are MDY or YMD.  There may be fields
             # that weren't entered as /DATE so POISE doesn't know those are
@@ -473,8 +504,8 @@ with open (args.data_file, 'rb') as f:
                         field1_info = ''
                         if field1_name in values:
                             field1_info = f', field #1 is {field1_name} value "{values[field1_name]}"'
-                        print (f'??? Invalid value "{v}" (data was {orig_d}) for numeric field {field.name} in file {dms_file.filename} on line {lineno}, record {num_records}{field1_info} (table name {tablename})')
-                        print ('    ', ex)
+                        print (f'???> Invalid value "{v}" (data was {orig_d}) for numeric field {field.name} in file {dms_file.filename} on line {lineno}, record {num_records}{field1_info} (table name {tablename})')
+                        print ('     ', ex)
             values[field.name] = v
         try:
             cur.execute (insert_stmt, values)
@@ -482,8 +513,8 @@ with open (args.data_file, 'rb') as f:
             msg = str (ex)
             key_field = msg.split ()[3].split ('.')[1]
             key_data = values[key_field]
-            print (f'??? IntegrityError on data from line {lineno}, record {num_records} dms file {dms_file.filename}, field name {key_field}, key field data "{key_data}", field #1 is {dms_file.fields_by_number[1].name} value "{values[dms_file.fields_by_number[1].name]}"')
-            print (f'    values: {values}')
+            print (f'???> IntegrityError on data from line {lineno}, record {num_records} dms file {dms_file.filename}, field name {key_field}, key field data "{key_data}", field #1 is {dms_file.fields_by_number[1].name} value "{values[dms_file.fields_by_number[1].name]}"')
+            print (f'     values: {values}')
             print ('    ', ex)
             
 

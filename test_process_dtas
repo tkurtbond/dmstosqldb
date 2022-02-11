@@ -1,4 +1,6 @@
 #! /usr/bin/env bash
-
+#> test_process_dtas -- Run the process_dta script on all the example files.
+# Always start by removing the partial graph file.
+[[ -e example/example-graph.partial ]] && rm -v example/example-graph.partial
 ./process_dtas ./dmstosqldb example/example.db example --print-create --print-inserts \
-               --debug "$@"
+               --debug --partial-graph=example/example-graph.partial "$@"

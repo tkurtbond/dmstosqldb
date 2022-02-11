@@ -1,5 +1,6 @@
 #! /usr/bin/env bash
-
+#> process_sis_dtas -- Process all the SIS data with dmstosqldb.
+#
 # You can pass additional arguments to the process_dtas script as parameters
 # to this script.  They should be be command options.
 
@@ -47,7 +48,8 @@ error () {
 dmstosqldb_dir=~tkb/job/MPL/MHST/dmstosqldb
 data_dir=/Volumes/MHSTWork/data/specific
 work_dir=/Volumes/MHSTWork/work/specific
-db_name=converted.db
+db_name=sis.db
+partial_graph=sis-graph.partial
 log_file=$(incf $work_dir/Log.run_process_dtas)
 
 let errors=0
@@ -84,6 +86,7 @@ log_file=$(incf $work_dir/process_sis_dtas .log)
 echo data_dir: $data_dir
 echo work_dir: $work_dir
 echo db_name: $db_name
+echo partial_graph: $partial_graph
 echo dmstosqldb_dir: $dmstosqldb_dir
 echo log_file: $log_file
 
@@ -91,11 +94,12 @@ echo log_file: $log_file
 [[ -d $work_dir ]] || mkdir -p $work_dir || error 2 "Can't make work directory $work_dir"
 [[ -x $dmstosqldb_dir/dmstosqldb ]] || error 3 "converter program not executable: $dmstosqldb_dir/dmstosqldb"
 [[ -x $dmstosqldb_dir/process_dtas ]] || error 3 "converter program not executable: $dmstosqldb_dir/process_dtas"
-[[ -r $work_dir/$db_name ]] && rm -v $work_dir/$db_name # Remove the database if it already exists.
+[[ -e $work_dir/$db_name ]] && rm -v $work_dir/$db_name # Remove the database if it already exists.
+[[ -e $work_dir/$partial_graph ]] && rm -v $work_dir/$partial_graph # Remove the partial graph file if it already exists.
 
-time $dmstosqldb_dir/process_dtas -p \
+time $dmstosqldb_dir/process_dtas \
     $dmstosqldb_dir/dmstosqldb \
     $work_dir/$db_name \
     $data_dir/ \
-    --use-directories --drop-directories=1 --verbose "$@" 2>&1 |
+    --use-directories --drop-directories=1 --verbose --partial-graph=$work_dir/$partial_graph "$@" 2>&1 |
     tee $log_file
