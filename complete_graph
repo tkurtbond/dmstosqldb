@@ -34,7 +34,7 @@ out = sys.stdout.write
 out ('digraph g {\n')
 out (f'  graph [rankdir = "LR"];{newline}  node [fontsize = "10"; shape = "record"]{newline}  edge [fontsize = "10"]{newline}')
 
-foreign_tables = {}
+tables = {}
 lineno = 0
 for line in sys.stdin:
     lineno += 1
@@ -44,10 +44,10 @@ for line in sys.stdin:
     if line_type == 'source':
         source_table = parts[1]
         source_columns = parts[2:]
-        out (f'  "{source_table}" [label="{source_table}')
-        for column in source_columns:
-            out (f'|<{column}>{column}')
-        out ('"]\n')
+        if source_table in tables:
+            tables[source_table].update (source_columns)
+        else:
+            tables[source_table] = set (source_columns)
     elif line_type == 'edge':
         source_table = parts[1]
         source_column = parts[2]
@@ -55,16 +55,16 @@ for line in sys.stdin:
         foreign_key = parts[4]
         foreign_column = parts[5]
         out (f'  "{source_table}":"{source_column}" -> "{foreign_table}":"{foreign_column}" [label="{foreign_key}"]{newline}')
-        if foreign_table in foreign_tables:
-            foreign_tables[foreign_table].add (foreign_column)
+        if foreign_table in tables:
+            tables[foreign_table].add (foreign_column)
         else:
-            foreign_tables[foreign_table] = set ([foreign_column])
+            tables[foreign_table] = set ([foreign_column])
     else:
         sys.exit (f'{sys.argv[0]}\: fatal error: invalid line type on line {lineno}: {line_type}')
 
-for foreign_table in foreign_tables:
-    out (f'  "{foreign_table}" [label="{foreign_table}')
-    for column in foreign_tables[foreign_table]:
+for table in tables:
+    out (f'  "{table}" [label="{table}')
+    for column in tables[table]:
         out (f'|<{column}>{column}')
     out ('"]\n')
 out ('}')
