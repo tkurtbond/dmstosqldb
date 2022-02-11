@@ -1,6 +1,6 @@
 #! /usr/bin/env bash
-
-# This assumes the name in example_fullname.flds is 
+#> test_dmstosqldb -- Runs dmstosqldb on one example file.
+# This assumes the name in example.flds is 
 # MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE.DSC
 ./dmstosqldb --drop=4 --verbose --verbose --print-create --print-insert --debug \
              example/example.db example/example.flds example/example.dta "$@"
