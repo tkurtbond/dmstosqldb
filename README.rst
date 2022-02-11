@@ -52,7 +52,8 @@ The directory :file:`example` contains the example files.
 :file:`example.dta` and :file:`example.flds`.
 
 There are also corresponding files for :file:`codes.dta` and
-:file:`ocodes.dta`.
+:file:`ocodes.dta`, which are the files to which that virtual fields
+in :file:`example.dta` link.
 
 Format of the field definitions file
 ====================================
@@ -81,7 +82,7 @@ separated by commas.  It can contain the following items:
 * ``numeric`` or ``non-numeric``
 * ``initial entry``
 * ``non-transferable``
-* ``non-date``, MDY date, or YMD Date
+* ``non-date``, ``MDY date``, or ``YMD Date``
 * ``key``
 * ``virtual``
 * ``primary key``
@@ -157,8 +158,7 @@ converting data from the POISE DMS ``.DTA`` files:
   though the column may be declared as ``INTEGER`` or ``REAL``, so you
   don't loose any data in the conversion.
 * SQLite3_ supports foreign key constraints, but does not enforce them
-  unless each connection explicitly turns them on.  (See `Foreign Key
-  Constraints`_ below.)
+  unless each connection explicitly turns them on.
 
 .. _hysterical raisins: http://www.catb.org/jargon/html/H/hysterical-reasons.html
 .. _manifest typing: https://www.sqlite.org/different.html#typing
@@ -167,8 +167,8 @@ Foreign Key Constraints
 -----------------------
 
 As it turns out, SQLite3_ only `enforces foreign key constraints`__ if
-the current connection has executed the SQL command ``PRAGMA
-foreign_keys = ON;``.  This means that we can add the foreign key
+the current connection has executed the SQL command “``PRAGMA
+foreign_keys = ON;``”.  This means that we can add the foreign key
 constraints even though the referenced table may not exist yet.  This
 eases the task of this program considerably, since it was designed to
 operate on one ``.dta`` file (and the associated ``.flds`` file) at a
