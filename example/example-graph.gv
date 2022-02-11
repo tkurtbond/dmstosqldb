@@ -1,0 +1,11 @@
+digraph g {
+  graph [rankdir="LR";ranksep=2];
+  node [fontsize="10";shape="record"]
+  edge [fontsize="10"]
+  "example":"code" -> "codes":"description" [label="code"]
+  "example":"code" -> "codes":"item" [label="code"]
+  "example":"ocode" -> "ocodes":"description" [label="ocode"]
+  "codes" [label="codes|<description>description|<item>item"]
+  "ocodes" [label="ocodes|<description>description"]
+  "example" [label="example|<code>code|<ocode>ocode"]
+}

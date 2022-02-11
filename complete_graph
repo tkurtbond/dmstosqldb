@@ -32,7 +32,7 @@ newline = '\n'
 out = sys.stdout.write
 
 out ('digraph g {\n')
-out (f'  graph [rankdir = "LR"];{newline}  node [fontsize = "10"; shape = "record"]{newline}  edge [fontsize = "10"]{newline}')
+out (f'  graph [rankdir="LR";ranksep=2];{newline}  node [fontsize="10";shape="record"]{newline}  edge [fontsize="10"]{newline}')
 
 tables = {}
 lineno = 0
@@ -67,5 +67,5 @@ for table in tables:
     for column in tables[table]:
         out (f'|<{column}>{column}')
     out ('"]\n')
-out ('}')
+out ('}\n')
 
