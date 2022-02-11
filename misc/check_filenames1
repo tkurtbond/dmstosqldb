@@ -1,5 +1,5 @@
 #! /usr/bin/env python3
-
+#> check_filenames1 -- Check for duplicated filename parts of VMS filespecs from stdin.
 import sys
 
 # filespecs look like this: ZRA6:[MINES.INSPECT]TINSPEC1993.DSC;
@@ -17,9 +17,10 @@ for filespec in sys.stdin:
     else:
         filenames[filename] = [filespec]
 
+print ('.. role:: file')
 for filename in filenames:
     if len (filenames[filename]) > 1:
-        print (f'* Duplicated filename `{filename}` appears in:')
+        print (f'* Duplicated filename :file:`{filename}` appears in:')
         for filespec in filenames[filename]:
-            print (f'  - `{filespec}`')
+            print (f'  - :file:`{filespec}`')
 
