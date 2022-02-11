@@ -1,7 +1,5 @@
 #! /usr/bin/env bash
-
-[[ $1 == -p ]] && { use_prefix=true; shift 1; } || use_prefix=''
-
+#> process_dtas -- Find and process ".dta" files with a converter program.
 (( $# >= 3 )) || {
     echo 1>&2 "$0: Expected at least 3 arguments, got $#.  Arguments: " "$@"
     cat <<EOF 1>&2
@@ -20,18 +18,17 @@ field description files (*.flds) and .DTA files.
 Any other arguments after that are passed to the converter program,
 before it's other three arguments, so they should be command options.
 
-If the option -p is specified, the directory prefix is extracted from
-the names of the .DTA files and used to prefix the names of the SQL
-tables.
-
 EOF
     exit 1
 }
 
 converter="$1"
 db_name="$2"
-# Base of directory hierarchy containing the .DTA files.
 base_directory="$3"
+
+echo converter: $converter
+echo db_name: $db_name
+echo base_directory: $base_directory
 
 shift 3
 
