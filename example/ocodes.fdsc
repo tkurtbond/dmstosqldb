@@ -1,0 +1,19 @@
+10-Feb-22 05:22 PM                                                      Page 1
+                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]OCODES
+
+                              OCODES FULL DSC LIST
+
+Field 1:     .OCODE          
+  1) Fst,Lst:    1,2    (   2)  Key 0        6) Update ? NO
+  2) Explain: OCode                          7) Transf ? YES
+  3) Heading: "OCode"                        8) CPrefix: <None>
+  4) Prompt : <Explanation>                  9) EditMsk: <None>
+  5) Initial? YES                           10) Numeric? NO
+
+Field 2:     .DESCRIPTION    
+  1) Fst,Lst:    3,22   (  20)               6) Update ? YES
+  2) Explain: Description                    7) Transf ? YES
+  3) Heading: "Description"                  8) CPrefix: <None>
+  4) Prompt : <Explanation>                  9) EditMsk: <None>
+  5) Initial? YES                           10) Numeric? NO
+

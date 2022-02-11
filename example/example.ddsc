@@ -1,4 +1,4 @@
-10-Feb-22 01:10 PM                                                      Page 1
+10-Feb-22 05:22 PM                                                      Page 1
                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                             EXAMPLE DOUBLE DSC LIST
@@ -51,7 +51,7 @@ Fld  Location   Len Explanation                    Field Name      Flags   DP
  15)   62,63      2 Unnamed Field                                 (U IT  )
      <Explanation>     <No mask>                        <No prefix>
 
-10-Feb-22 01:10 PM                                                      Page 2
+10-Feb-22 05:22 PM                                                      Page 2
                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                             EXAMPLE DOUBLE DSC LIST
@@ -65,7 +65,7 @@ Fld  Location   Len Explanation                    Field Name      Flags   DP
  17)   64,68      5 Unscaled Number                .UNSCALED_NUM  (UNIT  )  0
      <Explanation>     <No mask>                        <No prefix>
 
- 18)    1,73     73 Whole Record                   .WHOLE_REC     (U  T  )
+ 18)    1,75     75 Whole Record                   .WHOLE_REC     (U  T  )
      <Explanation>     <No mask>                        <No prefix>
 
  19)   69,73      5 Alternate Key                  .ALTKEY        (U ITKD)

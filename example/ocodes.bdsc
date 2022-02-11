@@ -1,0 +1,9 @@
+10-Feb-22 05:22 PM                                                      Page 1
+                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]OCODES
+
+                             OCODES BRIEF DSC LIST
+
+Fld  Location   Len Explanation                    Field Name      Flags   DP
+---  --------   --- -----------                    ----------      -----   --
+  1)    1,2       2 OCode                          .OCODE         (  ITK )
+  2)    3,22     20 Description                    .DESCRIPTION   (U IT  )

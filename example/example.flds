@@ -16,7 +16,7 @@ $1$DIA5:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE.DSC;
 15||62|2|0|non-numeric,initial entry,non-date|
 16||1|0|0|non-updatable,non-numeric,non-transferable,non-date|
 17|.UNSCALED_NUM|64|5|0|numeric,initial entry,non-date|
-18|.WHOLE_REC|1|73|0|non-numeric,non-date|
+18|.WHOLE_REC|1|75|0|non-numeric,non-date|
 19|.ALTKEY|69|5|0|non-numeric,initial entry,non-date,key,duplicate keys|
 20|.ALTPREFIX|69|3|0|non-updatable,non-numeric,non-date|
 21|.ALTSUFFIX|72|2|0|non-updatable,non-numeric,non-date|

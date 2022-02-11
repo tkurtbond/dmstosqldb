@@ -1,0 +1,14 @@
+10-Feb-22 05:22 PM                                                      Page 1
+                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]OCODES
+
+                             OCODES DOUBLE DSC LIST
+
+Fld  Location   Len Explanation                    Field Name      Flags   DP
+     Prompt Text       Edit Mask                        Code Prefix
+-----------------------------------------------------------------------------
+  1)    1,2       2 OCode                          .OCODE         (  ITK )
+     <Explanation>     <No mask>                        <No prefix>  Key 0
+
+  2)    3,22     20 Description                    .DESCRIPTION   (U IT  )
+     <Explanation>     <No mask>                        <No prefix>
+
