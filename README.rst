@@ -36,29 +36,6 @@ interactively examine the example database.
    The programs were developed under macOS, but should be easy to run
    on any Unix, Linux, or BSD.
 
-SQLite3 (and potentially other databases)
-=========================================
-
-It should be possible to adapt :cmd:`dmstosqldb` to another SQL
-database (python supports many_), but SQLite3 has a number of
-advantages as an intermediate step in converting data from the POISE
-DMS ``.DTA`` files:
-
-.. _SQLite3: https://www.sqlite.org/index.html
-.. _module sqlite3: https://docs.python.org/3/library/sqlite3.html
-.. _many: https://wiki.python.org/moin/DatabaseInterfaces
-
-* SQLite3 produces databases that are just one file, that can be
-  copied around like any other file.
-* SQLite3 uses `manifest typing`_.  Because of `hysterical raisins`_
-  many POISE DMS fields that are declared as being numeric actually
-  contain non-numeric data.  SQLite3 lets that data be saved even
-  though the column may be declared as ``INTEGER`` or ``REAL``, so you
-  don't loose any data in the conversion.
-
-.. _hysterical raisins: http://www.catb.org/jargon/html/H/hysterical-reasons.html
-.. _manifest typing: https://www.sqlite.org/different.html#typing
-
 Example Files
 =============
 
@@ -66,29 +43,29 @@ The directory :file:`example` contains the example files.
 
 * :file:`example.dta` — The POISE DMS ``.DTA`` data file.
 * :file:`example.flds` — The field definitions file.
-* :file:`example.bdsc`, :file:`example.ddsc`, and :file:`example.fdsc` are the
-  POISE description listings in the brief, double, and full formats.
-  These contain additional details about the example data file.
+* :file:`example.bdsc`, :file:`example.ddsc`, and :file:`example.fdsc`
+  are the POISE description listings in the brief, double, and full
+  formats.  These contain additional details about the example data
+  file.
 * :file:`example.lis` — A listing of the data in :file:`example.dta`.
-* :file:`example.db` - An SQLite3 database created from
-  :file:`example.dta` and :file:`example.flds` or
-  :file:`example_fullname.flds`.
-* :file:`example_fullname.flds`, :file:`example_oddname.flds` — alternate
-  versions of the field definitions file
+* :file:`example.db` - An SQLite3_ database created from
+:file:`example.dta` and :file:`example.flds`.
+
+There are also corresponding files for :file:`codes.dta` and
+:file:`ocodes.dta`.
 
 Format of the field definitions file
 ====================================
 
 The format of the field definition file is pretty simple.
 
-The first line is the name of the POISE DMS ``.DSC`` file from which
-it was generated.
+* The first line is the name of the POISE DMS ``.DSC`` file from which
+  it was generated.
+* The other lines are definitions for each field in the file.  Each
+  contains sections of information, separated by the upright bar
+  character.  The lines are of the form::
 
-The other lines are definitions for each field in the file.  Each
-contains sections of information, separated by the upright bar
-character.  The lines are of the form::
-
-    field_no|field_name|location|length|scale|flags|linkage
+      field_no|field_name|location|length|scale|flags|linkage
 
 **Note:** ``field_name`` can be blank: some fields have no name, just
 a field number.
@@ -139,7 +116,7 @@ Programs Provided
   data.
 * :cmd:`process_dtas` — A convenient way to run the data converter on
   a large number of ``.DTA`` and ``.flds`` files, putting the results
-  all in one SQLite3 database.
+  all in one SQLite3_ database.
 * :cmd:`test_process_dtas` — Run the :cmd:`process_data` on the example
   data.
 
@@ -149,7 +126,94 @@ Running the Scripts on the Examples
 
 Execute ``./test_dmstosqldb`` to run the data converter,
 :cmd:`dmstosqldb`, on the example data. This produces (if it exists
-already) or updates the SQLite3 database :file:`example/example.db`.
+already) or updates the SQLite3_ database :file:`example/example.db`.
 
 Execute ``./test_process_dtas`` to use :cmd:`process_dtas` to run
 :cmd:`dmstosqldb` on the example data.
+
+SQLite3 (and potentially other database) Considerations.
+========================================================
+
+It should be fairly easy to adapt :cmd:`dmstosqldb` to another SQL
+database.  Python_ supports many_ databases, and :cmd:`dmstosqldb`
+uses the `module sqlite3`_, which uses the standard Python_ `Python
+Database API v2.0`_, like most Python_ database interfaces.  It should
+be possible to convert :cmd:`dmstosqldb` to a non-SQL databases, but
+that would probably be more difficult.
+
+.. _SQLite3: https://www.sqlite.org/index.html
+.. _module sqlite3: https://docs.python.org/3/library/sqlite3.html
+.. _many: https://wiki.python.org/moin/DatabaseInterfaces
+.. _Python Database API v2.0: https://www.python.org/dev/peps/pep-0249/
+
+SQLite3_ has a number of advantages as an intermediate step in
+converting data from the POISE DMS ``.DTA`` files:
+
+* SQLite3_ produces databases that are just one file, that can be
+  copied around like any other file.
+* SQLite3_ uses `manifest typing`_.  Because of `hysterical raisins`_
+  many POISE DMS fields that are declared as being numeric actually
+  contain non-numeric data.  SQLite3_ lets that data be saved even
+  though the column may be declared as ``INTEGER`` or ``REAL``, so you
+  don't loose any data in the conversion.
+* SQLite3_ supports foreign key constraints, but does not enforce them
+  unless each connection explicitly turns them on.  (See `Foreign Key
+  Constraints`_ below.)
+
+.. _hysterical raisins: http://www.catb.org/jargon/html/H/hysterical-reasons.html
+.. _manifest typing: https://www.sqlite.org/different.html#typing
+
+Foreign Key Constraints
+-----------------------
+
+As it turns out, SQLite3_ only `enforces foreign key constraints`__ if
+the current connection has executed the SQL command ``PRAGMA
+foreign_keys = ON;``.  This means that we can add the foreign key
+constraints even though the referenced table may not exist yet.  This
+eases the task of this program considerably, since it was designed to
+operate on one ``.dta`` file (and the associated ``.flds`` file) at a
+time.
+
+__ https://www.sqlite.org/foreignkeys.html
+
+To do this with a database that does not allow turning off the foreign
+key constraints you have two approaches:
+
+1.  Add all the tables first without the foreign key constraints and
+    then add the foriegn key constraints at the end using SQL ``ALTER
+    TABLE`` commands.
+2.  Create all the ``CREATE`` statements with the foreign key
+    constraints from the ``.flds`` files, saving the dependency
+    information from the foreign keys, sort the ``CREATE`` statements
+    in topological sort, execute the ``CREATE`` statements in
+    topological order, and **then** process all the ``.dta`` files in
+    topological order to load the data.
+
+Either of these approaches present some difficulties, due to
+:cmd:`dmstosqldb`\ 's “one ``.dta`` file at a time” design.
+
+Approach 1 would be the easiest to change this program for: add a
+command line option to specifiy the name of a file to append all the
+ALTER TABLE commands to and after all the files have been processed,
+execute the contents of that file.
+
+Approach 2 would require changing this program run once and process
+all the files in the data set in one run, so that all the dependency
+information would be available.  Probably easiest would be to change
+it to to read the names of all ``.dta`` files from ``stdin``, and for
+each one process the matching ``.flds`` file, creating the ``CREATE``
+statements for each as it goes, but saving them and the necessary
+dependency information until after they all have been processed.
+Then, topologically sort the ``CREATE`` statements associated with a
+particular file (there may be ``CREATE INDEX`` statements as well as
+``CREATE TABLE`` statements), and then execute them in order.  After
+that the program can go back and process all the ``.dta`` files in
+topological order, loading all the data into the tables.
+
+We leave this as an exercise for the reader.
+
+* MySQL allows you to turn off foreign key constraint enforcement
+  with the SQL statement ``SET foreign_key_checks = 0``.
+* PostgreSQL does not provide a way to turn off global foreign key
+  constraint enforcement.
+

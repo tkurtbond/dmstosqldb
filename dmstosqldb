@@ -259,40 +259,6 @@ for field in dms_file.fields_by_name.values():
             print ('@@@> Internal error: linkage missing for virtual field!')
             continue
         if args.verbose > 3: print (f'---> Accumulating foreign key constraints for virtual field {field.name} (field #{field.number})')
-        #############################################################################################################################
-        # As it turns out, SQLite3 only enforces foreign key constraints if the current connection has executed the SQL command
-        # "PRAGMA foreign_keys = ON;".  See:
-        #
-        #     https://www.sqlite.org/foreignkeys.html
-        #
-        # This means that we can add the foreign key constraints even though the referenced table may not exist yet.  This eases
-        # the task of this program considerably.  To do this with a database that does not allow turning off the foreign key
-        # constraints you have two approaches:
-        #
-        # 1.  Add all the tables first without the foreign key constraints and then add the foriegn key constraints at the end
-        #     using SQL ALTER TABLE commands.
-        # 2.  Create all the CREATE TABLE statements with the foreign key constraints from the ".flds" files, saving the dependency
-        #     information from the foreign keys, sort the CREATE TABLE statements in topological sort, execute the CREATE TABLE
-        #     statements in topological order, and **then** process all the ".dta" files to load the data.
-        #
-        # Either of these approaches present some difficulties, since this program is designed to operate on one ".flds" file and
-        # one ".dta" file at a time.
-        #
-        # Approach 1 would be the easiest to change this program for: add a command line option to specifiy the name of a file to
-        # append all the ALTER TABLE commands to and after all the files have been processed, execute the contents of that file.
-        #
-        # Approach 2 would probably require changing this program run once to process all the files in the data set.  Probably
-        # easiest would be to change it to to read the names of all ".dta" files from stdin, and for each one the matching ".flds"
-        # file, creating the CREATE statements for each as it goes, but saving them and the necessary dependency information until
-        # after they all have been processed.  Then, topologically sort the create statements associated with a particular file
-        # (there may be CREATE INDEX statements as well as CREATE TABLE statements), and then execute them in order.  After that
-        # the program can go back and process all the ".dta" files in topological order, loading all the data into the tables.
-        #
-        # We leave these approaches as exercises for the reader.
-        #
-        # * MySQL allows you to turn off foreign key constraint enforcements with the SQL statement "SET foreign_key_checks = 0".
-        # * PostgreSQL does not provide a way to turn off global foreign key constraint enforcement.
-        #############################################################################################################################
         foreign_tablename = filename_to_tablename (field.linkage.link_file_name).lower ()
         link_key = to_sql (field.linkage.link_key[1:].lower ()) # get rid of . in field name.
         link_file_key = to_sql (field.linkage.link_file_key[1:].lower ())
