@@ -1,11 +1,10 @@
 digraph g {
-  graph [rankdir="LR";ranksep=2];
-  node [fontsize="10";shape="record"]
+  graph [rankdir="LR";ranksep="4"];
+  node [fontsize="10";shape="plaintext"]
   edge [fontsize="10"]
-  "example":"code" -> "codes":"description" [label="code"]
-  "example":"code" -> "codes":"item" [label="code"]
-  "example":"ocode" -> "ocodes":"description" [label="ocode"]
-  "codes" [label="codes|<description>description|<item>item"]
-  "ocodes" [label="ocodes|<description>description"]
-  "example" [label="example|<code>code|<ocode>ocode"]
+  "example":"code" -> "codes":"code" 
+  "example":"ocode" -> "ocodes":"ocode" 
+  "example" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="lightskyblue">example</TD></TR><TR><TD PORT="ocode">ocode</TD></TR><TR><TD PORT="code">code</TD></TR></TABLE>>]
+  "codes" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="lightskyblue">codes</TD></TR><TR><TD PORT="code">code</TD></TR></TABLE>>]
+  "ocodes" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="lightskyblue">ocodes</TD></TR><TR><TD PORT="ocode">ocode</TD></TR></TABLE>>]
 }

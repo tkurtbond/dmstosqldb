@@ -196,6 +196,20 @@ class DMS_Field:                # Information about a POISE DMS field.
         # location of 1 and a length of 0.
         return self.location == 1 and self.length == 0
 
+# Contains information about foreign keys.
+class Foreign_Key:
+    def __init__ (self, constraint, destination):
+        self.constraint = constraint
+        self.destinations = [destination]
+
+# Contains information about edges.
+class Edge ():
+    def __init__ (self, edge_key, link_file_data):
+        (self.link_key, self.foreign_table, self.link_file_key) = edge_key
+        self.link_file_datas = set ([link_file_data])
+    def add (self, link_file_data):
+        self.link_file_datas.add (link_file_data)
+
 def read_fields_file (fields_file):
     with open (fields_file, 'r', encoding='ascii') as f:
         filename = f.readline ().rstrip ().lower ()
@@ -242,29 +256,28 @@ def read_fields_file (fields_file):
 if args.verbose > 0: print (f'===> Processing field definitions file: {args.fields_file}', flush=True)
 if args.verbose > 0: print (f'---> Verbosity: {args.verbose}')
 
-dms_file = read_fields_file (args.fields_file)
-
-tablename = filename_to_tablename (dms_file.filename)
-create = f'CREATE TABLE {tablename} (\n'
-indexes = []
-foreign_keys = {}
-
-class Foreign_Key:
-    def __init__ (self, constraint, destination):
-        self.constraint = constraint
-        self.destinations = [destination]
-
 if args.partial_graph:
     if args.verbose > 3: print (f'---> Accumulating partial graph information in {args.partial_graph}')
     partial_graph = open (args.partial_graph, 'a')
     link_keys = collections.OrderedDict ()
+    link_file_datas = collections.OrderedDict ()
+    foreign_sources = collections.OrderedDict ()
+    edges = collections.OrderedDict ()
 else:
     partial_graph = None
     link_keys = None
+    link_file_datas = None
+    foreign_sources = None
+    edges = None
 
+dms_file = read_fields_file (args.fields_file)
+tablename = filename_to_tablename (dms_file.filename)
+create = f'CREATE TABLE {tablename} (\n'
 
+indexes = []
+foreign_keys = {}
 i = 0
-for field in dms_file.fields_by_name.values():
+for field in dms_file.fields_by_name.values(): #??? Do we need the .values()?
     i = i + 1
     if field.is_virtual ():
         if not field.linkage:
@@ -286,10 +299,15 @@ for field in dms_file.fields_by_name.values():
         if args.partial_graph:
             if args.verbose > 3: print (f'---> writing edge information linkage for field {field.name} (field #{field.number})')
             # Generate partial graph information.
+            # We need the link_key values for nodes, as ports.
             if not link_key in link_keys: link_keys[link_key] = True
-            # Write edge information
-            #partial_graph.write (f'  "{tablename}":"{link_key}" -> "{foreign_tablename}":"{link_file_data}" [ label="{link_file_key}" ]\n')
-            partial_graph.write (f'edge|{tablename}|{link_key}|{foreign_tablename}|{link_file_key}|{link_file_data}\n')
+            # We can't write the edge until all the link_file_data has been collected, to use for the edge label.
+            #partial_graph.write (f'edge|{tablename}|{link_key}|{foreign_tablename}|{link_file_key}|{link_file_data}\n')
+            if foreign_tablename in foreign_sources: foreign_sources[foreign_tablename].add (link_file_key)
+            else: foreign_sources[foreign_tablename] = set ([link_file_key])
+            edge_key = (link_key, foreign_tablename, link_file_key)
+            if edge_key in edges: edges[edge_key].add (link_file_data)
+            else: edges[edge_key] = Edge (edge_key, link_file_data)
         # Since the field is virtual we can skip the rest of the normal field processing.
         if args.verbose > 3: print (f'---> Skipping virtual field {field.name} (field #{field.number}), not creating a column in the CREATE statement.')
         continue
@@ -347,6 +365,19 @@ if args.partial_graph:
         partial_graph.write (f'source|{tablename}')
         for column in link_keys:
             partial_graph.write (f'|{column}')
+        partial_graph.write ('\n')
+    # We need to write sources for the foreign tables, too.
+    for foreign_table in foreign_sources:
+        partial_graph.write (f'source|{foreign_table}')
+        for link_file_key in foreign_sources[foreign_table]:
+            partial_graph.write (f'|{link_file_key}')
+        partial_graph.write ('\n')
+    # We need to write edges, too.
+    for edge_key in edges:
+        (link_key, foreign_table, link_file_key) = edge_key
+        partial_graph.write (f'edge|{tablename}|{link_key}|{foreign_table}|{link_file_key}')
+        for link_file_data in edges[edge_key].link_file_datas:
+            partial_graph.write (f'|{link_file_data}')
         partial_graph.write ('\n')
 
 if args.no_data:

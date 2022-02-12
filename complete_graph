@@ -1,5 +1,6 @@
 #! /usr/bin/env python3
 #> complete_graph -- complete partial graph output from dmstosqldb.
+import argparse
 import sys
 
 # dmstosqldb writes two types of information to the partial graph
@@ -27,12 +28,34 @@ import sys
 # in those tables.  (Otherwise the ports wouldn’t be completely
 # known.)  Then it writes the end of the graph.
 
-newline = '\n'
+def generate_edge_label (link_file_datas):
+    label = '<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0">'
+    for link_file_data in link_file_datas:
+        # This don't need ports.
+        label += f'<TR><TD>{link_file_data}</TD></TR>'
+    label += '</TABLE>'
+    return label
 
+def generate_table_label (table, keys):
+    label = f'<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="lightskyblue">{table}</TD></TR>'
+    for key in keys:
+        # These all need ports.  Either they are a link_key in a source table, or they are link_file_key in a foreign table.  And a
+        # foreign table can show up later as a source table!
+        label += f'<TR><TD PORT="{key}">{key}</TD></TR>'
+    label += '</TABLE>'
+    return label
+
+
+parser = argparse.ArgumentParser (description='Read a partial graph and generate a complete GraphViz graph from it.')
+parser.add_argument ('--no-edge-labels', '-E', dest='no_edge_labels', action='store_true', help='Do not add edge labels (which are lists of link_file_data columns and can get very long).')
+
+args = parser.parse_args ()
+
+newline = '\n'
 out = sys.stdout.write
 
 out ('digraph g {\n')
-out (f'  graph [rankdir="LR";ranksep=2];{newline}  node [fontsize="10";shape="record"]{newline}  edge [fontsize="10"]{newline}')
+out (f'  graph [rankdir="LR";ranksep="6"];{newline}  node [fontsize="10";shape="plaintext"]{newline}  edge [fontsize="10"]{newline}')
 
 tables = {}
 lineno = 0
@@ -42,30 +65,38 @@ for line in sys.stdin:
     parts = line.split('|')
     line_type = parts[0]
     if line_type == 'source':
+        # Accumulate sources.  Sources are output for tables (with link_keys) **and** foreign tables (with link_file_keys), and
+        # foreign tables should show up at some point as regular tables.  (Possibly with link_keys, just for fun!)  Just accumulate
+        # the columns as a set.
         source_table = parts[1]
-        source_columns = parts[2:]
+        keys = parts[2:]
         if source_table in tables:
-            tables[source_table].update (source_columns)
+            tables[source_table].update (keys)
         else:
-            tables[source_table] = set (source_columns)
+            tables[source_table] = set (keys)
     elif line_type == 'edge':
+        # Output edges.
         source_table = parts[1]
-        source_column = parts[2]
+        link_key = parts[2]
         foreign_table = parts[3]
-        foreign_key = parts[4]
-        foreign_column = parts[5]
-        out (f'  "{source_table}":"{source_column}" -> "{foreign_table}":"{foreign_column}" [label="{foreign_key}"]{newline}')
-        if foreign_table in tables:
-            tables[foreign_table].add (foreign_column)
+        link_file_key= parts[4]
+        link_file_datas = parts[5:]
+        if args.no_edge_labels:
+            label = ''
         else:
-            tables[foreign_table] = set ([foreign_column])
+            label_text = generate_edge_label (link_file_datas)
+            label = f'[label=<{label_text}>]'
+        out (f'  "{source_table}":"{link_key}" -> "{foreign_table}":"{link_file_key}" {label}{newline}')
+        # Foreign keys
+        if foreign_table in tables:
+            tables[foreign_table].add (link_file_key)
+        else:
+            tables[foreign_table] = set ([link_file_key])
     else:
         sys.exit (f'{sys.argv[0]}\: fatal error: invalid line type on line {lineno}: {line_type}')
 
 for table in tables:
-    out (f'  "{table}" [label="{table}')
-    for column in tables[table]:
-        out (f'|<{column}>{column}')
-    out ('"]\n')
+    label = generate_table_label (table, tables[table])
+    out (f'  "{table}" [label=<{label}>]\n')
 out ('}\n')
 
