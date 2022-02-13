@@ -1,4 +1,4 @@
-10-Feb-22 05:22 PM                                                      Page 1
+13-Feb-22 02:34 PM                                                      Page 1
                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                             EXAMPLE DOUBLE DSC LIST
@@ -51,7 +51,7 @@ Fld  Location   Len Explanation                    Field Name      Flags   DP
  15)   62,63      2 Unnamed Field                                 (U IT  )
      <Explanation>     <No mask>                        <No prefix>
 
-10-Feb-22 05:22 PM                                                      Page 2
+13-Feb-22 02:34 PM                                                      Page 2
                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                             EXAMPLE DOUBLE DSC LIST
@@ -85,6 +85,12 @@ Fld  Location   Len Explanation                    Field Name      Flags   DP
 
  24)  Path 2     20 OCode Description              .OCODEDESC     (   T  )
      "OCode Desc"      <No mask>                        <No prefix>
+
+ 25)  Path 1     20 Desc by Primay Key             .DESC_BY_PK    (   T  )
+     "Desc by PK"      <No mask>                        <No prefix>
+
+ 26)  Path 1      8 Value by K1                    .VALUE_BY_K1   (   T  )
+     "Value by K1"     <No mask>                        <No prefix>
 
 
 The following are paths from virtual fields to actual data fields:

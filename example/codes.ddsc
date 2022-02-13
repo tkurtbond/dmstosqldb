@@ -1,4 +1,4 @@
-10-Feb-22 05:22 PM                                                      Page 1
+13-Feb-22 02:34 PM                                                      Page 1
                    MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES
 
                              CODES DOUBLE DSC LIST
@@ -14,4 +14,10 @@ Fld  Location   Len Explanation                    Field Name      Flags   DP
 
   3)   23,30      8 Item                           .ITEM          (U IT  )
      <Explanation>     <No mask>                        <No prefix>
+
+  4)   31,38      8 Value                          .VALUE         (U IT  )
+     <Explanation>     <No mask>                        <No prefix>
+
+  5)   39,40      2 VCode                          .VCODE         (U ITKD)
+     <Explanation>     <No mask>                        <No prefix>  Key 1
 

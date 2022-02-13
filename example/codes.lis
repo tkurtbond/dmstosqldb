@@ -1,6 +1,6 @@
-Co Description          Item
--- -----------          ----
-10 Code 10 Translation  Item 1
-20 Code 20 Translation  Item 2
-30 Thirty               Item 3
-40 Forty                Item 4
+Co Description          Item     Value    VC
+-- -----------          ----     -----    --
+10 Description 1        Item 1   Value 4  40
+20 Description 2        Item 2   Value 3  30
+30 Description 3        Item 3   Value 2  20
+40 Description 4        Item 4   Value 1  10

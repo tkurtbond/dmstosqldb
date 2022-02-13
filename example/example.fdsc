@@ -1,4 +1,4 @@
-10-Feb-22 05:22 PM                                                      Page 1
+13-Feb-22 02:34 PM                                                      Page 1
                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                              EXAMPLE FULL DSC LIST
@@ -53,7 +53,7 @@ Field 6:     .DATE_YMD
   5) Initial? YES                           10) Numeric? YES/DATE=YMD
                                             11) Decimal: 0
 
-10-Feb-22 05:22 PM                                                      Page 2
+13-Feb-22 02:34 PM                                                      Page 2
                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                              EXAMPLE FULL DSC LIST
@@ -108,7 +108,7 @@ Field 13:    .DATE_YMD_DAY
   4) Prompt : <Explanation>                  9) EditMsk: <None>
   5) Initial? NO                            10) Numeric? NO
 
-10-Feb-22 05:22 PM                                                      Page 3
+13-Feb-22 02:34 PM                                                      Page 3
                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                              EXAMPLE FULL DSC LIST
@@ -163,7 +163,7 @@ Field 20:    .ALTPREFIX
   4) Prompt : <Explanation>                  9) EditMsk: <None>
   5) Initial? NO                            10) Numeric? NO
 
-10-Feb-22 05:22 PM                                                      Page 4
+13-Feb-22 02:34 PM                                                      Page 4
                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                              EXAMPLE FULL DSC LIST
@@ -205,4 +205,33 @@ Field 24:    .OCODEDESC
        locates key .OCODE in OCODES
          (MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]OCODES)
        where data comes from field .DESCRIPTION
+
+Field 25:    .DESC_BY_PK     
+  1) Length :   20                           6) Update ? NO
+  2) Explain: Desc by Primay Key             7) Transf ? YES
+  3) Heading: "Desc by Primary Key"          8) CPrefix: <None>
+  4) Prompt : "Desc by PK"                   9) EditMsk: <None>
+  5) Initial? NO                            10) Numeric? NO
+  Path to actual data:
+     Field .CODE in current file
+       locates primary key in CODES
+         (MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES)
+       where data comes from field .DESCRIPTION
+
+13-Feb-22 02:34 PM                                                      Page 5
+                  MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
+
+                             EXAMPLE FULL DSC LIST
+
+Field 26:    .VALUE_BY_K1    
+  1) Length :    8                           6) Update ? NO
+  2) Explain: Value by K1                    7) Transf ? YES
+  3) Heading: "Value by K1"                  8) CPrefix: <None>
+  4) Prompt : "Value by K1"                  9) EditMsk: <None>
+  5) Initial? NO                            10) Numeric? NO
+  Path to actual data:
+     Field .CODE in current file
+       locates key K1 in CODES
+         (MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES)
+       where data comes from field .VALUE
 

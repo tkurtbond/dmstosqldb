@@ -1,4 +1,4 @@
-10-Feb-22 05:22 PM                                                      Page 1
+13-Feb-22 02:34 PM                                                      Page 1
                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                              EXAMPLE BRIEF DSC LIST
@@ -29,6 +29,8 @@ Fld  Location   Len Explanation                    Field Name      Flags   DP
  22)  Path 1      8 Item                           .ITEM          (   T  )
  23)   74,75      2 OCode                          .OCODE         (U IT  )
  24)  Path 2     20 OCode Description              .OCODEDESC     (   T  )
+ 25)  Path 1     20 Desc by Primay Key             .DESC_BY_PK    (   T  )
+ 26)  Path 1      8 Value by K1                    .VALUE_BY_K1   (   T  )
 
 The following are paths from virtual fields to actual data fields:
 

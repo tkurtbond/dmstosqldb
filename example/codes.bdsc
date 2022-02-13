@@ -1,4 +1,4 @@
-10-Feb-22 05:22 PM                                                      Page 1
+13-Feb-22 02:34 PM                                                      Page 1
                    MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES
 
                               CODES BRIEF DSC LIST
@@ -8,3 +8,5 @@ Fld  Location   Len Explanation                    Field Name      Flags   DP
   1)    1,2       2 Code                           .CODE          (  ITK )
   2)    3,22     20 Description                    .DESCRIPTION   (U IT  )
   3)   23,30      8 Item                           .ITEM          (U IT  )
+  4)   31,38      8 Value                          .VALUE         (U IT  )
+  5)   39,40      2 VCode                          .VCODE         (U ITKD)

@@ -1,4 +1,4 @@
-10-Feb-22 05:22 PM                                                      Page 1
+13-Feb-22 02:34 PM                                                      Page 1
                    MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES
 
                               CODES FULL DSC LIST
@@ -21,6 +21,20 @@ Field 3:     .ITEM
   1) Fst,Lst:   23,30   (   8)               6) Update ? YES
   2) Explain: Item                           7) Transf ? YES
   3) Heading: "Item"                         8) CPrefix: <None>
+  4) Prompt : <Explanation>                  9) EditMsk: <None>
+  5) Initial? YES                           10) Numeric? NO
+
+Field 4:     .VALUE          
+  1) Fst,Lst:   31,38   (   8)               6) Update ? YES
+  2) Explain: Value                          7) Transf ? YES
+  3) Heading: "Value"                        8) CPrefix: <None>
+  4) Prompt : <Explanation>                  9) EditMsk: <None>
+  5) Initial? YES                           10) Numeric? NO
+
+Field 5:     .VCODE          
+  1) Fst,Lst:   39,40   (   2)  Key 1, Dup   6) Update ? YES
+  2) Explain: VCode                          7) Transf ? YES
+  3) Heading: "VCode"                        8) CPrefix: <None>
   4) Prompt : <Explanation>                  9) EditMsk: <None>
   5) Initial? YES                           10) Numeric? NO
 
