@@ -4,7 +4,7 @@ all:	README.pdf README.html example/example.pdf example/example.html \
 
 from_sis: SIS/sis-check-linkage.html SIS/sis-check-filenames.html \
 	SIS/sis-graph.partial SIS/sis-graph.gv SIS/sis-graph.pdf \
-	SIS/sis-schema.sql
+	SIS/sis-schema.sql SIS/sis-graph-edges.pdf
 
 %.pdf : %.rst
 	pandoc -r rst -w ms --template=pandoc/tkb -V verywidemargins \
@@ -27,6 +27,10 @@ SIS/sis-graph.partial: /Volumes/MHSTWork/work/specific/sis-graph.partial
 
 SIS/sis-graph.gv: SIS/SIS-graph.partial complete_graph
 SIS/sis-graph.gv: CGOPTS+=--no-edge-labels
+
+SIS/sis-graph-edges.gv : SIS/sis-graph.partial
+	./complete_graph <$< >$@
+
 SIS/sis-schema.sql: /Volumes/MHSTWork/work/specific/sis.db
 	sqlite3 $< >$@ .schema
 
