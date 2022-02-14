@@ -38,12 +38,9 @@ for filename in files:
                 (' (a key index) ' if is_key_index (link_file_key) else '') + \
                 ' the field ' + '``' + link_file_data + '``' + (' (a field #) ' if is_fldnum (link_file_data) else '') + ' in file ' \
                 ':file:`' + link_file_name + '`'
-            used_numbers.append (msg)
-    # print ('len (used_numbers): ', len (used_numbers))
-    if len (used_numbers) > 0:
-        if not filename in filemsgs:
-            filemsgs[filename] = used_numbers
-        filemsgs[filename].extend (used_numbers)
+            if not filename in filemsgs:
+                filemsgs[filename] = []
+            filemsgs[filename].append (msg)
             
 print ('.. role:: file')
 for filename in filemsgs:
