@@ -17,17 +17,17 @@ for line in sys.stdin:
     line = line.rstrip ()
     # print ('Line #', i, ': ', line)
     [filename, fldnum, fldname, location, length, scale, flags, linkage] = line.split ('|')
-    [link_file_name, link_key, link_file_key, link_file_data] = linkage.split (',')
+    [link_file_name, link_key, link_file_key, link_file_data, link_source_exp] = linkage.split (',')
     if not filename in files:
         files[filename] = []
-    files[filename].append ([link_file_name, link_key, link_file_key, link_file_data])
+    files[filename].append ([link_file_name, link_key, link_file_key, link_file_data, link_source_exp])
 
 # print ('len (files): ', len (files))
 filemsgs = {}
 for filename in files:
     used_numbers = []
     for linkage in files[filename]:
-        [link_file_name, link_key, link_file_key, link_file_data] = linkage
+        [link_file_name, link_key, link_file_key, link_file_data, link_source_exp] = linkage
         link_key_is_num = is_fldnum (link_key)
         link_file_key_is_num = is_fldnum (link_file_key)
         link_file_key_is_key_index = is_key_index (link_file_key)
