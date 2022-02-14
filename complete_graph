@@ -61,7 +61,7 @@ tables = {}
 lineno = 0
 for line in sys.stdin:
     lineno += 1
-    line = line.rstrip ()
+    line = line.rstrip ().lower ()
     parts = line.split('|')
     line_type = parts[0]
     if line_type == 'source':
