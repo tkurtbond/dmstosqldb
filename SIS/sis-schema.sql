@@ -13,8 +13,10 @@ CREATE TABLE ton_ctr2001 (
 , enter_date TEXT
 , from_web TEXT
 , flag_dup TEXT
+, CONSTRAINT fk_ton_ctr2001_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company, region */
 , CONSTRAINT fk_ton_ctr2001_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for county */
 );
 CREATE INDEX idx_ton_ctr2001_wvpermit ON ton_ctr2001 (wvpermit);
 CREATE INDEX idx_ton_ctr2001_site_wvp ON ton_ctr2001 (site_wvp);
@@ -34,8 +36,10 @@ CREATE TABLE ton_ctr2002 (
 , enter_date TEXT
 , from_web TEXT
 , flag_dup TEXT
+, CONSTRAINT fk_ton_ctr2002_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company, region */
 , CONSTRAINT fk_ton_ctr2002_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for county */
 );
 CREATE INDEX idx_ton_ctr2002_wvpermit ON ton_ctr2002 (wvpermit);
 CREATE INDEX idx_ton_ctr2002_site_wvp ON ton_ctr2002 (site_wvp);
@@ -58,8 +62,10 @@ CREATE TABLE ton_ctr2003 (
 , misc_flag TEXT
 , pos1_site_p TEXT
 , pos10_site_p TEXT
+, CONSTRAINT fk_ton_ctr2003_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company */
 , CONSTRAINT fk_ton_ctr2003_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region, county */
 );
 CREATE INDEX idx_ton_ctr2003_wvpermit ON ton_ctr2003 (wvpermit);
 CREATE INDEX idx_ton_ctr2003_site_wvp ON ton_ctr2003 (site_wvp);
@@ -84,8 +90,10 @@ CREATE TABLE ton_ctr2004 (
 , misc_flag TEXT
 , pos1_site_p TEXT
 , pos10_site_p TEXT
+, CONSTRAINT fk_ton_ctr2004_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company */
 , CONSTRAINT fk_ton_ctr2004_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region, county */
 );
 CREATE INDEX idx_ton_ctr2004_wvpermit ON ton_ctr2004 (wvpermit);
 CREATE INDEX idx_ton_ctr2004_site_wvp ON ton_ctr2004 (site_wvp);
@@ -110,8 +118,10 @@ CREATE TABLE ton_ctr2005 (
 , misc_flag TEXT
 , pos1_site_p TEXT
 , pos10_site_p TEXT
+, CONSTRAINT fk_ton_ctr2005_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company */
 , CONSTRAINT fk_ton_ctr2005_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region, county */
 );
 CREATE INDEX idx_ton_ctr2005_wvpermit ON ton_ctr2005 (wvpermit);
 CREATE INDEX idx_ton_ctr2005_site_wvp ON ton_ctr2005 (site_wvp);
@@ -137,8 +147,10 @@ CREATE TABLE ton_ctr2006 (
 , pos1_site_p TEXT
 , pos10_site_p TEXT
 , date_added TEXT
+, CONSTRAINT fk_ton_ctr2006_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company */
 , CONSTRAINT fk_ton_ctr2006_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region, county */
 );
 CREATE INDEX idx_ton_ctr2006_wvpermit ON ton_ctr2006 (wvpermit);
 CREATE INDEX idx_ton_ctr2006_site_wvp ON ton_ctr2006 (site_wvp);
@@ -166,8 +178,10 @@ CREATE TABLE ton_ctr2007 (
 , date_added TEXT
 , all_empl INTEGER
 , fl_all_emp_c TEXT
+, CONSTRAINT fk_ton_ctr2007_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company */
 , CONSTRAINT fk_ton_ctr2007_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region, county */
 );
 CREATE INDEX idx_ton_ctr2007_wvpermit ON ton_ctr2007 (wvpermit);
 CREATE INDEX idx_ton_ctr2007_site_wvp ON ton_ctr2007 (site_wvp);
@@ -195,8 +209,10 @@ CREATE TABLE ton_ctr2008 (
 , date_added TEXT
 , all_empl INTEGER
 , fl_all_emp_c TEXT
+, CONSTRAINT fk_ton_ctr2008_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company */
 , CONSTRAINT fk_ton_ctr2008_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region, county */
 );
 CREATE INDEX idx_ton_ctr2008_wvpermit ON ton_ctr2008 (wvpermit);
 CREATE INDEX idx_ton_ctr2008_site_wvp ON ton_ctr2008 (site_wvp);
@@ -224,8 +240,10 @@ CREATE TABLE ton_ctr2009 (
 , date_added TEXT
 , all_empl INTEGER
 , fl_all_emp_c TEXT
+, CONSTRAINT fk_ton_ctr2009_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company */
 , CONSTRAINT fk_ton_ctr2009_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region, county */
 );
 CREATE INDEX idx_ton_ctr2009_wvpermit ON ton_ctr2009 (wvpermit);
 CREATE INDEX idx_ton_ctr2009_site_wvp ON ton_ctr2009 (site_wvp);
@@ -253,8 +271,10 @@ CREATE TABLE ton_ctr2010 (
 , date_added TEXT
 , all_empl INTEGER
 , fl_all_emp_c TEXT
+, CONSTRAINT fk_ton_ctr2010_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company */
 , CONSTRAINT fk_ton_ctr2010_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region, county */
 );
 CREATE INDEX idx_ton_ctr2010_wvpermit ON ton_ctr2010 (wvpermit);
 CREATE INDEX idx_ton_ctr2010_site_wvp ON ton_ctr2010 (site_wvp);
@@ -282,8 +302,10 @@ CREATE TABLE ton_ctr2011 (
 , date_added TEXT
 , all_empl INTEGER
 , fl_all_emp_c TEXT
+, CONSTRAINT fk_ton_ctr2011_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company */
 , CONSTRAINT fk_ton_ctr2011_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region, county */
 );
 CREATE INDEX idx_ton_ctr2011_wvpermit ON ton_ctr2011 (wvpermit);
 CREATE INDEX idx_ton_ctr2011_site_wvp ON ton_ctr2011 (site_wvp);
@@ -311,8 +333,10 @@ CREATE TABLE ton_ctr2012 (
 , date_added TEXT
 , all_empl INTEGER
 , fl_all_emp_c TEXT
+, CONSTRAINT fk_ton_ctr2012_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company */
 , CONSTRAINT fk_ton_ctr2012_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region, county */
 );
 CREATE INDEX idx_ton_ctr2012_wvpermit ON ton_ctr2012 (wvpermit);
 CREATE INDEX idx_ton_ctr2012_site_wvp ON ton_ctr2012 (site_wvp);
@@ -340,8 +364,10 @@ CREATE TABLE ton_ctr2013 (
 , date_added TEXT
 , all_empl INTEGER
 , fl_all_emp_c TEXT
+, CONSTRAINT fk_ton_ctr2013_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company */
 , CONSTRAINT fk_ton_ctr2013_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region, county */
 );
 CREATE INDEX idx_ton_ctr2013_wvpermit ON ton_ctr2013 (wvpermit);
 CREATE INDEX idx_ton_ctr2013_site_wvp ON ton_ctr2013 (site_wvp);
@@ -370,8 +396,10 @@ CREATE TABLE ton_ctr2014 (
 , all_empl INTEGER
 , fl_all_emp_c TEXT
 , flag_appinac TEXT
+, CONSTRAINT fk_ton_ctr2014_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company */
 , CONSTRAINT fk_ton_ctr2014_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region, county */
 );
 CREATE INDEX idx_ton_ctr2014_wvpermit ON ton_ctr2014 (wvpermit);
 CREATE INDEX idx_ton_ctr2014_site_wvp ON ton_ctr2014 (site_wvp);
@@ -400,8 +428,10 @@ CREATE TABLE ton_ctr2015 (
 , all_empl INTEGER
 , fl_all_emp_c TEXT
 , flag_appinac TEXT
+, CONSTRAINT fk_ton_ctr2015_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company */
 , CONSTRAINT fk_ton_ctr2015_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region, county */
 );
 CREATE INDEX idx_ton_ctr2015_wvpermit ON ton_ctr2015 (wvpermit);
 CREATE INDEX idx_ton_ctr2015_site_wvp ON ton_ctr2015 (site_wvp);
@@ -431,8 +461,10 @@ CREATE TABLE ton_ctr2016 (
 , fl_all_emp_c TEXT
 , flag_appinac TEXT
 , conv_rec TEXT
+, CONSTRAINT fk_ton_ctr2016_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company */
 , CONSTRAINT fk_ton_ctr2016_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region, county */
 );
 CREATE INDEX idx_ton_ctr2016_wvpermit ON ton_ctr2016 (wvpermit);
 CREATE INDEX idx_ton_ctr2016_site_wvp ON ton_ctr2016 (site_wvp);
@@ -462,8 +494,10 @@ CREATE TABLE ton_ctr2017 (
 , fl_all_emp_c TEXT
 , flag_appinac TEXT
 , conv_rec TEXT
+, CONSTRAINT fk_ton_ctr2017_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company */
 , CONSTRAINT fk_ton_ctr2017_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region, county */
 );
 CREATE INDEX idx_ton_ctr2017_wvpermit ON ton_ctr2017 (wvpermit);
 CREATE INDEX idx_ton_ctr2017_site_wvp ON ton_ctr2017 (site_wvp);
@@ -493,8 +527,10 @@ CREATE TABLE ton_ctr2018 (
 , fl_all_emp_c TEXT
 , flag_appinac TEXT
 , conv_rec TEXT
+, CONSTRAINT fk_ton_ctr2018_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company */
 , CONSTRAINT fk_ton_ctr2018_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region, county */
 );
 CREATE INDEX idx_ton_ctr2018_wvpermit ON ton_ctr2018 (wvpermit);
 CREATE INDEX idx_ton_ctr2018_site_wvp ON ton_ctr2018 (site_wvp);
@@ -524,8 +560,10 @@ CREATE TABLE ton_ctr2019 (
 , fl_all_emp_c TEXT
 , flag_appinac TEXT
 , conv_rec TEXT
+, CONSTRAINT fk_ton_ctr2019_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company */
 , CONSTRAINT fk_ton_ctr2019_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region, county */
 );
 CREATE INDEX idx_ton_ctr2019_wvpermit ON ton_ctr2019 (wvpermit);
 CREATE INDEX idx_ton_ctr2019_site_wvp ON ton_ctr2019 (site_wvp);
@@ -555,8 +593,10 @@ CREATE TABLE ton_ctr2020 (
 , fl_all_emp_c TEXT
 , flag_appinac TEXT
 , conv_rec TEXT
+, CONSTRAINT fk_ton_ctr2020_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company */
 , CONSTRAINT fk_ton_ctr2020_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region, county */
 );
 CREATE INDEX idx_ton_ctr2020_wvpermit ON ton_ctr2020 (wvpermit);
 CREATE INDEX idx_ton_ctr2020_site_wvp ON ton_ctr2020 (site_wvp);
@@ -586,8 +626,10 @@ CREATE TABLE ton_ctr2021 (
 , fl_all_emp_c TEXT
 , flag_appinac TEXT
 , conv_rec TEXT
+, CONSTRAINT fk_ton_ctr2021_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company */
 , CONSTRAINT fk_ton_ctr2021_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region, county */
 );
 CREATE INDEX idx_ton_ctr2021_wvpermit ON ton_ctr2021 (wvpermit);
 CREATE INDEX idx_ton_ctr2021_site_wvp ON ton_ctr2021 (site_wvp);
@@ -617,8 +659,10 @@ CREATE TABLE ton_ctr2022 (
 , fl_all_emp_c TEXT
 , flag_appinac TEXT
 , conv_rec TEXT
+, CONSTRAINT fk_ton_ctr2022_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for co_id, ton_email, company, pos1_company */
 , CONSTRAINT fk_ton_ctr2022_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for co_id as co_id, ton_email as ton_email, company as company, pos1_company as pos1_company, region as region, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region, county */
 );
 CREATE INDEX idx_ton_ctr2022_wvpermit ON ton_ctr2022 (wvpermit);
 CREATE INDEX idx_ton_ctr2022_site_wvp ON ton_ctr2022 (site_wvp);
@@ -657,8 +701,8 @@ CREATE TABLE ton_dt1991 (
 , comp_tot_ton INTEGER
 , sort_flag INTEGER
 , permit_mon TEXT /* key, no duplicates*/
-, CONSTRAINT fk_ton_dt1991_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for co_id as co_id */
+, CONSTRAINT fk_ton_dt1991_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for co_id */
 );
 CREATE INDEX idx_ton_dt1991_record_id ON ton_dt1991 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt1991_wvpermit ON ton_dt1991 (wvpermit);
@@ -696,7 +740,7 @@ CREATE TABLE ton_dt1992 (
 , permit_mon TEXT /* key, no duplicates*/
 , flag_dup TEXT
 , CONSTRAINT fk_ton_dt1992_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad */
 );
 CREATE INDEX idx_ton_dt1992_record_id ON ton_dt1992 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt1992_wvpermit ON ton_dt1992 (wvpermit);
@@ -734,7 +778,9 @@ CREATE TABLE ton_dt1993 (
 , permit_mon TEXT /* key, no duplicates*/
 , flag_dup TEXT
 , CONSTRAINT fk_ton_dt1993_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_93 as ch_own_93 */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad */
+, CONSTRAINT fk_ton_dt1993_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_93 */
 );
 CREATE INDEX idx_ton_dt1993_record_id ON ton_dt1993 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt1993_wvpermit ON ton_dt1993 (wvpermit);
@@ -772,7 +818,9 @@ CREATE TABLE ton_dt1994 (
 , permit_mon TEXT /* key, no duplicates*/
 , flag_dup TEXT
 , CONSTRAINT fk_ton_dt1994_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_94 as ch_own_94 */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad */
+, CONSTRAINT fk_ton_dt1994_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_94 */
 );
 CREATE INDEX idx_ton_dt1994_record_id ON ton_dt1994 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt1994_wvpermit ON ton_dt1994 (wvpermit);
@@ -810,7 +858,9 @@ CREATE TABLE ton_dt1995 (
 , permit_mon TEXT /* key, no duplicates*/
 , flag_dup TEXT
 , CONSTRAINT fk_ton_dt1995_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_95 as ch_own_95 */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad */
+, CONSTRAINT fk_ton_dt1995_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_95 */
 );
 CREATE INDEX idx_ton_dt1995_record_id ON ton_dt1995 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt1995_wvpermit ON ton_dt1995 (wvpermit);
@@ -848,7 +898,9 @@ CREATE TABLE ton_dt1996 (
 , permit_mon TEXT /* key, no duplicates*/
 , flag_dup TEXT
 , CONSTRAINT fk_ton_dt1996_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_96 as ch_own_96 */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad */
+, CONSTRAINT fk_ton_dt1996_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_96 */
 );
 CREATE INDEX idx_ton_dt1996_record_id ON ton_dt1996 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt1996_wvpermit ON ton_dt1996 (wvpermit);
@@ -886,7 +938,9 @@ CREATE TABLE ton_dt1997 (
 , permit_mon TEXT /* key, no duplicates*/
 , flag_dup TEXT
 , CONSTRAINT fk_ton_dt1997_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_97 as ch_own_97 */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad */
+, CONSTRAINT fk_ton_dt1997_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_97 */
 );
 CREATE INDEX idx_ton_dt1997_record_id ON ton_dt1997 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt1997_wvpermit ON ton_dt1997 (wvpermit);
@@ -926,7 +980,9 @@ CREATE TABLE ton_dt1998 (
 , comment TEXT
 , asterisk TEXT
 , CONSTRAINT fk_ton_dt1998_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_98 as ch_own_98, region as region */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt1998_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_98 */
 );
 CREATE INDEX idx_ton_dt1998_record_id ON ton_dt1998 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt1998_wvpermit ON ton_dt1998 (wvpermit);
@@ -966,7 +1022,9 @@ CREATE TABLE ton_dt1999 (
 , comment TEXT
 , asterisk TEXT
 , CONSTRAINT fk_ton_dt1999_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_99 as ch_own_99, region as region */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt1999_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_99 */
 );
 CREATE INDEX idx_ton_dt1999_record_id ON ton_dt1999 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt1999_wvpermit ON ton_dt1999 (wvpermit);
@@ -1006,7 +1064,9 @@ CREATE TABLE ton_dt2000 (
 , comment TEXT
 , asterisk TEXT
 , CONSTRAINT fk_ton_dt2000_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_00 as ch_own_00, region as region */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2000_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_00 */
 );
 CREATE INDEX idx_ton_dt2000_record_id ON ton_dt2000 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2000_wvpermit ON ton_dt2000 (wvpermit);
@@ -1046,7 +1106,9 @@ CREATE TABLE ton_dt2001 (
 , comment TEXT
 , asterisk TEXT
 , CONSTRAINT fk_ton_dt2001_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_01 as ch_own_01, region as region */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2001_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_01 */
 );
 CREATE INDEX idx_ton_dt2001_record_id ON ton_dt2001 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2001_wvpermit ON ton_dt2001 (wvpermit);
@@ -1089,7 +1151,9 @@ CREATE TABLE ton_dt2002 (
 , belt INTEGER
 , from_web TEXT
 , CONSTRAINT fk_ton_dt2002_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_02 as ch_own_02, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2002_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_02, ton_email */
 );
 CREATE INDEX idx_ton_dt2002_record_id ON ton_dt2002 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2002_wvpermit ON ton_dt2002 (wvpermit);
@@ -1132,7 +1196,9 @@ CREATE TABLE ton_dt2003 (
 , belt INTEGER
 , from_web TEXT
 , CONSTRAINT fk_ton_dt2003_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_03 as ch_own_03, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2003_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_03, ton_email */
 );
 CREATE INDEX idx_ton_dt2003_record_id ON ton_dt2003 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2003_wvpermit ON ton_dt2003 (wvpermit);
@@ -1176,7 +1242,9 @@ CREATE TABLE ton_dt2004 (
 , from_web TEXT
 , work_day INTEGER
 , CONSTRAINT fk_ton_dt2004_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_04 as ch_own_04, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2004_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_04, ton_email */
 );
 CREATE INDEX idx_ton_dt2004_record_id ON ton_dt2004 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2004_wvpermit ON ton_dt2004 (wvpermit);
@@ -1220,7 +1288,9 @@ CREATE TABLE ton_dt2005 (
 , from_web TEXT
 , work_day INTEGER
 , CONSTRAINT fk_ton_dt2005_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_05 as ch_own_05, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2005_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_05, ton_email */
 );
 CREATE INDEX idx_ton_dt2005_record_id ON ton_dt2005 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2005_wvpermit ON ton_dt2005 (wvpermit);
@@ -1265,7 +1335,9 @@ CREATE TABLE ton_dt2006 (
 , work_day INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_dt2006_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_06 as ch_own_06, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2006_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_06, ton_email */
 );
 CREATE INDEX idx_ton_dt2006_record_id ON ton_dt2006 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2006_wvpermit ON ton_dt2006 (wvpermit);
@@ -1310,7 +1382,9 @@ CREATE TABLE ton_dt2007 (
 , work_day INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_dt2007_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_07 as ch_own_07, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2007_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_07, ton_email */
 );
 CREATE INDEX idx_ton_dt2007_record_id ON ton_dt2007 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2007_wvpermit ON ton_dt2007 (wvpermit);
@@ -1355,7 +1429,9 @@ CREATE TABLE ton_dt2008 (
 , work_day INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_dt2008_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_08 as ch_own_08, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2008_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_08, ton_email */
 );
 CREATE INDEX idx_ton_dt2008_record_id ON ton_dt2008 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2008_wvpermit ON ton_dt2008 (wvpermit);
@@ -1400,7 +1476,9 @@ CREATE TABLE ton_dt2009 (
 , work_day INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_dt2009_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_09 as ch_own_09, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2009_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_09, ton_email */
 );
 CREATE INDEX idx_ton_dt2009_record_id ON ton_dt2009 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2009_wvpermit ON ton_dt2009 (wvpermit);
@@ -1445,7 +1523,9 @@ CREATE TABLE ton_dt2010 (
 , work_day INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_dt2010_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_10 as ch_own_10, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2010_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_10, ton_email */
 );
 CREATE INDEX idx_ton_dt2010_record_id ON ton_dt2010 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2010_wvpermit ON ton_dt2010 (wvpermit);
@@ -1493,7 +1573,9 @@ CREATE TABLE ton_dt2010q (
 , comp_outside INTEGER
 , comp_super INTEGER
 , CONSTRAINT fk_ton_dt2010q_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_10 as ch_own_10, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2010q_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_10, ton_email */
 );
 CREATE INDEX idx_ton_dt2010q_record_id ON ton_dt2010q (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2010q_wvpermit ON ton_dt2010q (wvpermit);
@@ -1538,7 +1620,9 @@ CREATE TABLE ton_dt2011 (
 , work_day INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_dt2011_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_11 as ch_own_11, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2011_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_11, ton_email */
 );
 CREATE INDEX idx_ton_dt2011_record_id ON ton_dt2011 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2011_wvpermit ON ton_dt2011 (wvpermit);
@@ -1586,7 +1670,9 @@ CREATE TABLE ton_dt2011q (
 , comp_outside INTEGER
 , comp_super INTEGER
 , CONSTRAINT fk_ton_dt2011q_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_11 as ch_own_11, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2011q_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_11, ton_email */
 );
 CREATE INDEX idx_ton_dt2011q_record_id ON ton_dt2011q (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2011q_wvpermit ON ton_dt2011q (wvpermit);
@@ -1631,7 +1717,9 @@ CREATE TABLE ton_dt2012 (
 , work_day INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_dt2012_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_12 as ch_own_12, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2012_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_12, ton_email */
 );
 CREATE INDEX idx_ton_dt2012_record_id ON ton_dt2012 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2012_wvpermit ON ton_dt2012 (wvpermit);
@@ -1679,7 +1767,9 @@ CREATE TABLE ton_dt2012q (
 , comp_outside INTEGER
 , comp_super INTEGER
 , CONSTRAINT fk_ton_dt2012q_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_12 as ch_own_12, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2012q_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_12, ton_email */
 );
 CREATE INDEX idx_ton_dt2012q_record_id ON ton_dt2012q (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2012q_wvpermit ON ton_dt2012q (wvpermit);
@@ -1724,7 +1814,9 @@ CREATE TABLE ton_dt2013 (
 , work_day INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_dt2013_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_13 as ch_own_13, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2013_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_13, ton_email */
 );
 CREATE INDEX idx_ton_dt2013_record_id ON ton_dt2013 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2013_wvpermit ON ton_dt2013 (wvpermit);
@@ -1772,7 +1864,9 @@ CREATE TABLE ton_dt2013q (
 , comp_outside INTEGER
 , comp_super INTEGER
 , CONSTRAINT fk_ton_dt2013q_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_13 as ch_own_13, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2013q_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_13, ton_email */
 );
 CREATE INDEX idx_ton_dt2013q_record_id ON ton_dt2013q (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2013q_wvpermit ON ton_dt2013q (wvpermit);
@@ -1817,7 +1911,9 @@ CREATE TABLE ton_dt2014 (
 , work_day INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_dt2014_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_14 as ch_own_14, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2014_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_14, ton_email */
 );
 CREATE INDEX idx_ton_dt2014_record_id ON ton_dt2014 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2014_wvpermit ON ton_dt2014 (wvpermit);
@@ -1865,7 +1961,9 @@ CREATE TABLE ton_dt2014q (
 , comp_outside INTEGER
 , comp_super INTEGER
 , CONSTRAINT fk_ton_dt2014q_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_14 as ch_own_14, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2014q_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_14, ton_email */
 );
 CREATE INDEX idx_ton_dt2014q_record_id ON ton_dt2014q (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2014q_wvpermit ON ton_dt2014q (wvpermit);
@@ -1910,7 +2008,9 @@ CREATE TABLE ton_dt2015 (
 , work_day INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_dt2015_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_15 as ch_own_15, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2015_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_15, ton_email */
 );
 CREATE INDEX idx_ton_dt2015_record_id ON ton_dt2015 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2015_wvpermit ON ton_dt2015 (wvpermit);
@@ -1956,7 +2056,9 @@ CREATE TABLE ton_dt2016 (
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_dt2016_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_16 as ch_own_16, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2016_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_16, ton_email */
 );
 CREATE INDEX idx_ton_dt2016_record_id ON ton_dt2016 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2016_wvpermit ON ton_dt2016 (wvpermit);
@@ -2002,7 +2104,9 @@ CREATE TABLE ton_dt2017 (
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_dt2017_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_17 as ch_own_17, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2017_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_17, ton_email */
 );
 CREATE INDEX idx_ton_dt2017_record_id ON ton_dt2017 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2017_wvpermit ON ton_dt2017 (wvpermit);
@@ -2048,7 +2152,9 @@ CREATE TABLE ton_dt2018 (
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_dt2018_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_18 as ch_own_18, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2018_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_18, ton_email */
 );
 CREATE INDEX idx_ton_dt2018_record_id ON ton_dt2018 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2018_wvpermit ON ton_dt2018 (wvpermit);
@@ -2094,7 +2200,9 @@ CREATE TABLE ton_dt2019 (
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_dt2019_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_19 as ch_own_19, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2019_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_19, ton_email */
 );
 CREATE INDEX idx_ton_dt2019_record_id ON ton_dt2019 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2019_wvpermit ON ton_dt2019 (wvpermit);
@@ -2140,7 +2248,9 @@ CREATE TABLE ton_dt2020 (
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_dt2020_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_20 as ch_own_20, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2020_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_20, ton_email */
 );
 CREATE INDEX idx_ton_dt2020_record_id ON ton_dt2020 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2020_wvpermit ON ton_dt2020 (wvpermit);
@@ -2186,7 +2296,9 @@ CREATE TABLE ton_dt2021 (
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_dt2021_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_21 as ch_own_21, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2021_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_21, ton_email */
 );
 CREATE INDEX idx_ton_dt2021_record_id ON ton_dt2021 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2021_wvpermit ON ton_dt2021 (wvpermit);
@@ -2232,7 +2344,9 @@ CREATE TABLE ton_dt2022 (
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_dt2022_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_22 as ch_own_22, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_dt2022_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for ch_own_22, ton_email */
 );
 CREATE INDEX idx_ton_dt2022_record_id ON ton_dt2022 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_dt2022_wvpermit ON ton_dt2022 (wvpermit);
@@ -2272,8 +2386,8 @@ CREATE TABLE ton_qt1991 (
 , pos10 TEXT
 , after_final TEXT
 , permit_mon TEXT /* key, no duplicates*/
-, CONSTRAINT fk_ton_qt1991_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for co_id as co_id */
+, CONSTRAINT fk_ton_qt1991_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for co_id */
 );
 CREATE INDEX idx_ton_qt1991_record_id ON ton_qt1991 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt1991_wvpermit ON ton_qt1991 (wvpermit);
@@ -2313,7 +2427,7 @@ CREATE TABLE ton_qt1992 (
 , permit_mon TEXT /* key, no duplicates*/
 , flag_dup TEXT
 , CONSTRAINT fk_ton_qt1992_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad */
 );
 CREATE INDEX idx_ton_qt1992_record_id ON ton_qt1992 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt1992_wvpermit ON ton_qt1992 (wvpermit);
@@ -2352,7 +2466,7 @@ CREATE TABLE ton_qt1993 (
 , permit_mon TEXT /* key, no duplicates*/
 , flag_dup TEXT
 , CONSTRAINT fk_ton_qt1993_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad */
 );
 CREATE INDEX idx_ton_qt1993_record_id ON ton_qt1993 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt1993_wvpermit ON ton_qt1993 (wvpermit);
@@ -2392,7 +2506,7 @@ CREATE TABLE ton_qt1994 (
 , flag_dup TEXT
 , tot_ton_prod INTEGER
 , CONSTRAINT fk_ton_qt1994_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad */
 );
 CREATE INDEX idx_ton_qt1994_record_id ON ton_qt1994 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt1994_wvpermit ON ton_qt1994 (wvpermit);
@@ -2432,7 +2546,7 @@ CREATE TABLE ton_qt1995 (
 , flag_dup TEXT
 , tot_ton_prod INTEGER
 , CONSTRAINT fk_ton_qt1995_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad */
 );
 CREATE INDEX idx_ton_qt1995_record_id ON ton_qt1995 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt1995_wvpermit ON ton_qt1995 (wvpermit);
@@ -2472,7 +2586,7 @@ CREATE TABLE ton_qt1996 (
 , flag_dup TEXT
 , tot_ton_prod INTEGER
 , CONSTRAINT fk_ton_qt1996_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad */
 );
 CREATE INDEX idx_ton_qt1996_record_id ON ton_qt1996 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt1996_wvpermit ON ton_qt1996 (wvpermit);
@@ -2513,7 +2627,7 @@ CREATE TABLE ton_qt1997 (
 , tot_ton_prod INTEGER
 , coal INTEGER
 , CONSTRAINT fk_ton_qt1997_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad */
 );
 CREATE INDEX idx_ton_qt1997_record_id ON ton_qt1997 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt1997_wvpermit ON ton_qt1997 (wvpermit);
@@ -2554,7 +2668,7 @@ CREATE TABLE ton_qt1998 (
 , tot_ton_prod INTEGER
 , coal INTEGER
 , CONSTRAINT fk_ton_qt1998_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
 );
 CREATE INDEX idx_ton_qt1998_record_id ON ton_qt1998 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt1998_wvpermit ON ton_qt1998 (wvpermit);
@@ -2595,7 +2709,7 @@ CREATE TABLE ton_qt1999 (
 , tot_ton_prod INTEGER
 , coal INTEGER
 , CONSTRAINT fk_ton_qt1999_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
 );
 CREATE INDEX idx_ton_qt1999_record_id ON ton_qt1999 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt1999_wvpermit ON ton_qt1999 (wvpermit);
@@ -2636,7 +2750,7 @@ CREATE TABLE ton_qt2000 (
 , tot_ton_prod INTEGER
 , coal INTEGER
 , CONSTRAINT fk_ton_qt2000_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
 );
 CREATE INDEX idx_ton_qt2000_record_id ON ton_qt2000 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2000_wvpermit ON ton_qt2000 (wvpermit);
@@ -2677,7 +2791,7 @@ CREATE TABLE ton_qt2001 (
 , tot_ton_prod INTEGER
 , coal INTEGER
 , CONSTRAINT fk_ton_qt2001_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
 );
 CREATE INDEX idx_ton_qt2001_record_id ON ton_qt2001 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2001_wvpermit ON ton_qt2001 (wvpermit);
@@ -2722,7 +2836,9 @@ CREATE TABLE ton_qt2002 (
 , belt INTEGER
 , from_web TEXT
 , CONSTRAINT fk_ton_qt2002_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2002_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2002_record_id ON ton_qt2002 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2002_wvpermit ON ton_qt2002 (wvpermit);
@@ -2767,7 +2883,9 @@ CREATE TABLE ton_qt2003 (
 , belt INTEGER
 , from_web TEXT
 , CONSTRAINT fk_ton_qt2003_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2003_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2003_record_id ON ton_qt2003 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2003_wvpermit ON ton_qt2003 (wvpermit);
@@ -2813,7 +2931,9 @@ CREATE TABLE ton_qt2004 (
 , from_web TEXT
 , work_day INTEGER
 , CONSTRAINT fk_ton_qt2004_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2004_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2004_record_id ON ton_qt2004 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2004_wvpermit ON ton_qt2004 (wvpermit);
@@ -2859,7 +2979,9 @@ CREATE TABLE ton_qt2005 (
 , from_web TEXT
 , work_day INTEGER
 , CONSTRAINT fk_ton_qt2005_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2005_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2005_record_id ON ton_qt2005 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2005_wvpermit ON ton_qt2005 (wvpermit);
@@ -2906,7 +3028,9 @@ CREATE TABLE ton_qt2006 (
 , work_day INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_qt2006_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2006_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2006_record_id ON ton_qt2006 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2006_wvpermit ON ton_qt2006 (wvpermit);
@@ -2953,7 +3077,9 @@ CREATE TABLE ton_qt2007 (
 , work_day INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_qt2007_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2007_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2007_record_id ON ton_qt2007 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2007_wvpermit ON ton_qt2007 (wvpermit);
@@ -3000,7 +3126,9 @@ CREATE TABLE ton_qt2008 (
 , work_day INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_qt2008_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2008_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2008_record_id ON ton_qt2008 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2008_wvpermit ON ton_qt2008 (wvpermit);
@@ -3047,7 +3175,9 @@ CREATE TABLE ton_qt2009 (
 , work_day INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_qt2009_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2009_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2009_record_id ON ton_qt2009 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2009_wvpermit ON ton_qt2009 (wvpermit);
@@ -3094,7 +3224,9 @@ CREATE TABLE ton_qt2010 (
 , work_day INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_qt2010_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2010_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2010_record_id ON ton_qt2010 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2010_wvpermit ON ton_qt2010 (wvpermit);
@@ -3145,7 +3277,9 @@ CREATE TABLE ton_qt2010q (
 , comp_super INTEGER
 , comp_tot_emp INTEGER
 , CONSTRAINT fk_ton_qt2010q_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2010q_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2010q_record_id ON ton_qt2010q (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2010q_wvpermit ON ton_qt2010q (wvpermit);
@@ -3192,7 +3326,9 @@ CREATE TABLE ton_qt2011 (
 , work_day INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_qt2011_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2011_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2011_record_id ON ton_qt2011 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2011_wvpermit ON ton_qt2011 (wvpermit);
@@ -3243,7 +3379,9 @@ CREATE TABLE ton_qt2011q (
 , comp_super INTEGER
 , comp_tot_emp INTEGER
 , CONSTRAINT fk_ton_qt2011q_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2011q_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2011q_record_id ON ton_qt2011q (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2011q_wvpermit ON ton_qt2011q (wvpermit);
@@ -3290,7 +3428,9 @@ CREATE TABLE ton_qt2012 (
 , work_day INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_qt2012_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2012_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2012_record_id ON ton_qt2012 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2012_wvpermit ON ton_qt2012 (wvpermit);
@@ -3341,7 +3481,9 @@ CREATE TABLE ton_qt2012q (
 , comp_super INTEGER
 , comp_tot_emp INTEGER
 , CONSTRAINT fk_ton_qt2012q_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2012q_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2012q_record_id ON ton_qt2012q (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2012q_wvpermit ON ton_qt2012q (wvpermit);
@@ -3388,7 +3530,9 @@ CREATE TABLE ton_qt2013 (
 , work_day INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_qt2013_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2013_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2013_record_id ON ton_qt2013 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2013_wvpermit ON ton_qt2013 (wvpermit);
@@ -3439,7 +3583,9 @@ CREATE TABLE ton_qt2013q (
 , comp_super INTEGER
 , comp_tot_emp INTEGER
 , CONSTRAINT fk_ton_qt2013q_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2013q_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2013q_record_id ON ton_qt2013q (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2013q_wvpermit ON ton_qt2013q (wvpermit);
@@ -3486,7 +3632,9 @@ CREATE TABLE ton_qt2014 (
 , work_day INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_qt2014_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2014_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2014_record_id ON ton_qt2014 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2014_wvpermit ON ton_qt2014 (wvpermit);
@@ -3537,7 +3685,9 @@ CREATE TABLE ton_qt2014q (
 , comp_super INTEGER
 , comp_tot_emp INTEGER
 , CONSTRAINT fk_ton_qt2014q_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2014q_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2014q_record_id ON ton_qt2014q (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2014q_wvpermit ON ton_qt2014q (wvpermit);
@@ -3583,7 +3733,9 @@ CREATE TABLE ton_qt2015 (
 , work_day INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_qt2015_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2015_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2015_record_id ON ton_qt2015 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2015_wvpermit ON ton_qt2015 (wvpermit);
@@ -3631,7 +3783,9 @@ CREATE TABLE ton_qt2016 (
 , conv_rec TEXT
 , sort_flag INTEGER
 , CONSTRAINT fk_ton_qt2016_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2016_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2016_record_id ON ton_qt2016 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2016_wvpermit ON ton_qt2016 (wvpermit);
@@ -3679,7 +3833,9 @@ CREATE TABLE ton_qt2017 (
 , conv_rec TEXT
 , sort_flag INTEGER
 , CONSTRAINT fk_ton_qt2017_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2017_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2017_record_id ON ton_qt2017 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2017_wvpermit ON ton_qt2017 (wvpermit);
@@ -3727,7 +3883,9 @@ CREATE TABLE ton_qt2018 (
 , conv_rec TEXT
 , sort_flag INTEGER
 , CONSTRAINT fk_ton_qt2018_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2018_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2018_record_id ON ton_qt2018 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2018_wvpermit ON ton_qt2018 (wvpermit);
@@ -3775,7 +3933,9 @@ CREATE TABLE ton_qt2019 (
 , conv_rec TEXT
 , sort_flag INTEGER
 , CONSTRAINT fk_ton_qt2019_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2019_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2019_record_id ON ton_qt2019 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2019_wvpermit ON ton_qt2019 (wvpermit);
@@ -3823,7 +3983,9 @@ CREATE TABLE ton_qt2020 (
 , conv_rec TEXT
 , sort_flag INTEGER
 , CONSTRAINT fk_ton_qt2020_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2020_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2020_record_id ON ton_qt2020 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2020_wvpermit ON ton_qt2020 (wvpermit);
@@ -3871,7 +4033,9 @@ CREATE TABLE ton_qt2021 (
 , conv_rec TEXT
 , sort_flag INTEGER
 , CONSTRAINT fk_ton_qt2021_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2021_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2021_record_id ON ton_qt2021 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2021_wvpermit ON ton_qt2021 (wvpermit);
@@ -3919,7 +4083,9 @@ CREATE TABLE ton_qt2022 (
 , conv_rec TEXT
 , sort_flag INTEGER
 , CONSTRAINT fk_ton_qt2022_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county as county, co_id as co_id, wvgsquad as wvgsquad, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_qt2022_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for ton_email */
 );
 CREATE INDEX idx_ton_qt2022_record_id ON ton_qt2022 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_qt2022_wvpermit ON ton_qt2022 (wvpermit);
@@ -3952,8 +4118,8 @@ CREATE TABLE ton_st1991 (
 , flag_problem TEXT
 , sort_flag INTEGER
 , permit_mon TEXT /* key, no duplicates*/
-, CONSTRAINT fk_ton_st1991_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for co_id as co_id */
+, CONSTRAINT fk_ton_st1991_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for co_id */
 );
 CREATE INDEX idx_ton_st1991_record_id ON ton_st1991 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st1991_wvpermit ON ton_st1991 (wvpermit);
@@ -3986,7 +4152,7 @@ CREATE TABLE ton_st1992 (
 , flag_dup TEXT
 , original_wvp TEXT
 , CONSTRAINT fk_ton_st1992_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad */
 );
 CREATE INDEX idx_ton_st1992_record_id ON ton_st1992 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st1992_wvpermit ON ton_st1992 (wvpermit);
@@ -4019,7 +4185,9 @@ CREATE TABLE ton_st1993 (
 , flag_dup TEXT
 , original_wvp TEXT
 , CONSTRAINT fk_ton_st1993_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_93 as ch_own_93 */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad */
+, CONSTRAINT fk_ton_st1993_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_93 */
 );
 CREATE INDEX idx_ton_st1993_record_id ON ton_st1993 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st1993_wvpermit ON ton_st1993 (wvpermit);
@@ -4052,7 +4220,9 @@ CREATE TABLE ton_st1994 (
 , flag_dup TEXT
 , original_wvp TEXT
 , CONSTRAINT fk_ton_st1994_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_94 as ch_own_94 */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad */
+, CONSTRAINT fk_ton_st1994_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_94 */
 );
 CREATE INDEX idx_ton_st1994_record_id ON ton_st1994 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st1994_wvpermit ON ton_st1994 (wvpermit);
@@ -4085,7 +4255,9 @@ CREATE TABLE ton_st1995 (
 , flag_dup TEXT
 , original_wvp TEXT
 , CONSTRAINT fk_ton_st1995_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_95 as ch_own_95 */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad */
+, CONSTRAINT fk_ton_st1995_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_95 */
 );
 CREATE INDEX idx_ton_st1995_record_id ON ton_st1995 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st1995_wvpermit ON ton_st1995 (wvpermit);
@@ -4118,7 +4290,9 @@ CREATE TABLE ton_st1996 (
 , flag_dup TEXT
 , original_wvp TEXT
 , CONSTRAINT fk_ton_st1996_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_96 as ch_own_96 */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad */
+, CONSTRAINT fk_ton_st1996_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_96 */
 );
 CREATE INDEX idx_ton_st1996_record_id ON ton_st1996 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st1996_wvpermit ON ton_st1996 (wvpermit);
@@ -4151,7 +4325,9 @@ CREATE TABLE ton_st1997 (
 , flag_dup TEXT
 , original_wvp TEXT
 , CONSTRAINT fk_ton_st1997_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_97 as ch_own_97 */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad */
+, CONSTRAINT fk_ton_st1997_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_97 */
 );
 CREATE INDEX idx_ton_st1997_record_id ON ton_st1997 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st1997_wvpermit ON ton_st1997 (wvpermit);
@@ -4186,7 +4362,9 @@ CREATE TABLE ton_st1998 (
 , comment TEXT
 , asterisk TEXT
 , CONSTRAINT fk_ton_st1998_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_98 as ch_own_98, region as region */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st1998_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_98 */
 );
 CREATE INDEX idx_ton_st1998_record_id ON ton_st1998 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st1998_wvpermit ON ton_st1998 (wvpermit);
@@ -4221,7 +4399,9 @@ CREATE TABLE ton_st1999 (
 , comment TEXT
 , asterisk TEXT
 , CONSTRAINT fk_ton_st1999_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_99 as ch_own_99, region as region */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st1999_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_99 */
 );
 CREATE INDEX idx_ton_st1999_record_id ON ton_st1999 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st1999_wvpermit ON ton_st1999 (wvpermit);
@@ -4256,7 +4436,9 @@ CREATE TABLE ton_st2000 (
 , comment TEXT
 , asterisk TEXT
 , CONSTRAINT fk_ton_st2000_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_00 as ch_own_00, region as region */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2000_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_00 */
 );
 CREATE INDEX idx_ton_st2000_record_id ON ton_st2000 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2000_wvpermit ON ton_st2000 (wvpermit);
@@ -4291,7 +4473,9 @@ CREATE TABLE ton_st2001 (
 , comment TEXT
 , asterisk TEXT
 , CONSTRAINT fk_ton_st2001_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_01 as ch_own_01, region as region */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2001_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_01 */
 );
 CREATE INDEX idx_ton_st2001_record_id ON ton_st2001 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2001_wvpermit ON ton_st2001 (wvpermit);
@@ -4329,7 +4513,9 @@ CREATE TABLE ton_st2002 (
 , belt INTEGER
 , from_web TEXT
 , CONSTRAINT fk_ton_st2002_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_02 as ch_own_02, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2002_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_02, ton_email */
 );
 CREATE INDEX idx_ton_st2002_record_id ON ton_st2002 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2002_wvpermit ON ton_st2002 (wvpermit);
@@ -4367,7 +4553,9 @@ CREATE TABLE ton_st2003 (
 , belt INTEGER
 , from_web TEXT
 , CONSTRAINT fk_ton_st2003_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_03 as ch_own_03, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2003_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_03, ton_email */
 );
 CREATE INDEX idx_ton_st2003_record_id ON ton_st2003 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2003_wvpermit ON ton_st2003 (wvpermit);
@@ -4407,7 +4595,9 @@ CREATE TABLE ton_st2004 (
 , work_day INTEGER
 , month_ov INTEGER
 , CONSTRAINT fk_ton_st2004_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_04 as ch_own_04, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2004_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_04, ton_email */
 );
 CREATE INDEX idx_ton_st2004_record_id ON ton_st2004 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2004_wvpermit ON ton_st2004 (wvpermit);
@@ -4447,7 +4637,9 @@ CREATE TABLE ton_st2005 (
 , work_day INTEGER
 , month_ov INTEGER
 , CONSTRAINT fk_ton_st2005_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_05 as ch_own_05, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2005_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_05, ton_email */
 );
 CREATE INDEX idx_ton_st2005_record_id ON ton_st2005 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2005_wvpermit ON ton_st2005 (wvpermit);
@@ -4488,7 +4680,9 @@ CREATE TABLE ton_st2006 (
 , month_ov INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_st2006_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_06 as ch_own_06, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2006_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_06, ton_email */
 );
 CREATE INDEX idx_ton_st2006_record_id ON ton_st2006 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2006_wvpermit ON ton_st2006 (wvpermit);
@@ -4529,7 +4723,9 @@ CREATE TABLE ton_st2007 (
 , month_ov INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_st2007_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_07 as ch_own_07, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2007_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_07, ton_email */
 );
 CREATE INDEX idx_ton_st2007_record_id ON ton_st2007 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2007_wvpermit ON ton_st2007 (wvpermit);
@@ -4570,7 +4766,9 @@ CREATE TABLE ton_st2008 (
 , month_ov INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_st2008_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_08 as ch_own_08, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2008_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_08, ton_email */
 );
 CREATE INDEX idx_ton_st2008_record_id ON ton_st2008 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2008_wvpermit ON ton_st2008 (wvpermit);
@@ -4611,7 +4809,9 @@ CREATE TABLE ton_st2009 (
 , month_ov INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_st2009_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_09 as ch_own_09, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2009_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_09, ton_email */
 );
 CREATE INDEX idx_ton_st2009_record_id ON ton_st2009 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2009_wvpermit ON ton_st2009 (wvpermit);
@@ -4652,7 +4852,9 @@ CREATE TABLE ton_st2010 (
 , month_ov INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_st2010_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_10 as ch_own_10, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2010_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_10, ton_email */
 );
 CREATE INDEX idx_ton_st2010_record_id ON ton_st2010 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2010_wvpermit ON ton_st2010 (wvpermit);
@@ -4695,7 +4897,9 @@ CREATE TABLE ton_st2010q (
 , comp_super INTEGER
 , tot_ton_prod INTEGER
 , CONSTRAINT fk_ton_st2010q_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_10 as ch_own_10, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2010q_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_10, ton_email */
 );
 CREATE INDEX idx_ton_st2010q_record_id ON ton_st2010q (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2010q_wvpermit ON ton_st2010q (wvpermit);
@@ -4736,7 +4940,9 @@ CREATE TABLE ton_st2011 (
 , month_ov INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_st2011_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_11 as ch_own_11, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2011_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_11, ton_email */
 );
 CREATE INDEX idx_ton_st2011_record_id ON ton_st2011 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2011_wvpermit ON ton_st2011 (wvpermit);
@@ -4778,7 +4984,9 @@ CREATE TABLE ton_st2011q (
 , comp_outside INTEGER
 , comp_super INTEGER
 , CONSTRAINT fk_ton_st2011q_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_11 as ch_own_11, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2011q_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_11, ton_email */
 );
 CREATE INDEX idx_ton_st2011q_record_id ON ton_st2011q (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2011q_wvpermit ON ton_st2011q (wvpermit);
@@ -4819,7 +5027,9 @@ CREATE TABLE ton_st2012 (
 , month_ov INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_st2012_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_12 as ch_own_12, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2012_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_12, ton_email */
 );
 CREATE INDEX idx_ton_st2012_record_id ON ton_st2012 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2012_wvpermit ON ton_st2012 (wvpermit);
@@ -4861,7 +5071,9 @@ CREATE TABLE ton_st2012q (
 , comp_outside INTEGER
 , comp_super INTEGER
 , CONSTRAINT fk_ton_st2012q_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_12 as ch_own_12, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2012q_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_12, ton_email */
 );
 CREATE INDEX idx_ton_st2012q_record_id ON ton_st2012q (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2012q_wvpermit ON ton_st2012q (wvpermit);
@@ -4902,7 +5114,9 @@ CREATE TABLE ton_st2013 (
 , month_ov INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_st2013_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_13 as ch_own_13, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2013_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_13, ton_email */
 );
 CREATE INDEX idx_ton_st2013_record_id ON ton_st2013 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2013_wvpermit ON ton_st2013 (wvpermit);
@@ -4944,7 +5158,9 @@ CREATE TABLE ton_st2013q (
 , comp_outside INTEGER
 , comp_super INTEGER
 , CONSTRAINT fk_ton_st2013q_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_13 as ch_own_13, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2013q_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_13, ton_email */
 );
 CREATE INDEX idx_ton_st2013q_record_id ON ton_st2013q (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2013q_wvpermit ON ton_st2013q (wvpermit);
@@ -4985,7 +5201,9 @@ CREATE TABLE ton_st2014 (
 , month_ov INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_st2014_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_14 as ch_own_14, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2014_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_14, ton_email */
 );
 CREATE INDEX idx_ton_st2014_record_id ON ton_st2014 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2014_wvpermit ON ton_st2014 (wvpermit);
@@ -5027,7 +5245,9 @@ CREATE TABLE ton_st2014q (
 , comp_outside INTEGER
 , comp_super INTEGER
 , CONSTRAINT fk_ton_st2014q_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_14 as ch_own_14, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2014q_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_14, ton_email */
 );
 CREATE INDEX idx_ton_st2014q_record_id ON ton_st2014q (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2014q_wvpermit ON ton_st2014q (wvpermit);
@@ -5067,7 +5287,9 @@ CREATE TABLE ton_st2015 (
 , work_day INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_st2015_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_15 as ch_own_15, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2015_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_15, ton_email */
 );
 CREATE INDEX idx_ton_st2015_record_id ON ton_st2015 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2015_wvpermit ON ton_st2015 (wvpermit);
@@ -5108,7 +5330,9 @@ CREATE TABLE ton_st2016 (
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_st2016_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_16 as ch_own_16, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2016_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_16, ton_email */
 );
 CREATE INDEX idx_ton_st2016_record_id ON ton_st2016 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2016_wvpermit ON ton_st2016 (wvpermit);
@@ -5149,7 +5373,9 @@ CREATE TABLE ton_st2017 (
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_st2017_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_17 as ch_own_17, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2017_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_17, ton_email */
 );
 CREATE INDEX idx_ton_st2017_record_id ON ton_st2017 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2017_wvpermit ON ton_st2017 (wvpermit);
@@ -5190,7 +5416,9 @@ CREATE TABLE ton_st2018 (
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_st2018_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_18 as ch_own_18, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2018_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_18, ton_email */
 );
 CREATE INDEX idx_ton_st2018_record_id ON ton_st2018 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2018_wvpermit ON ton_st2018 (wvpermit);
@@ -5231,7 +5459,9 @@ CREATE TABLE ton_st2019 (
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_st2019_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_19 as ch_own_19, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2019_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_19, ton_email */
 );
 CREATE INDEX idx_ton_st2019_record_id ON ton_st2019 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2019_wvpermit ON ton_st2019 (wvpermit);
@@ -5272,7 +5502,9 @@ CREATE TABLE ton_st2020 (
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_st2020_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_20 as ch_own_20, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2020_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_20, ton_email */
 );
 CREATE INDEX idx_ton_st2020_record_id ON ton_st2020 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2020_wvpermit ON ton_st2020 (wvpermit);
@@ -5313,7 +5545,9 @@ CREATE TABLE ton_st2021 (
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_st2021_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_21 as ch_own_21, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2021_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_21, ton_email */
 );
 CREATE INDEX idx_ton_st2021_record_id ON ton_st2021 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2021_wvpermit ON ton_st2021 (wvpermit);
@@ -5354,7 +5588,9 @@ CREATE TABLE ton_st2022 (
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_st2022_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1 as seam1, county as county, co_id as co_id, wvgsquad as wvgsquad, ch_own_22 as ch_own_22, region as region, ton_email as ton_email */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
+, CONSTRAINT fk_ton_st2022_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for ch_own_22, ton_email */
 );
 CREATE INDEX idx_ton_st2022_record_id ON ton_st2022 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_ton_st2022_wvpermit ON ton_st2022 (wvpermit);
@@ -5470,8 +5706,8 @@ CREATE TABLE deep_bolting_plan (
 , lastrev_yr INTEGER
 , flag_rev_del TEXT
 , today_date TEXT
-, CONSTRAINT fk_deep_bolting_plan_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for company as company, mine as mine, working as working, mine_phone as mine_phone */
+, CONSTRAINT fk_deep_bolting_plan_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for company, mine, working, mine_phone */
 );
 CREATE INDEX idx_deep_bolting_plan_wvpermit ON deep_bolting_plan (wvpermit) /* Should have been UNIQUE. */;
 CREATE TABLE deep_bonding (
@@ -5572,8 +5808,8 @@ CREATE TABLE deep_dextfee1998 (
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
 , ext_pd_year INTEGER
-, CONSTRAINT fk_deep_dextfee1998_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee1998_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee1998_wvpermit ON deep_dextfee1998 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee1998_company ON deep_dextfee1998 (company);
@@ -5590,8 +5826,8 @@ CREATE TABLE deep_dextfee1999 (
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
 , ext_pd_year INTEGER
-, CONSTRAINT fk_deep_dextfee1999_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee1999_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee1999_wvpermit ON deep_dextfee1999 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee1999_company ON deep_dextfee1999 (company);
@@ -5612,8 +5848,8 @@ CREATE TABLE deep_dextfee2000 (
 , month_exten INTEGER
 , day_exten INTEGER
 , year_exten INTEGER
-, CONSTRAINT fk_deep_dextfee2000_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2000_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2000_wvpermit ON deep_dextfee2000 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2000_company ON deep_dextfee2000 (company);
@@ -5634,8 +5870,8 @@ CREATE TABLE deep_dextfee2001 (
 , month_exten INTEGER
 , day_exten INTEGER
 , year_exten INTEGER
-, CONSTRAINT fk_deep_dextfee2001_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2001_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2001_wvpermit ON deep_dextfee2001 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2001_company ON deep_dextfee2001 (company);
@@ -5656,8 +5892,8 @@ CREATE TABLE deep_dextfee2002 (
 , month_exten INTEGER
 , day_exten INTEGER
 , year_exten INTEGER
-, CONSTRAINT fk_deep_dextfee2002_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2002_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2002_wvpermit ON deep_dextfee2002 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2002_company ON deep_dextfee2002 (company);
@@ -5678,8 +5914,8 @@ CREATE TABLE deep_dextfee2003 (
 , month_exten INTEGER
 , day_exten INTEGER
 , year_exten INTEGER
-, CONSTRAINT fk_deep_dextfee2003_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2003_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2003_wvpermit ON deep_dextfee2003 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2003_company ON deep_dextfee2003 (company);
@@ -5700,8 +5936,8 @@ CREATE TABLE deep_dextfee2004 (
 , month_exten INTEGER
 , day_exten INTEGER
 , year_exten INTEGER
-, CONSTRAINT fk_deep_dextfee2004_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2004_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2004_wvpermit ON deep_dextfee2004 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2004_company ON deep_dextfee2004 (company);
@@ -5725,8 +5961,8 @@ CREATE TABLE deep_dextfee2005 (
 , deposit_mon INTEGER
 , deposit_day INTEGER
 , deposit_year INTEGER
-, CONSTRAINT fk_deep_dextfee2005_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2005_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2005_wvpermit ON deep_dextfee2005 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2005_company ON deep_dextfee2005 (company);
@@ -5747,8 +5983,8 @@ CREATE TABLE deep_dextfee2006 (
 , month_exten INTEGER
 , day_exten INTEGER
 , year_exten INTEGER
-, CONSTRAINT fk_deep_dextfee2006_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2006_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2006_wvpermit ON deep_dextfee2006 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2006_company ON deep_dextfee2006 (company);
@@ -5769,8 +6005,8 @@ CREATE TABLE deep_dextfee2007 (
 , month_exten INTEGER
 , day_exten INTEGER
 , year_exten INTEGER
-, CONSTRAINT fk_deep_dextfee2007_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2007_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2007_wvpermit ON deep_dextfee2007 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2007_company ON deep_dextfee2007 (company);
@@ -5795,8 +6031,8 @@ CREATE TABLE deep_dextfee2008 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_deep_dextfee2008_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2008_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2008_wvpermit ON deep_dextfee2008 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2008_company ON deep_dextfee2008 (company);
@@ -5821,8 +6057,8 @@ CREATE TABLE deep_dextfee2009 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_deep_dextfee2009_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2009_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2009_wvpermit ON deep_dextfee2009 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2009_company ON deep_dextfee2009 (company);
@@ -5847,8 +6083,8 @@ CREATE TABLE deep_dextfee2010 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_deep_dextfee2010_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2010_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2010_wvpermit ON deep_dextfee2010 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2010_company ON deep_dextfee2010 (company);
@@ -5873,8 +6109,8 @@ CREATE TABLE deep_dextfee2011 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_deep_dextfee2011_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2011_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2011_wvpermit ON deep_dextfee2011 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2011_company ON deep_dextfee2011 (company);
@@ -5899,8 +6135,8 @@ CREATE TABLE deep_dextfee2012 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_deep_dextfee2012_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2012_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2012_wvpermit ON deep_dextfee2012 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2012_company ON deep_dextfee2012 (company);
@@ -5925,8 +6161,8 @@ CREATE TABLE deep_dextfee2013 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_deep_dextfee2013_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2013_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2013_wvpermit ON deep_dextfee2013 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2013_company ON deep_dextfee2013 (company);
@@ -5951,8 +6187,8 @@ CREATE TABLE deep_dextfee2014 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_deep_dextfee2014_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2014_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2014_wvpermit ON deep_dextfee2014 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2014_company ON deep_dextfee2014 (company);
@@ -5977,8 +6213,8 @@ CREATE TABLE deep_dextfee2015 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_deep_dextfee2015_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2015_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2015_wvpermit ON deep_dextfee2015 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2015_company ON deep_dextfee2015 (company);
@@ -6003,8 +6239,8 @@ CREATE TABLE deep_dextfee2016 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_deep_dextfee2016_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2016_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2016_wvpermit ON deep_dextfee2016 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2016_company ON deep_dextfee2016 (company);
@@ -6029,8 +6265,8 @@ CREATE TABLE deep_dextfee2017 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_deep_dextfee2017_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2017_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2017_wvpermit ON deep_dextfee2017 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2017_company ON deep_dextfee2017 (company);
@@ -6055,8 +6291,8 @@ CREATE TABLE deep_dextfee2018 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_deep_dextfee2018_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2018_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2018_wvpermit ON deep_dextfee2018 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2018_company ON deep_dextfee2018 (company);
@@ -6081,8 +6317,8 @@ CREATE TABLE deep_dextfee2019 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_deep_dextfee2019_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2019_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2019_wvpermit ON deep_dextfee2019 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2019_company ON deep_dextfee2019 (company);
@@ -6107,8 +6343,8 @@ CREATE TABLE deep_dextfee2020 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_deep_dextfee2020_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2020_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2020_wvpermit ON deep_dextfee2020 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2020_company ON deep_dextfee2020 (company);
@@ -6133,8 +6369,8 @@ CREATE TABLE deep_dextfee2021 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_deep_dextfee2021_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_dextfee2021_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 );
 CREATE INDEX idx_deep_dextfee2021_wvpermit ON deep_dextfee2021 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2021_company ON deep_dextfee2021 (company);
@@ -6155,8 +6391,8 @@ CREATE TABLE deep_dextfee2022 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_deep_dextfee2022_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region, date_exten as date_exten, month_exten as month_exten, day_exten as day_exten, year_exten as year_exten */
+, CONSTRAINT fk_deep_dextfee2022_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region, date_exten, month_exten, day_exten, year_exten */
 );
 CREATE INDEX idx_deep_dextfee2022_wvpermit ON deep_dextfee2022 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dextfee2022_company ON deep_dextfee2022 (company);
@@ -6482,16 +6718,16 @@ CREATE TABLE deep_dmines (
 , ch_own_fy21 TEXT
 , ch_own_22 TEXT
 , ch_own_fy22 TEXT
-, CONSTRAINT fk_deep_dmines_co_id_deep_company_co_id
-  FOREIGN KEY (co_id) REFERENCES deep_company (co_id) /* for agent_fn as agent_fname, agent_mi as agent_mi, agent_ln as agent_lname, agent as agent_name, agent_add as agent_add, agent_city as agent_city, agent_state as agent_state, agent_zip as agent_zip, agent_phone as agent_phone, agent_ssn as agent_ssn, agent_email as agent_email */
-, CONSTRAINT fk_deep_dmines_wvpermit_deep_dextfee2022_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dextfee2022 (wvpermit) /* for ext_fee_pd as ext_fee_pd, ext_check_no as ext_check_no, ext_pd_date as ext_pd_date, deposit_no as deposit_no, deposit_date as deposit_date, ext_fee_amt as ext_fee_amt, comment as comment */
+, CONSTRAINT fk_deep_dmines_co_id_deep_company_agent_ln
+  FOREIGN KEY (co_id) REFERENCES deep_company (agent_ln) /* for agent_fn as agent_fname, agent_mi, agent_ln as agent_lname, agent as agent_name, agent_add, agent_city, agent_state, agent_zip, agent_phone, agent_ssn, agent_email */
+, CONSTRAINT fk_deep_dmines_wvpermit_deep_dextfee2022_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dextfee2022 (company) /* for ext_fee_pd, ext_check_no, ext_pd_date, deposit_no, deposit_date, ext_fee_amt, comment */
 , CONSTRAINT fk_deep_dmines_wvpermit_deep_dmines_exten_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines_exten (wvpermit) /* for exten_add as exten_add, exten_city as exten_city, exten_state as exten_state, exten_zip as exten_zip, exten_fname as exten_fname, exten_mi as exten_mi, exten_lname as exten_lname, exten_name as exten_name, exten_title as exten_title, exten_phone as exten_phone, exten_updt as exten_updt */
-, CONSTRAINT fk_deep_dmines_wvpermit_safe_safety_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES safe_safety (wvpermit) /* for cur_ann as cur_ann */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines_exten (wvpermit) /* for exten_add, exten_city, exten_state, exten_zip, exten_fname, exten_mi, exten_lname, exten_name, exten_title, exten_phone, exten_updt */
+, CONSTRAINT fk_deep_dmines_wvpermit_safe_safety_company
+  FOREIGN KEY (wvpermit) REFERENCES safe_safety (company) /* for cur_ann */
 , CONSTRAINT fk_deep_dmines_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
 );
 CREATE INDEX idx_deep_dmines_wvpermit ON deep_dmines (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_deep_dmines_company ON deep_dmines (company);
@@ -6715,10 +6951,10 @@ CREATE TABLE deep_permits (
 , permission7 TEXT
 , permission8 TEXT
 , flag_incl TEXT
-, CONSTRAINT fk_deep_permits_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
+, CONSTRAINT fk_deep_permits_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
 , CONSTRAINT fk_deep_permits_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for company as company */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for company */
 );
 CREATE INDEX idx_deep_permits_wvpermit ON deep_permits (wvpermit);
 CREATE TABLE deep_pillar (
@@ -6931,8 +7167,8 @@ CREATE TABLE safe_contractors (
 , iapp_mon_ov INTEGER
 , iapp_day_ov INTEGER
 , iapp_yr_ov INTEGER
-, CONSTRAINT fk_safe_contractors_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for msha as msha, working as working, co_id as co_id, region as region, fein_number as fein_number */
+, CONSTRAINT fk_safe_contractors_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for msha, working, co_id, region, fein_number */
 );
 CREATE INDEX idx_safe_contractors_wvpermit ON safe_contractors (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_safe_contractors_company ON safe_contractors (company);
@@ -7034,7 +7270,9 @@ CREATE TABLE safe_safety (
 , iapp_day_ov INTEGER
 , iapp_yr_ov INTEGER
 , CONSTRAINT fk_safe_safety_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for msha as msha, working as working, co_id as co_id, region as region, fein_number as fein_number */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for msha */
+, CONSTRAINT fk_safe_safety_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for working, co_id, region, fein_number */
 );
 CREATE INDEX idx_safe_safety_wvpermit ON safe_safety (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_safe_safety_company ON safe_safety (company);
@@ -7124,8 +7362,8 @@ CREATE TABLE safe_surface (
 , iapp_mon_ov INTEGER
 , iapp_day_ov INTEGER
 , iapp_yr_ov INTEGER
-, CONSTRAINT fk_safe_surface_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for msha as msha, working as working, co_id as co_id, region as region, fein_number as fein_number */
+, CONSTRAINT fk_safe_surface_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for msha, working, co_id, region, fein_number */
 );
 CREATE INDEX idx_safe_surface_wvpermit ON safe_surface (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_safe_surface_company ON safe_surface (company);
@@ -7155,7 +7393,7 @@ CREATE TABLE safe_tipples (
 , inspector INTEGER
 , app_mon INTEGER
 , app_yr INTEGER
-, whole_name TEXT
+, contact_ov TEXT
 , anndate_2 TEXT
 , flag_tempin TEXT
 , tempin_date TEXT
@@ -7205,8 +7443,8 @@ CREATE TABLE safe_tipples (
 , iapp_mon_ov INTEGER
 , iapp_day_ov INTEGER
 , iapp_yr_ov INTEGER
-, CONSTRAINT fk_safe_tipples_wvpermit_sur_tipples_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for msha as msha, working as working, co_id as co_id, region as region, fein_number as fein_number */
+, CONSTRAINT fk_safe_tipples_wvpermit_sur_tipples_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (co_id) /* for msha, working, co_id, region, fein_number */
 );
 CREATE INDEX idx_safe_tipples_wvpermit ON safe_tipples (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_safe_tipples_company ON safe_tipples (company);
@@ -7237,8 +7475,8 @@ CREATE TABLE sur_cextfee1998 (
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
 , ext_pd_year INTEGER
-, CONSTRAINT fk_sur_cextfee1998_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee1998_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee1998_wvpermit ON sur_cextfee1998 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee1998_company ON sur_cextfee1998 (company);
@@ -7255,8 +7493,8 @@ CREATE TABLE sur_cextfee1999 (
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
 , ext_pd_year INTEGER
-, CONSTRAINT fk_sur_cextfee1999_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee1999_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee1999_wvpermit ON sur_cextfee1999 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee1999_company ON sur_cextfee1999 (company);
@@ -7277,8 +7515,8 @@ CREATE TABLE sur_cextfee2000 (
 , month_exten INTEGER
 , day_exten INTEGER
 , year_exten INTEGER
-, CONSTRAINT fk_sur_cextfee2000_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2000_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2000_wvpermit ON sur_cextfee2000 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2000_company ON sur_cextfee2000 (company);
@@ -7299,8 +7537,8 @@ CREATE TABLE sur_cextfee2001 (
 , month_exten INTEGER
 , day_exten INTEGER
 , year_exten INTEGER
-, CONSTRAINT fk_sur_cextfee2001_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2001_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2001_wvpermit ON sur_cextfee2001 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2001_company ON sur_cextfee2001 (company);
@@ -7321,8 +7559,8 @@ CREATE TABLE sur_cextfee2002 (
 , month_exten INTEGER
 , day_exten INTEGER
 , year_exten INTEGER
-, CONSTRAINT fk_sur_cextfee2002_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2002_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2002_wvpermit ON sur_cextfee2002 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2002_company ON sur_cextfee2002 (company);
@@ -7343,8 +7581,8 @@ CREATE TABLE sur_cextfee2003 (
 , month_exten INTEGER
 , day_exten INTEGER
 , year_exten INTEGER
-, CONSTRAINT fk_sur_cextfee2003_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2003_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2003_wvpermit ON sur_cextfee2003 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2003_company ON sur_cextfee2003 (company);
@@ -7365,8 +7603,8 @@ CREATE TABLE sur_cextfee2004 (
 , month_exten INTEGER
 , day_exten INTEGER
 , year_exten INTEGER
-, CONSTRAINT fk_sur_cextfee2004_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2004_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2004_wvpermit ON sur_cextfee2004 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2004_company ON sur_cextfee2004 (company);
@@ -7390,8 +7628,8 @@ CREATE TABLE sur_cextfee2005 (
 , deposit_mon INTEGER
 , deposit_day INTEGER
 , deposit_year INTEGER
-, CONSTRAINT fk_sur_cextfee2005_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2005_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2005_wvpermit ON sur_cextfee2005 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2005_company ON sur_cextfee2005 (company);
@@ -7412,8 +7650,8 @@ CREATE TABLE sur_cextfee2006 (
 , month_exten INTEGER
 , day_exten INTEGER
 , year_exten INTEGER
-, CONSTRAINT fk_sur_cextfee2006_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2006_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2006_wvpermit ON sur_cextfee2006 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2006_company ON sur_cextfee2006 (company);
@@ -7434,8 +7672,8 @@ CREATE TABLE sur_cextfee2007 (
 , month_exten INTEGER
 , day_exten INTEGER
 , year_exten INTEGER
-, CONSTRAINT fk_sur_cextfee2007_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2007_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2007_wvpermit ON sur_cextfee2007 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2007_company ON sur_cextfee2007 (company);
@@ -7460,8 +7698,8 @@ CREATE TABLE sur_cextfee2008 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_cextfee2008_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2008_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2008_wvpermit ON sur_cextfee2008 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2008_company ON sur_cextfee2008 (company);
@@ -7486,8 +7724,8 @@ CREATE TABLE sur_cextfee2009 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_cextfee2009_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2009_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2009_wvpermit ON sur_cextfee2009 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2009_company ON sur_cextfee2009 (company);
@@ -7512,8 +7750,8 @@ CREATE TABLE sur_cextfee2010 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_cextfee2010_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2010_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2010_wvpermit ON sur_cextfee2010 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2010_company ON sur_cextfee2010 (company);
@@ -7538,8 +7776,8 @@ CREATE TABLE sur_cextfee2011 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_cextfee2011_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2011_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2011_wvpermit ON sur_cextfee2011 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2011_company ON sur_cextfee2011 (company);
@@ -7564,8 +7802,8 @@ CREATE TABLE sur_cextfee2012 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_cextfee2012_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2012_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2012_wvpermit ON sur_cextfee2012 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2012_company ON sur_cextfee2012 (company);
@@ -7590,8 +7828,8 @@ CREATE TABLE sur_cextfee2013 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_cextfee2013_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2013_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2013_wvpermit ON sur_cextfee2013 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2013_company ON sur_cextfee2013 (company);
@@ -7616,8 +7854,8 @@ CREATE TABLE sur_cextfee2014 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_cextfee2014_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2014_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2014_wvpermit ON sur_cextfee2014 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2014_company ON sur_cextfee2014 (company);
@@ -7642,8 +7880,8 @@ CREATE TABLE sur_cextfee2015 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_cextfee2015_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2015_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2015_wvpermit ON sur_cextfee2015 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2015_company ON sur_cextfee2015 (company);
@@ -7668,8 +7906,8 @@ CREATE TABLE sur_cextfee2016 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_cextfee2016_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2016_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2016_wvpermit ON sur_cextfee2016 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2016_company ON sur_cextfee2016 (company);
@@ -7694,8 +7932,8 @@ CREATE TABLE sur_cextfee2017 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_cextfee2017_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2017_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2017_wvpermit ON sur_cextfee2017 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2017_company ON sur_cextfee2017 (company);
@@ -7720,8 +7958,8 @@ CREATE TABLE sur_cextfee2018 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_cextfee2018_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2018_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2018_wvpermit ON sur_cextfee2018 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2018_company ON sur_cextfee2018 (company);
@@ -7746,8 +7984,8 @@ CREATE TABLE sur_cextfee2019 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_cextfee2019_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2019_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2019_wvpermit ON sur_cextfee2019 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2019_company ON sur_cextfee2019 (company);
@@ -7772,8 +8010,8 @@ CREATE TABLE sur_cextfee2020 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_cextfee2020_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2020_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2020_wvpermit ON sur_cextfee2020 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2020_company ON sur_cextfee2020 (company);
@@ -7798,8 +8036,8 @@ CREATE TABLE sur_cextfee2021 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_cextfee2021_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_cextfee2021_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 );
 CREATE INDEX idx_sur_cextfee2021_wvpermit ON sur_cextfee2021 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2021_company ON sur_cextfee2021 (company);
@@ -7820,8 +8058,8 @@ CREATE TABLE sur_cextfee2022 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_cextfee2022_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region, date_exten as date_exten, month_exten as month_exten, day_exten as day_exten, year_exten as year_exten */
+, CONSTRAINT fk_sur_cextfee2022_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region, date_exten, month_exten, day_exten, year_exten */
 );
 CREATE INDEX idx_sur_cextfee2022_wvpermit ON sur_cextfee2022 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_cextfee2022_company ON sur_cextfee2022 (company);
@@ -7937,10 +8175,10 @@ CREATE TABLE sur_contr_permits (
 , beg_date TEXT
 , end_date TEXT
 , flag_incl TEXT
-, CONSTRAINT fk_sur_contr_permits_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_contr_permits_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
 , CONSTRAINT fk_sur_contr_permits_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for company as company */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for company */
 );
 CREATE INDEX idx_sur_contr_permits_wvpermit ON sur_contr_permits (wvpermit);
 CREATE TABLE sur_contractors (
@@ -8156,16 +8394,20 @@ CREATE TABLE sur_contractors (
 , year_reactv INTEGER
 , month_factor INTEGER
 , flag_checked TEXT
-, CONSTRAINT fk_sur_contractors_co_id_deep_company_co_id
-  FOREIGN KEY (co_id) REFERENCES deep_company (co_id) /* for agent_fn as agent_fname, agent_mi as agent_mi, agent_ln as agent_lname, agent as agent_name, agent_fn as agent_fn, agent_mi as agent_mi_own, agent_ln as agent_ln, agent_ssn as agent_ssn, agent_add as agent_add, agent_city as agent_city, agent_state as agent_state, agent_zip as agent_zip, agent_phone as agent_phone, agent_email as agent_email */
+, CONSTRAINT fk_sur_contractors_co_id_deep_company_agent_ln
+  FOREIGN KEY (co_id) REFERENCES deep_company (agent_ln) /* for agent_fn as agent_fname, agent_mi, agent_ln as agent_lname, agent as agent_name, agent_fn, agent_mi as agent_mi_own, agent_ln, agent_ssn, agent_add, agent_city, agent_state, agent_zip, agent_phone, agent_email */
 , CONSTRAINT fk_sur_contractors_wvpermit_sur_cextfee2022_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_cextfee2022 (wvpermit) /* for ext_fee_pd as ext_fee_pd, ext_check_no as ext_check_no, ext_pd_date as ext_pd_date, deposit_no as deposit_no, deposit_date as deposit_date, ext_fee_amt as ext_fee_amt, comment as comment */
-, CONSTRAINT fk_sur_contractors_wvpermit_safe_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES safe_contractors (wvpermit) /* for cur_ann as cur_ann */
+  FOREIGN KEY (wvpermit) REFERENCES sur_cextfee2022 (wvpermit) /* for ext_fee_pd, ext_check_no, ext_pd_date */
+, CONSTRAINT fk_sur_contractors_wvpermit_safe_contractors_company
+  FOREIGN KEY (wvpermit) REFERENCES safe_contractors (company) /* for cur_ann */
+, CONSTRAINT fk_sur_contractors_wvpermit_sur_cextfee2022_company
+  FOREIGN KEY (wvpermit) REFERENCES sur_cextfee2022 (company) /* for deposit_no, deposit_date, ext_fee_amt, comment */
 , CONSTRAINT fk_sur_contractors_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
 , CONSTRAINT fk_sur_contractors_wvpermit_sur_contr_emergency_contacts_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contr_emergency_contacts (wvpermit) /* for address1 as address1, city1 as city1, state1 as state1, zip1 as zip1, first_name1 as first_name1, middle_init1 as middle_init1, last_name1 as last_name1, whole_name1 as whole_name1, phone1 as phone1, address2 as address2, city2 as city2, state2 as state2, zip2 as zip2, first_name2 as first_name2, middle_init2 as middle_init2, last_name2 as last_name2, whole_name2 as whole_name2, phone2 as phone2, phone1_2 as phone1_2, phone2_2 as phone2_2 */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contr_emergency_contacts (wvpermit) /* for address1 */
+, CONSTRAINT fk_sur_contractors_wvpermit_sur_contr_emergency_contacts_company
+  FOREIGN KEY (wvpermit) REFERENCES sur_contr_emergency_contacts (company) /* for city1, state1, zip1, first_name1, middle_init1, last_name1, whole_name1, phone1, address2, city2, state2, zip2, first_name2, middle_init2, last_name2, whole_name2, phone2, phone1_2, phone2_2 */
 );
 CREATE INDEX idx_sur_contractors_wvpermit ON sur_contractors (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_contractors_company ON sur_contractors (company);
@@ -8192,8 +8434,10 @@ CREATE TABLE sur_permits (
 , beg_date TEXT
 , end_date TEXT
 , flag_incl TEXT
+, CONSTRAINT fk_sur_permits_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for region, facility_typ */
 , CONSTRAINT fk_sur_permits_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for region as region, company as company, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for company */
 );
 CREATE INDEX idx_sur_permits_wvpermit ON sur_permits (wvpermit);
 CREATE TABLE sur_pre_dmm60 (
@@ -8356,10 +8600,10 @@ CREATE TABLE sur_qmines (
 , insp_notran INTEGER
 , einsp_notran INTEGER
 , rinsp_notran INTEGER
-, CONSTRAINT fk_sur_qmines_co_id_deep_company_co_id
-  FOREIGN KEY (co_id) REFERENCES deep_company (co_id) /* for agent_fn as agent_fname, agent_mi as agent_mi, agent_ln as agent_lname, agent as agent_name, agent_add as agent_add, agent_city as agent_city, agent_state as agent_state, agent_zip as agent_zip, agent_phone as agent_phone, agent_ssn as agent_ssn, agent_email as agent_email */
+, CONSTRAINT fk_sur_qmines_co_id_deep_company_agent_ln
+  FOREIGN KEY (co_id) REFERENCES deep_company (agent_ln) /* for agent_fn as agent_fname, agent_mi, agent_ln as agent_lname, agent as agent_name, agent_add, agent_city, agent_state, agent_zip, agent_phone, agent_ssn, agent_email */
 , CONSTRAINT fk_sur_qmines_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
 );
 CREATE INDEX idx_sur_qmines_wvpermit ON sur_qmines (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_qmines_company ON sur_qmines (company);
@@ -8401,8 +8645,8 @@ CREATE TABLE sur_sextfee1998 (
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
 , ext_pd_year INTEGER
-, CONSTRAINT fk_sur_sextfee1998_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee1998_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee1998_wvpermit ON sur_sextfee1998 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee1998_company ON sur_sextfee1998 (company);
@@ -8419,8 +8663,8 @@ CREATE TABLE sur_sextfee1999 (
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
 , ext_pd_year INTEGER
-, CONSTRAINT fk_sur_sextfee1999_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee1999_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee1999_wvpermit ON sur_sextfee1999 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee1999_company ON sur_sextfee1999 (company);
@@ -8441,8 +8685,8 @@ CREATE TABLE sur_sextfee2000 (
 , month_exten INTEGER
 , day_exten INTEGER
 , year_exten INTEGER
-, CONSTRAINT fk_sur_sextfee2000_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2000_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2000_wvpermit ON sur_sextfee2000 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2000_company ON sur_sextfee2000 (company);
@@ -8463,8 +8707,8 @@ CREATE TABLE sur_sextfee2001 (
 , month_exten INTEGER
 , day_exten INTEGER
 , year_exten INTEGER
-, CONSTRAINT fk_sur_sextfee2001_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2001_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2001_wvpermit ON sur_sextfee2001 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2001_company ON sur_sextfee2001 (company);
@@ -8485,8 +8729,8 @@ CREATE TABLE sur_sextfee2002 (
 , month_exten INTEGER
 , day_exten INTEGER
 , year_exten INTEGER
-, CONSTRAINT fk_sur_sextfee2002_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2002_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2002_wvpermit ON sur_sextfee2002 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2002_company ON sur_sextfee2002 (company);
@@ -8507,8 +8751,8 @@ CREATE TABLE sur_sextfee2003 (
 , month_exten INTEGER
 , day_exten INTEGER
 , year_exten INTEGER
-, CONSTRAINT fk_sur_sextfee2003_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2003_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2003_wvpermit ON sur_sextfee2003 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2003_company ON sur_sextfee2003 (company);
@@ -8529,8 +8773,8 @@ CREATE TABLE sur_sextfee2004 (
 , month_exten INTEGER
 , day_exten INTEGER
 , year_exten INTEGER
-, CONSTRAINT fk_sur_sextfee2004_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2004_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2004_wvpermit ON sur_sextfee2004 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2004_company ON sur_sextfee2004 (company);
@@ -8554,8 +8798,8 @@ CREATE TABLE sur_sextfee2005 (
 , deposit_mon INTEGER
 , deposit_day INTEGER
 , deposit_year INTEGER
-, CONSTRAINT fk_sur_sextfee2005_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2005_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2005_wvpermit ON sur_sextfee2005 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2005_company ON sur_sextfee2005 (company);
@@ -8576,8 +8820,8 @@ CREATE TABLE sur_sextfee2006 (
 , month_exten INTEGER
 , day_exten INTEGER
 , year_exten INTEGER
-, CONSTRAINT fk_sur_sextfee2006_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2006_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2006_wvpermit ON sur_sextfee2006 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2006_company ON sur_sextfee2006 (company);
@@ -8598,8 +8842,8 @@ CREATE TABLE sur_sextfee2007 (
 , month_exten INTEGER
 , day_exten INTEGER
 , year_exten INTEGER
-, CONSTRAINT fk_sur_sextfee2007_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2007_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2007_wvpermit ON sur_sextfee2007 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2007_company ON sur_sextfee2007 (company);
@@ -8624,8 +8868,8 @@ CREATE TABLE sur_sextfee2008 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_sextfee2008_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2008_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2008_wvpermit ON sur_sextfee2008 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2008_company ON sur_sextfee2008 (company);
@@ -8650,8 +8894,8 @@ CREATE TABLE sur_sextfee2009 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_sextfee2009_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2009_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2009_wvpermit ON sur_sextfee2009 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2009_company ON sur_sextfee2009 (company);
@@ -8676,8 +8920,8 @@ CREATE TABLE sur_sextfee2010 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_sextfee2010_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2010_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2010_wvpermit ON sur_sextfee2010 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2010_company ON sur_sextfee2010 (company);
@@ -8702,8 +8946,8 @@ CREATE TABLE sur_sextfee2011 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_sextfee2011_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2011_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2011_wvpermit ON sur_sextfee2011 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2011_company ON sur_sextfee2011 (company);
@@ -8728,8 +8972,8 @@ CREATE TABLE sur_sextfee2012 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_sextfee2012_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2012_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2012_wvpermit ON sur_sextfee2012 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2012_company ON sur_sextfee2012 (company);
@@ -8754,8 +8998,8 @@ CREATE TABLE sur_sextfee2013 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_sextfee2013_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2013_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2013_wvpermit ON sur_sextfee2013 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2013_company ON sur_sextfee2013 (company);
@@ -8780,8 +9024,8 @@ CREATE TABLE sur_sextfee2014 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_sextfee2014_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2014_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2014_wvpermit ON sur_sextfee2014 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2014_company ON sur_sextfee2014 (company);
@@ -8806,8 +9050,8 @@ CREATE TABLE sur_sextfee2015 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_sextfee2015_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2015_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2015_wvpermit ON sur_sextfee2015 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2015_company ON sur_sextfee2015 (company);
@@ -8832,8 +9076,8 @@ CREATE TABLE sur_sextfee2016 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_sextfee2016_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2016_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2016_wvpermit ON sur_sextfee2016 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2016_company ON sur_sextfee2016 (company);
@@ -8858,8 +9102,8 @@ CREATE TABLE sur_sextfee2017 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_sextfee2017_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2017_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2017_wvpermit ON sur_sextfee2017 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2017_company ON sur_sextfee2017 (company);
@@ -8884,8 +9128,8 @@ CREATE TABLE sur_sextfee2018 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_sextfee2018_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2018_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2018_wvpermit ON sur_sextfee2018 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2018_company ON sur_sextfee2018 (company);
@@ -8910,8 +9154,8 @@ CREATE TABLE sur_sextfee2019 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_sextfee2019_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2019_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2019_wvpermit ON sur_sextfee2019 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2019_company ON sur_sextfee2019 (company);
@@ -8936,8 +9180,8 @@ CREATE TABLE sur_sextfee2020 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_sextfee2020_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2020_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2020_wvpermit ON sur_sextfee2020 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2020_company ON sur_sextfee2020 (company);
@@ -8962,8 +9206,8 @@ CREATE TABLE sur_sextfee2021 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_sextfee2021_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
+, CONSTRAINT fk_sur_sextfee2021_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
 );
 CREATE INDEX idx_sur_sextfee2021_wvpermit ON sur_sextfee2021 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2021_company ON sur_sextfee2021 (company);
@@ -8984,8 +9228,8 @@ CREATE TABLE sur_sextfee2022 (
 , deposit_day INTEGER
 , deposit_year INTEGER
 , flag_incl TEXT
-, CONSTRAINT fk_sur_sextfee2022_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region, date_exten as date_exten, month_exten as month_exten, day_exten as day_exten, year_exten as year_exten */
+, CONSTRAINT fk_sur_sextfee2022_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region, date_exten, month_exten, day_exten, year_exten */
 );
 CREATE INDEX idx_sur_sextfee2022_wvpermit ON sur_sextfee2022 (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_sextfee2022_company ON sur_sextfee2022 (company);
@@ -9310,16 +9554,16 @@ CREATE TABLE sur_smines (
 , ch_own_fy21 TEXT
 , ch_own_22 TEXT
 , ch_own_fy22 TEXT
-, CONSTRAINT fk_sur_smines_co_id_deep_company_co_id
-  FOREIGN KEY (co_id) REFERENCES deep_company (co_id) /* for agent_fn as agent_fname, agent_mi as agent_mi, agent_ln as agent_lname, agent as agent_name, agent_add as agent_add, agent_city as agent_city, agent_state as agent_state, agent_zip as agent_zip, agent_phone as agent_phone, agent_ssn as agent_ssn, agent_email as agent_email */
-, CONSTRAINT fk_sur_smines_wvpermit_sur_sextfee2022_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_sextfee2022 (wvpermit) /* for ext_fee_pd as ext_fee_pd, ext_check_no as ext_check_no, ext_pd_date as ext_pd_date, deposit_no as deposit_no, deposit_date as deposit_date, ext_fee_amt as ext_fee_amt, comment as comment */
+, CONSTRAINT fk_sur_smines_co_id_deep_company_agent_ln
+  FOREIGN KEY (co_id) REFERENCES deep_company (agent_ln) /* for agent_fn as agent_fname, agent_mi, agent_ln as agent_lname, agent as agent_name, agent_add, agent_city, agent_state, agent_zip, agent_phone, agent_ssn, agent_email */
+, CONSTRAINT fk_sur_smines_wvpermit_sur_sextfee2022_company
+  FOREIGN KEY (wvpermit) REFERENCES sur_sextfee2022 (company) /* for ext_fee_pd, ext_check_no, ext_pd_date, deposit_no, deposit_date, ext_fee_amt, comment */
 , CONSTRAINT fk_sur_smines_wvpermit_sur_smines_exten_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines_exten (wvpermit) /* for exten_add as exten_add, exten_city as exten_city, exten_state as exten_state, exten_zip as exten_zip, exten_fname as exten_fname, exten_mi as exten_mi, exten_lname as exten_lname, exten_name as exten_name, exten_title as exten_title, exten_phone as exten_phone, exten_updt as exten_updt */
-, CONSTRAINT fk_sur_smines_wvpermit_safe_surface_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES safe_surface (wvpermit) /* for cur_ann as cur_ann */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines_exten (wvpermit) /* for exten_add, exten_city, exten_state, exten_zip, exten_fname, exten_mi, exten_lname, exten_name, exten_title, exten_phone, exten_updt */
+, CONSTRAINT fk_sur_smines_wvpermit_safe_surface_company
+  FOREIGN KEY (wvpermit) REFERENCES safe_surface (company) /* for cur_ann */
 , CONSTRAINT fk_sur_smines_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
 );
 CREATE INDEX idx_sur_smines_wvpermit ON sur_smines (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_smines_company ON sur_smines (company);
@@ -9417,7 +9661,7 @@ CREATE TABLE sur_tipples (
 , first_name TEXT
 , middle_init TEXT
 , last_name TEXT
-, whole_name TEXT
+, contact_ov TEXT
 , title TEXT
 , phone INTEGER
 , closed TEXT
@@ -9543,10 +9787,10 @@ CREATE TABLE sur_tipples (
 , insp_notran INTEGER
 , einsp_notran INTEGER
 , rinsp_notran INTEGER
-, CONSTRAINT fk_sur_tipples_co_id_deep_company_co_id
-  FOREIGN KEY (co_id) REFERENCES deep_company (co_id) /* for agent_fn as agent_fname, agent_mi as agent_mi, agent_ln as agent_lname, agent as agent_name, agent_add as agent_add, agent_city as agent_city, agent_state as agent_state, agent_zip as agent_zip, agent_phone as agent_phone, agent_ssn as agent_ssn, agent_email as agent_email */
+, CONSTRAINT fk_sur_tipples_co_id_deep_company_agent_ln
+  FOREIGN KEY (co_id) REFERENCES deep_company (agent_ln) /* for agent_fn as agent_fname, agent_mi, agent_ln as agent_lname, agent as agent_name, agent_add, agent_city, agent_state, agent_zip, agent_phone, agent_ssn, agent_email */
 , CONSTRAINT fk_sur_tipples_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
 );
 CREATE INDEX idx_sur_tipples_wvpermit ON sur_tipples (wvpermit) /* Should have been UNIQUE. */;
 CREATE INDEX idx_sur_tipples_company ON sur_tipples (company);
@@ -9693,8 +9937,8 @@ CREATE TABLE inj_fatal (
 , lname3 TEXT
 , ssn4 TEXT
 , lname_ssn TEXT
-, CONSTRAINT fk_inj_fatal_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for region as region */
+, CONSTRAINT fk_inj_fatal_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for region */
 );
 CREATE INDEX idx_inj_fatal_ssn ON inj_fatal (ssn) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_fatal_company ON inj_fatal (company);
@@ -9841,8 +10085,8 @@ CREATE TABLE inj_inj1991 (
 , ssn4 TEXT
 , lname_ssn TEXT
 , how TEXT
-, CONSTRAINT fk_inj_inj1991_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha, region as region, facility_typ as facility_typ */
+, CONSTRAINT fk_inj_inj1991_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha, region, facility_typ */
 );
 CREATE INDEX idx_inj_inj1991_reference ON inj_inj1991 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj1991_company ON inj_inj1991 (company);
@@ -9990,8 +10234,8 @@ CREATE TABLE inj_inj1992 (
 , ssn4 TEXT
 , lname_ssn TEXT
 , how TEXT
-, CONSTRAINT fk_inj_inj1992_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha, region as region, facility_typ as facility_typ */
+, CONSTRAINT fk_inj_inj1992_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha, region, facility_typ */
 );
 CREATE INDEX idx_inj_inj1992_reference ON inj_inj1992 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj1992_company ON inj_inj1992 (company);
@@ -10096,7 +10340,9 @@ CREATE TABLE inj_inj1993 (
 , lname_ssn TEXT
 , how TEXT
 , CONSTRAINT fk_inj_inj1993_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
+, CONSTRAINT fk_inj_inj1993_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj1993_reference ON inj_inj1993 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj1993_company ON inj_inj1993 (company);
@@ -10201,7 +10447,9 @@ CREATE TABLE inj_inj1994 (
 , lname_ssn TEXT
 , how TEXT
 , CONSTRAINT fk_inj_inj1994_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
+, CONSTRAINT fk_inj_inj1994_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj1994_reference ON inj_inj1994 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj1994_company ON inj_inj1994 (company);
@@ -10306,7 +10554,9 @@ CREATE TABLE inj_inj1995 (
 , lname_ssn TEXT
 , how TEXT
 , CONSTRAINT fk_inj_inj1995_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
+, CONSTRAINT fk_inj_inj1995_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj1995_reference ON inj_inj1995 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj1995_company ON inj_inj1995 (company);
@@ -10411,7 +10661,9 @@ CREATE TABLE inj_inj1996 (
 , lname_ssn TEXT
 , how TEXT
 , CONSTRAINT fk_inj_inj1996_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
+, CONSTRAINT fk_inj_inj1996_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj1996_reference ON inj_inj1996 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj1996_company ON inj_inj1996 (company);
@@ -10517,7 +10769,9 @@ CREATE TABLE inj_inj1997 (
 , lname_ssn TEXT
 , how TEXT
 , CONSTRAINT fk_inj_inj1997_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
+, CONSTRAINT fk_inj_inj1997_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj1997_reference ON inj_inj1997 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj1997_company ON inj_inj1997 (company);
@@ -10622,7 +10876,9 @@ CREATE TABLE inj_inj1998 (
 , lname_ssn TEXT
 , how TEXT
 , CONSTRAINT fk_inj_inj1998_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
+, CONSTRAINT fk_inj_inj1998_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj1998_reference ON inj_inj1998 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj1998_company ON inj_inj1998 (company);
@@ -10731,7 +10987,9 @@ CREATE TABLE inj_inj1999 (
 , lname_ssn TEXT
 , how TEXT
 , CONSTRAINT fk_inj_inj1999_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
+, CONSTRAINT fk_inj_inj1999_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj1999_reference ON inj_inj1999 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj1999_company ON inj_inj1999 (company);
@@ -10839,7 +11097,9 @@ CREATE TABLE inj_inj2000 (
 , lname_ssn TEXT
 , how TEXT
 , CONSTRAINT fk_inj_inj2000_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
+, CONSTRAINT fk_inj_inj2000_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2000_reference ON inj_inj2000 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2000_company ON inj_inj2000 (company);
@@ -10948,7 +11208,9 @@ CREATE TABLE inj_inj2001 (
 , lname_ssn TEXT
 , how TEXT
 , CONSTRAINT fk_inj_inj2001_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
+, CONSTRAINT fk_inj_inj2001_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2001_reference ON inj_inj2001 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2001_company ON inj_inj2001 (company);
@@ -11058,9 +11320,11 @@ CREATE TABLE inj_inj2002 (
 , lname_ssn TEXT
 , how TEXT
 , CONSTRAINT fk_inj_inj2002_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
 , CONSTRAINT fk_inj_inj2002_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_inj2002_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2002_reference ON inj_inj2002 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2002_company ON inj_inj2002 (company);
@@ -11170,9 +11434,11 @@ CREATE TABLE inj_inj2003 (
 , ssn4 TEXT
 , lname_ssn TEXT
 , CONSTRAINT fk_inj_inj2003_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
 , CONSTRAINT fk_inj_inj2003_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_inj2003_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2003_reference ON inj_inj2003 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2003_company ON inj_inj2003 (company);
@@ -11283,9 +11549,11 @@ CREATE TABLE inj_inj2004 (
 , ssn4 TEXT
 , lname_ssn TEXT
 , CONSTRAINT fk_inj_inj2004_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
 , CONSTRAINT fk_inj_inj2004_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_inj2004_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2004_reference ON inj_inj2004 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2004_company ON inj_inj2004 (company);
@@ -11397,9 +11665,11 @@ CREATE TABLE inj_inj2005 (
 , lname_ssn TEXT
 , exp_cat INTEGER
 , CONSTRAINT fk_inj_inj2005_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
 , CONSTRAINT fk_inj_inj2005_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_inj2005_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2005_reference ON inj_inj2005 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2005_company ON inj_inj2005 (company);
@@ -11513,9 +11783,11 @@ CREATE TABLE inj_inj2006 (
 , lname_ssn TEXT
 , exp_cat INTEGER
 , CONSTRAINT fk_inj_inj2006_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
 , CONSTRAINT fk_inj_inj2006_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_inj2006_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2006_reference ON inj_inj2006 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2006_company ON inj_inj2006 (company);
@@ -11629,9 +11901,11 @@ CREATE TABLE inj_inj2007 (
 , lname_ssn TEXT
 , exp_cat INTEGER
 , CONSTRAINT fk_inj_inj2007_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
 , CONSTRAINT fk_inj_inj2007_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_inj2007_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2007_reference ON inj_inj2007 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2007_company ON inj_inj2007 (company);
@@ -11745,9 +12019,11 @@ CREATE TABLE inj_inj2008 (
 , lname_ssn TEXT
 , exp_cat INTEGER
 , CONSTRAINT fk_inj_inj2008_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
 , CONSTRAINT fk_inj_inj2008_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_inj2008_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2008_reference ON inj_inj2008 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2008_company ON inj_inj2008 (company);
@@ -11861,9 +12137,11 @@ CREATE TABLE inj_inj2009 (
 , lname_ssn TEXT
 , exp_cat INTEGER
 , CONSTRAINT fk_inj_inj2009_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
 , CONSTRAINT fk_inj_inj2009_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_inj2009_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2009_reference ON inj_inj2009 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2009_company ON inj_inj2009 (company);
@@ -11977,9 +12255,11 @@ CREATE TABLE inj_inj2010 (
 , lname_ssn TEXT
 , exp_cat INTEGER
 , CONSTRAINT fk_inj_inj2010_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
 , CONSTRAINT fk_inj_inj2010_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_inj2010_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2010_reference ON inj_inj2010 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2010_company ON inj_inj2010 (company);
@@ -12093,9 +12373,11 @@ CREATE TABLE inj_inj2011 (
 , lname_ssn TEXT
 , exp_cat INTEGER
 , CONSTRAINT fk_inj_inj2011_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
 , CONSTRAINT fk_inj_inj2011_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_inj2011_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2011_reference ON inj_inj2011 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2011_company ON inj_inj2011 (company);
@@ -12209,9 +12491,11 @@ CREATE TABLE inj_inj2012 (
 , lname_ssn TEXT
 , exp_cat INTEGER
 , CONSTRAINT fk_inj_inj2012_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
 , CONSTRAINT fk_inj_inj2012_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_inj2012_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2012_reference ON inj_inj2012 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2012_company ON inj_inj2012 (company);
@@ -12325,9 +12609,11 @@ CREATE TABLE inj_inj2013 (
 , lname_ssn TEXT
 , exp_cat INTEGER
 , CONSTRAINT fk_inj_inj2013_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
 , CONSTRAINT fk_inj_inj2013_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_inj2013_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2013_reference ON inj_inj2013 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2013_company ON inj_inj2013 (company);
@@ -12441,9 +12727,11 @@ CREATE TABLE inj_inj2014 (
 , lname_ssn TEXT
 , exp_cat INTEGER
 , CONSTRAINT fk_inj_inj2014_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
 , CONSTRAINT fk_inj_inj2014_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_inj2014_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2014_reference ON inj_inj2014 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2014_company ON inj_inj2014 (company);
@@ -12557,9 +12845,11 @@ CREATE TABLE inj_inj2015 (
 , lname_ssn TEXT
 , exp_cat INTEGER
 , CONSTRAINT fk_inj_inj2015_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
 , CONSTRAINT fk_inj_inj2015_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_inj2015_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2015_reference ON inj_inj2015 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2015_company ON inj_inj2015 (company);
@@ -12673,9 +12963,11 @@ CREATE TABLE inj_inj2016 (
 , lname_ssn TEXT
 , exp_cat INTEGER
 , CONSTRAINT fk_inj_inj2016_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
 , CONSTRAINT fk_inj_inj2016_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_inj2016_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2016_reference ON inj_inj2016 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2016_company ON inj_inj2016 (company);
@@ -12683,6 +12975,124 @@ CREATE INDEX idx_inj_inj2016_wvpermit ON inj_inj2016 (wvpermit);
 CREATE INDEX idx_inj_inj2016_last_name ON inj_inj2016 (last_name);
 CREATE INDEX idx_inj_inj2016_ssn ON inj_inj2016 (ssn);
 CREATE INDEX idx_inj_inj2016_contr_wvp ON inj_inj2016 (contr_wvp);
+CREATE TABLE inj_inj2017 (
+  reference INTEGER /* key, no duplicates*/
+, company TEXT /* key*/
+, wvpermit TEXT /* key*/
+, oper_type INTEGER
+, last_name TEXT /* key*/
+, first_name TEXT
+, mid_init TEXT
+, ssn INTEGER /* key*/
+, sex TEXT
+, birth_date TEXT
+, age INTEGER
+, jobtitle INTEGER
+, jobexp INTEGER
+, exp INTEGER
+, totexp INTEGER
+, inj_date TEXT
+, inj_time INTEGER
+, shift INTEGER
+, flag_disable TEXT
+, returned TEXT
+, retdate TEXT
+, days_away INTEGER
+, days_restric INTEGER
+, nat_code INTEGER
+, bod_code INTEGER
+, how1 TEXT
+, how2 TEXT
+, nar_code INTEGER
+, number_inj INTEGER
+, rec_date TEXT
+, days_late INTEGER
+, obj_code INTEGER
+, activity INTEGER
+, surf_loc INTEGER
+, under_loc INTEGER
+, under_meth INTEGER
+, edit_flag TEXT
+, mac_code INTEGER
+, degree INTEGER
+, size1 INTEGER
+, complete TEXT
+, temp_days TEXT
+, flag16 TEXT
+, excused TEXT
+, seam1 INTEGER
+, av_tot_empl INTEGER
+, flag_lost INTEGER
+, flag_awards TEXT
+, whole_name TEXT
+, other_ug_loc TEXT
+, loc_sect TEXT
+, brd_occ_code INTEGER
+, today_date TEXT
+, flag_nocalc TEXT
+, contr_wvp TEXT /* key*/
+, under_sur TEXT
+, sort_flag INTEGER
+, viol_date TEXT
+, flag_viol TEXT
+, hard_hat TEXT
+, glasses TEXT
+, gloves TEXT
+, boots TEXT
+, recurring TEXT
+, full_name_ov TEXT
+, year_ov INTEGER
+, inj_mm_ov INTEGER
+, inj_dd_ov INTEGER
+, inj_yy_ov INTEGER
+, ret_mm_ov INTEGER
+, ret_dd_ov INTEGER
+, ret_yy_ov INTEGER
+, rec_mm_ov INTEGER
+, rec_dd_ov INTEGER
+, rec_yy_ov INTEGER
+, pos1 TEXT
+, pos10 TEXT
+, injclass INTEGER
+, flag_term TEXT
+, original_wvp TEXT
+, case_number TEXT
+, case_no_insp TEXT
+, case_no_seq INTEGER
+, seq_pos1 INTEGER
+, seq_pos2 INTEGER
+, seq_pos3 INTEGER
+, case_no_year INTEGER
+, hyphen TEXT
+, hyphen2 TEXT
+, acc_class_1 INTEGER
+, acc_class_2 INTEGER
+, acc_class_3 INTEGER
+, flag_blank TEXT
+, enter_date TEXT
+, contr_flag TEXT
+, size_emp_cat INTEGER
+, day_of_week TEXT
+, from_web TEXT
+, flag_partial TEXT
+, how TEXT
+, ssn4 TEXT
+, lname3 TEXT
+, lname_ssn TEXT
+, exp_cat INTEGER
+, CONSTRAINT fk_inj_inj2017_wvpermit_deep_profile_wvpermit
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
+, CONSTRAINT fk_inj_inj2017_wvpermit_deep_inj_email_wvpermit
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_inj2017_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
+);
+CREATE INDEX idx_inj_inj2017_reference ON inj_inj2017 (reference) /* Should have been UNIQUE. */;
+CREATE INDEX idx_inj_inj2017_company ON inj_inj2017 (company);
+CREATE INDEX idx_inj_inj2017_wvpermit ON inj_inj2017 (wvpermit);
+CREATE INDEX idx_inj_inj2017_last_name ON inj_inj2017 (last_name);
+CREATE INDEX idx_inj_inj2017_ssn ON inj_inj2017 (ssn);
+CREATE INDEX idx_inj_inj2017_contr_wvp ON inj_inj2017 (contr_wvp);
 CREATE TABLE inj_inj2018 (
   reference INTEGER /* key, no duplicates*/
 , company TEXT /* key*/
@@ -12796,9 +13206,11 @@ CREATE TABLE inj_inj2018 (
 , how3 TEXT
 , how4 TEXT
 , CONSTRAINT fk_inj_inj2018_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
 , CONSTRAINT fk_inj_inj2018_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_inj2018_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2018_reference ON inj_inj2018 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2018_company ON inj_inj2018 (company);
@@ -12919,9 +13331,11 @@ CREATE TABLE inj_inj2019 (
 , how3 TEXT
 , how4 TEXT
 , CONSTRAINT fk_inj_inj2019_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
 , CONSTRAINT fk_inj_inj2019_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_inj2019_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2019_reference ON inj_inj2019 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2019_company ON inj_inj2019 (company);
@@ -13042,9 +13456,11 @@ CREATE TABLE inj_inj2020 (
 , how3 TEXT
 , how4 TEXT
 , CONSTRAINT fk_inj_inj2020_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
 , CONSTRAINT fk_inj_inj2020_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_inj2020_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2020_reference ON inj_inj2020 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2020_company ON inj_inj2020 (company);
@@ -13165,9 +13581,11 @@ CREATE TABLE inj_inj2021 (
 , how3 TEXT
 , how4 TEXT
 , CONSTRAINT fk_inj_inj2021_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
 , CONSTRAINT fk_inj_inj2021_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_inj2021_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2021_reference ON inj_inj2021 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2021_company ON inj_inj2021 (company);
@@ -13288,9 +13706,11 @@ CREATE TABLE inj_inj2022 (
 , how3 TEXT
 , how4 TEXT
 , CONSTRAINT fk_inj_inj2022_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, msha as msha, co_id as co_id, county as county, insp_number as inspector, region as region, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, msha, co_id, county, insp_number as inspector, region */
 , CONSTRAINT fk_inj_inj2022_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_inj2022_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_inj2022_reference ON inj_inj2022 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj2022_company ON inj_inj2022 (company);
@@ -13362,8 +13782,8 @@ CREATE TABLE inj_noinj1991 (
 , hyphen TEXT
 , hyphen2 TEXT
 , how TEXT
-, CONSTRAINT fk_inj_noinj1991_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for region as region */
+, CONSTRAINT fk_inj_noinj1991_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for region */
 );
 CREATE INDEX idx_inj_noinj1991_reference ON inj_noinj1991 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj1991_company ON inj_noinj1991 (company);
@@ -13434,8 +13854,8 @@ CREATE TABLE inj_noinj1992 (
 , hyphen TEXT
 , hyphen2 TEXT
 , how TEXT
-, CONSTRAINT fk_inj_noinj1992_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for region as region */
+, CONSTRAINT fk_inj_noinj1992_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for region */
 );
 CREATE INDEX idx_inj_noinj1992_reference ON inj_noinj1992 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj1992_company ON inj_noinj1992 (company);
@@ -13493,7 +13913,7 @@ CREATE TABLE inj_noinj1993 (
 , hyphen2 TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj1993_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 );
 CREATE INDEX idx_inj_noinj1993_reference ON inj_noinj1993 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj1993_company ON inj_noinj1993 (company);
@@ -13551,7 +13971,7 @@ CREATE TABLE inj_noinj1994 (
 , hyphen2 TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj1994_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 );
 CREATE INDEX idx_inj_noinj1994_reference ON inj_noinj1994 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj1994_company ON inj_noinj1994 (company);
@@ -13609,7 +14029,7 @@ CREATE TABLE inj_noinj1995 (
 , hyphen2 TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj1995_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 );
 CREATE INDEX idx_inj_noinj1995_reference ON inj_noinj1995 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj1995_company ON inj_noinj1995 (company);
@@ -13667,7 +14087,7 @@ CREATE TABLE inj_noinj1996 (
 , hyphen2 TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj1996_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 );
 CREATE INDEX idx_inj_noinj1996_reference ON inj_noinj1996 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj1996_company ON inj_noinj1996 (company);
@@ -13725,7 +14145,7 @@ CREATE TABLE inj_noinj1997 (
 , hyphen2 TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj1997_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 );
 CREATE INDEX idx_inj_noinj1997_reference ON inj_noinj1997 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj1997_company ON inj_noinj1997 (company);
@@ -13783,7 +14203,7 @@ CREATE TABLE inj_noinj1998 (
 , hyphen2 TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj1998_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 );
 CREATE INDEX idx_inj_noinj1998_reference ON inj_noinj1998 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj1998_company ON inj_noinj1998 (company);
@@ -13841,7 +14261,7 @@ CREATE TABLE inj_noinj1999 (
 , hyphen2 TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj1999_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 );
 CREATE INDEX idx_inj_noinj1999_reference ON inj_noinj1999 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj1999_company ON inj_noinj1999 (company);
@@ -13899,7 +14319,7 @@ CREATE TABLE inj_noinj2000 (
 , hyphen2 TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2000_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 );
 CREATE INDEX idx_inj_noinj2000_reference ON inj_noinj2000 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2000_company ON inj_noinj2000 (company);
@@ -13957,7 +14377,7 @@ CREATE TABLE inj_noinj2001 (
 , hyphen2 TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2001_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 );
 CREATE INDEX idx_inj_noinj2001_reference ON inj_noinj2001 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2001_company ON inj_noinj2001 (company);
@@ -14016,9 +14436,11 @@ CREATE TABLE inj_noinj2002 (
 , enter_date TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2002_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 , CONSTRAINT fk_inj_noinj2002_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_noinj2002_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_noinj2002_reference ON inj_noinj2002 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2002_company ON inj_noinj2002 (company);
@@ -14077,9 +14499,11 @@ CREATE TABLE inj_noinj2003 (
 , enter_date TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2003_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 , CONSTRAINT fk_inj_noinj2003_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_noinj2003_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_noinj2003_reference ON inj_noinj2003 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2003_company ON inj_noinj2003 (company);
@@ -14139,9 +14563,11 @@ CREATE TABLE inj_noinj2004 (
 , day_of_week TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2004_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 , CONSTRAINT fk_inj_noinj2004_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_noinj2004_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_noinj2004_reference ON inj_noinj2004 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2004_company ON inj_noinj2004 (company);
@@ -14201,9 +14627,11 @@ CREATE TABLE inj_noinj2005 (
 , day_of_week TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2005_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 , CONSTRAINT fk_inj_noinj2005_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_noinj2005_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_noinj2005_reference ON inj_noinj2005 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2005_company ON inj_noinj2005 (company);
@@ -14263,9 +14691,11 @@ CREATE TABLE inj_noinj2006 (
 , day_of_week TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2006_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 , CONSTRAINT fk_inj_noinj2006_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_noinj2006_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_noinj2006_reference ON inj_noinj2006 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2006_company ON inj_noinj2006 (company);
@@ -14326,9 +14756,11 @@ CREATE TABLE inj_noinj2007 (
 , from_web TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2007_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 , CONSTRAINT fk_inj_noinj2007_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_noinj2007_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_noinj2007_reference ON inj_noinj2007 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2007_company ON inj_noinj2007 (company);
@@ -14389,9 +14821,11 @@ CREATE TABLE inj_noinj2008 (
 , from_web TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2008_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 , CONSTRAINT fk_inj_noinj2008_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_noinj2008_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_noinj2008_reference ON inj_noinj2008 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2008_company ON inj_noinj2008 (company);
@@ -14452,9 +14886,11 @@ CREATE TABLE inj_noinj2009 (
 , from_web TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2009_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 , CONSTRAINT fk_inj_noinj2009_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_noinj2009_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_noinj2009_reference ON inj_noinj2009 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2009_company ON inj_noinj2009 (company);
@@ -14515,9 +14951,11 @@ CREATE TABLE inj_noinj2010 (
 , from_web TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2010_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 , CONSTRAINT fk_inj_noinj2010_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_noinj2010_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_noinj2010_reference ON inj_noinj2010 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2010_company ON inj_noinj2010 (company);
@@ -14578,9 +15016,11 @@ CREATE TABLE inj_noinj2011 (
 , from_web TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2011_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 , CONSTRAINT fk_inj_noinj2011_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_noinj2011_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_noinj2011_reference ON inj_noinj2011 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2011_company ON inj_noinj2011 (company);
@@ -14641,9 +15081,11 @@ CREATE TABLE inj_noinj2012 (
 , from_web TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2012_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 , CONSTRAINT fk_inj_noinj2012_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_noinj2012_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_noinj2012_reference ON inj_noinj2012 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2012_company ON inj_noinj2012 (company);
@@ -14704,9 +15146,11 @@ CREATE TABLE inj_noinj2013 (
 , from_web TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2013_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 , CONSTRAINT fk_inj_noinj2013_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_noinj2013_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_noinj2013_reference ON inj_noinj2013 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2013_company ON inj_noinj2013 (company);
@@ -14767,9 +15211,11 @@ CREATE TABLE inj_noinj2014 (
 , from_web TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2014_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 , CONSTRAINT fk_inj_noinj2014_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_noinj2014_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_noinj2014_reference ON inj_noinj2014 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2014_company ON inj_noinj2014 (company);
@@ -14830,9 +15276,11 @@ CREATE TABLE inj_noinj2015 (
 , from_web TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2015_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 , CONSTRAINT fk_inj_noinj2015_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_noinj2015_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_noinj2015_reference ON inj_noinj2015 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2015_company ON inj_noinj2015 (company);
@@ -14893,9 +15341,11 @@ CREATE TABLE inj_noinj2016 (
 , from_web TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2016_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 , CONSTRAINT fk_inj_noinj2016_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_noinj2016_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_noinj2016_reference ON inj_noinj2016 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2016_company ON inj_noinj2016 (company);
@@ -14956,9 +15406,11 @@ CREATE TABLE inj_noinj2017 (
 , from_web TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2017_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 , CONSTRAINT fk_inj_noinj2017_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_noinj2017_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_noinj2017_reference ON inj_noinj2017 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2017_company ON inj_noinj2017 (company);
@@ -15019,9 +15471,11 @@ CREATE TABLE inj_noinj2018 (
 , from_web TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2018_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 , CONSTRAINT fk_inj_noinj2018_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_noinj2018_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_noinj2018_reference ON inj_noinj2018 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2018_company ON inj_noinj2018 (company);
@@ -15082,9 +15536,11 @@ CREATE TABLE inj_noinj2019 (
 , from_web TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2019_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 , CONSTRAINT fk_inj_noinj2019_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_noinj2019_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_noinj2019_reference ON inj_noinj2019 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2019_company ON inj_noinj2019 (company);
@@ -15145,9 +15601,11 @@ CREATE TABLE inj_noinj2020 (
 , from_web TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2020_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 , CONSTRAINT fk_inj_noinj2020_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_noinj2020_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_noinj2020_reference ON inj_noinj2020 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2020_company ON inj_noinj2020 (company);
@@ -15208,9 +15666,11 @@ CREATE TABLE inj_noinj2021 (
 , from_web TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2021_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 , CONSTRAINT fk_inj_noinj2021_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_noinj2021_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_noinj2021_reference ON inj_noinj2021 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2021_company ON inj_noinj2021 (company);
@@ -15271,9 +15731,11 @@ CREATE TABLE inj_noinj2022 (
 , from_web TEXT
 , how TEXT
 , CONSTRAINT fk_inj_noinj2022_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine as mine, insp_number as inspector, region as region, msha as msha, co_id as co_id, county as county, facility_typ as facility_typ */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for mine, insp_number as inspector, region, msha, co_id, county */
 , CONSTRAINT fk_inj_noinj2022_wvpermit_deep_inj_email_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email as inj_email */
+  FOREIGN KEY (wvpermit) REFERENCES deep_inj_email (wvpermit) /* for inj_email */
+, CONSTRAINT fk_inj_noinj2022_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for facility_typ */
 );
 CREATE INDEX idx_inj_noinj2022_reference ON inj_noinj2022 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj2022_company ON inj_noinj2022 (company);
@@ -15415,9 +15877,9 @@ CREATE TABLE inspect_assess_calc_pa (
 , flag_move_cd TEXT
 , case_no_seq INTEGER
 , CONSTRAINT fk_inspect_assess_calc_pa_wvpermit_inspect_assess_data_pa_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES inspect_assess_data_pa (wvpermit) /* for dt_last_know as dt_last_know */
+  FOREIGN KEY (wvpermit) REFERENCES inspect_assess_data_pa (wvpermit) /* for dt_last_know */
 , CONSTRAINT fk_inspect_assess_calc_pa_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for company as company */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for company */
 );
 CREATE INDEX idx_inspect_assess_calc_pa_case_number ON inspect_assess_calc_pa (case_number);
 CREATE INDEX idx_inspect_assess_calc_pa_viol_number ON inspect_assess_calc_pa (viol_number);
@@ -15513,9 +15975,9 @@ CREATE TABLE inspect_cinspec1994 (
 , hyphen2 TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_cinspec1994_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
-, CONSTRAINT fk_inspect_cinspec1994_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
+, CONSTRAINT fk_inspect_cinspec1994_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_cinspec1994_record_id ON inspect_cinspec1994 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_cinspec1994_wvpermit ON inspect_cinspec1994 (wvpermit);
@@ -15611,7 +16073,7 @@ CREATE TABLE inspect_cinspec1995 (
 , hyphen2 TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_cinspec1995_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_cinspec1995_record_id ON inspect_cinspec1995 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_cinspec1995_wvpermit ON inspect_cinspec1995 (wvpermit);
@@ -15707,7 +16169,7 @@ CREATE TABLE inspect_cinspec1996 (
 , hyphen2 TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_cinspec1996_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_cinspec1996_record_id ON inspect_cinspec1996 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_cinspec1996_wvpermit ON inspect_cinspec1996 (wvpermit);
@@ -15803,7 +16265,7 @@ CREATE TABLE inspect_cinspec1997 (
 , hyphen2 TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_cinspec1997_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_cinspec1997_record_id ON inspect_cinspec1997 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_cinspec1997_wvpermit ON inspect_cinspec1997 (wvpermit);
@@ -15877,9 +16339,9 @@ CREATE TABLE inspect_dinspec1994 (
 , hyphen2 TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_dinspec1994_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
-, CONSTRAINT fk_inspect_dinspec1994_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
+, CONSTRAINT fk_inspect_dinspec1994_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_dinspec1994_record_id ON inspect_dinspec1994 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_dinspec1994_wvpermit ON inspect_dinspec1994 (wvpermit);
@@ -15953,7 +16415,7 @@ CREATE TABLE inspect_dinspec1995 (
 , hyphen2 TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_dinspec1995_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_dinspec1995_record_id ON inspect_dinspec1995 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_dinspec1995_wvpermit ON inspect_dinspec1995 (wvpermit);
@@ -16027,7 +16489,7 @@ CREATE TABLE inspect_dinspec1996 (
 , hyphen2 TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_dinspec1996_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_dinspec1996_record_id ON inspect_dinspec1996 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_dinspec1996_wvpermit ON inspect_dinspec1996 (wvpermit);
@@ -16101,7 +16563,7 @@ CREATE TABLE inspect_dinspec1997 (
 , hyphen2 TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_dinspec1997_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_dinspec1997_record_id ON inspect_dinspec1997 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_dinspec1997_wvpermit ON inspect_dinspec1997 (wvpermit);
@@ -16138,8 +16600,8 @@ CREATE TABLE inspect_grant_act (
 , metric INTEGER
 , no_miners INTEGER
 , flag_trans TEXT
-, CONSTRAINT fk_inspect_grant_act_empl_id_admin_employees_empl_id
-  FOREIGN KEY (empl_id) REFERENCES admin_employees (empl_id) /* for name_ordered as name_ordered, empl_code as empl_code */
+, CONSTRAINT fk_inspect_grant_act_empl_id_admin_employees_username
+  FOREIGN KEY (empl_id) REFERENCES admin_employees (username) /* for name_ordered, empl_code */
 );
 CREATE INDEX idx_inspect_grant_act_grant_act_dt ON inspect_grant_act (grant_act_dt);
 CREATE INDEX idx_inspect_grant_act_empl_id ON inspect_grant_act (empl_id);
@@ -16167,8 +16629,8 @@ CREATE TABLE inspect_grant_act2 (
 , grcd_non_num TEXT
 , hours_key TEXT
 , flag_sel TEXT
-, CONSTRAINT fk_inspect_grant_act2_empl_id_admin_employees_empl_id
-  FOREIGN KEY (empl_id) REFERENCES admin_employees (empl_id) /* for name_ordered as name_ordered, empl_code as empl_code */
+, CONSTRAINT fk_inspect_grant_act2_empl_id_admin_employees_username
+  FOREIGN KEY (empl_id) REFERENCES admin_employees (username) /* for name_ordered, empl_code */
 );
 CREATE INDEX idx_inspect_grant_act2_grant_act_dt ON inspect_grant_act2 (grant_act_dt);
 CREATE INDEX idx_inspect_grant_act2_empl_id ON inspect_grant_act2 (empl_id);
@@ -16233,8 +16695,8 @@ CREATE TABLE inspect_grant_act3 (
 , initials TEXT
 , enter_date TEXT
 , flag_moved TEXT
-, CONSTRAINT fk_inspect_grant_act3_empl_id_admin_employees_empl_id
-  FOREIGN KEY (empl_id) REFERENCES admin_employees (empl_id) /* for name_ordered as name_ordered, empl_code as empl_code */
+, CONSTRAINT fk_inspect_grant_act3_empl_id_admin_employees_username
+  FOREIGN KEY (empl_id) REFERENCES admin_employees (username) /* for name_ordered, empl_code */
 );
 CREATE INDEX idx_inspect_grant_act3_grant_act_dt ON inspect_grant_act3 (grant_act_dt);
 CREATE INDEX idx_inspect_grant_act3_empl_id ON inspect_grant_act3 (empl_id);
@@ -16332,7 +16794,9 @@ CREATE TABLE inspect_inspec1995 (
 , case_no_year INTEGER
 , hyphen2 TEXT
 , CONSTRAINT fk_inspect_inspec1995_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region */
+, CONSTRAINT fk_inspect_inspec1995_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_inspec1995_record_id ON inspect_inspec1995 (record_id);
 CREATE INDEX idx_inspect_inspec1995_wvpermit ON inspect_inspec1995 (wvpermit);
@@ -16425,7 +16889,9 @@ CREATE TABLE inspect_inspec1996 (
 , case_no_year INTEGER
 , hyphen2 TEXT
 , CONSTRAINT fk_inspect_inspec1996_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region */
+, CONSTRAINT fk_inspect_inspec1996_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_inspec1996_record_id ON inspect_inspec1996 (record_id);
 CREATE INDEX idx_inspect_inspec1996_wvpermit ON inspect_inspec1996 (wvpermit);
@@ -16519,7 +16985,9 @@ CREATE TABLE inspect_inspec1997 (
 , hyphen2 TEXT
 , insp_no_ov INTEGER
 , CONSTRAINT fk_inspect_inspec1997_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region */
+, CONSTRAINT fk_inspect_inspec1997_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_inspec1997_record_id ON inspect_inspec1997 (record_id);
 CREATE INDEX idx_inspect_inspec1997_wvpermit ON inspect_inspec1997 (wvpermit);
@@ -16613,7 +17081,9 @@ CREATE TABLE inspect_inspec1998 (
 , hyphen2 TEXT
 , insp_no_ov INTEGER
 , CONSTRAINT fk_inspect_inspec1998_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region */
+, CONSTRAINT fk_inspect_inspec1998_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_inspec1998_record_id ON inspect_inspec1998 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec1998_wvpermit ON inspect_inspec1998 (wvpermit);
@@ -16707,7 +17177,9 @@ CREATE TABLE inspect_inspec1999 (
 , hyphen2 TEXT
 , insp_no_ov INTEGER
 , CONSTRAINT fk_inspect_inspec1999_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region */
+, CONSTRAINT fk_inspect_inspec1999_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_inspec1999_record_id ON inspect_inspec1999 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec1999_wvpermit ON inspect_inspec1999 (wvpermit);
@@ -16802,7 +17274,9 @@ CREATE TABLE inspect_inspec2000 (
 , insp_no_ov INTEGER
 , safety_cont INTEGER
 , CONSTRAINT fk_inspect_inspec2000_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region */
+, CONSTRAINT fk_inspect_inspec2000_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_inspec2000_record_id ON inspect_inspec2000 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2000_wvpermit ON inspect_inspec2000 (wvpermit);
@@ -16897,7 +17371,9 @@ CREATE TABLE inspect_inspec2001 (
 , insp_no_ov INTEGER
 , safety_cont INTEGER
 , CONSTRAINT fk_inspect_inspec2001_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region */
+, CONSTRAINT fk_inspect_inspec2001_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_inspec2001_record_id ON inspect_inspec2001 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2001_wvpermit ON inspect_inspec2001 (wvpermit);
@@ -16992,7 +17468,7 @@ CREATE TABLE inspect_inspec2002 (
 , insp_no_ov INTEGER
 , safety_cont INTEGER
 , CONSTRAINT fk_inspect_inspec2002_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region, msha */
 );
 CREATE INDEX idx_inspect_inspec2002_record_id ON inspect_inspec2002 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2002_wvpermit ON inspect_inspec2002 (wvpermit);
@@ -17088,7 +17564,7 @@ CREATE TABLE inspect_inspec2003 (
 , safety_cont INTEGER
 , reg_insp INTEGER
 , CONSTRAINT fk_inspect_inspec2003_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region, msha */
 );
 CREATE INDEX idx_inspect_inspec2003_record_id ON inspect_inspec2003 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2003_wvpermit ON inspect_inspec2003 (wvpermit);
@@ -17184,7 +17660,7 @@ CREATE TABLE inspect_inspec2004 (
 , safety_cont INTEGER
 , reg_insp INTEGER
 , CONSTRAINT fk_inspect_inspec2004_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region, msha */
 );
 CREATE INDEX idx_inspect_inspec2004_record_id ON inspect_inspec2004 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2004_wvpermit ON inspect_inspec2004 (wvpermit);
@@ -17280,7 +17756,7 @@ CREATE TABLE inspect_inspec2005 (
 , safety_cont INTEGER
 , reg_insp INTEGER
 , CONSTRAINT fk_inspect_inspec2005_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region, msha */
 );
 CREATE INDEX idx_inspect_inspec2005_record_id ON inspect_inspec2005 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2005_wvpermit ON inspect_inspec2005 (wvpermit);
@@ -17376,7 +17852,7 @@ CREATE TABLE inspect_inspec2006 (
 , safety_cont INTEGER
 , reg_insp INTEGER
 , CONSTRAINT fk_inspect_inspec2006_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region, msha */
 );
 CREATE INDEX idx_inspect_inspec2006_record_id ON inspect_inspec2006 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2006_wvpermit ON inspect_inspec2006 (wvpermit);
@@ -17472,7 +17948,7 @@ CREATE TABLE inspect_inspec2007 (
 , safety_cont INTEGER
 , reg_insp INTEGER
 , CONSTRAINT fk_inspect_inspec2007_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region, msha */
 );
 CREATE INDEX idx_inspect_inspec2007_record_id ON inspect_inspec2007 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2007_wvpermit ON inspect_inspec2007 (wvpermit);
@@ -17568,7 +18044,7 @@ CREATE TABLE inspect_inspec2008 (
 , safety_cont INTEGER
 , reg_insp INTEGER
 , CONSTRAINT fk_inspect_inspec2008_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region, msha */
 );
 CREATE INDEX idx_inspect_inspec2008_record_id ON inspect_inspec2008 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2008_wvpermit ON inspect_inspec2008 (wvpermit);
@@ -17664,7 +18140,7 @@ CREATE TABLE inspect_inspec2009 (
 , safety_cont INTEGER
 , reg_insp INTEGER
 , CONSTRAINT fk_inspect_inspec2009_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region, msha */
 );
 CREATE INDEX idx_inspect_inspec2009_record_id ON inspect_inspec2009 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2009_wvpermit ON inspect_inspec2009 (wvpermit);
@@ -17760,7 +18236,7 @@ CREATE TABLE inspect_inspec2010 (
 , safety_cont INTEGER
 , reg_insp INTEGER
 , CONSTRAINT fk_inspect_inspec2010_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region, msha */
 );
 CREATE INDEX idx_inspect_inspec2010_record_id ON inspect_inspec2010 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2010_wvpermit ON inspect_inspec2010 (wvpermit);
@@ -17856,7 +18332,7 @@ CREATE TABLE inspect_inspec2011 (
 , safety_cont INTEGER
 , reg_insp INTEGER
 , CONSTRAINT fk_inspect_inspec2011_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region, msha */
 );
 CREATE INDEX idx_inspect_inspec2011_record_id ON inspect_inspec2011 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2011_wvpermit ON inspect_inspec2011 (wvpermit);
@@ -17952,7 +18428,7 @@ CREATE TABLE inspect_inspec2012 (
 , safety_cont INTEGER
 , reg_insp INTEGER
 , CONSTRAINT fk_inspect_inspec2012_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region, msha */
 );
 CREATE INDEX idx_inspect_inspec2012_record_id ON inspect_inspec2012 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2012_wvpermit ON inspect_inspec2012 (wvpermit);
@@ -18052,7 +18528,7 @@ CREATE TABLE inspect_inspec2013 (
 , diesel INTEGER
 , substance_ab INTEGER
 , CONSTRAINT fk_inspect_inspec2013_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region, msha */
 );
 CREATE INDEX idx_inspect_inspec2013_record_id ON inspect_inspec2013 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2013_wvpermit ON inspect_inspec2013 (wvpermit);
@@ -18153,7 +18629,7 @@ CREATE TABLE inspect_inspec2014 (
 , diesel INTEGER
 , substance_ab INTEGER
 , CONSTRAINT fk_inspect_inspec2014_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region, msha */
 );
 CREATE INDEX idx_inspect_inspec2014_record_id ON inspect_inspec2014 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2014_wvpermit ON inspect_inspec2014 (wvpermit);
@@ -18254,7 +18730,7 @@ CREATE TABLE inspect_inspec2015 (
 , diesel INTEGER
 , substance_ab INTEGER
 , CONSTRAINT fk_inspect_inspec2015_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region, msha */
 );
 CREATE INDEX idx_inspect_inspec2015_record_id ON inspect_inspec2015 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2015_wvpermit ON inspect_inspec2015 (wvpermit);
@@ -18355,7 +18831,7 @@ CREATE TABLE inspect_inspec2016 (
 , diesel INTEGER
 , substance_ab INTEGER
 , CONSTRAINT fk_inspect_inspec2016_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region, msha */
 );
 CREATE INDEX idx_inspect_inspec2016_record_id ON inspect_inspec2016 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2016_wvpermit ON inspect_inspec2016 (wvpermit);
@@ -18457,7 +18933,7 @@ CREATE TABLE inspect_inspec2017 (
 , substance_ab INTEGER
 , mine_res_sta INTEGER
 , CONSTRAINT fk_inspect_inspec2017_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region, msha */
 );
 CREATE INDEX idx_inspect_inspec2017_record_id ON inspect_inspec2017 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2017_wvpermit ON inspect_inspec2017 (wvpermit);
@@ -18563,7 +19039,7 @@ CREATE TABLE inspect_inspec2018 (
 , no_contacts INTEGER
 , mine_res_sta INTEGER
 , CONSTRAINT fk_inspect_inspec2018_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region, msha */
 );
 CREATE INDEX idx_inspect_inspec2018_record_id ON inspect_inspec2018 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2018_wvpermit ON inspect_inspec2018 (wvpermit);
@@ -18669,7 +19145,7 @@ CREATE TABLE inspect_inspec2019 (
 , no_contacts INTEGER
 , mine_res_sta INTEGER
 , CONSTRAINT fk_inspect_inspec2019_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region, msha */
 );
 CREATE INDEX idx_inspect_inspec2019_record_id ON inspect_inspec2019 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2019_wvpermit ON inspect_inspec2019 (wvpermit);
@@ -18776,7 +19252,7 @@ CREATE TABLE inspect_inspec2020 (
 , mine_res_sta INTEGER
 , enter_date TEXT
 , CONSTRAINT fk_inspect_inspec2020_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region, msha */
 );
 CREATE INDEX idx_inspect_inspec2020_record_id ON inspect_inspec2020 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2020_wvpermit ON inspect_inspec2020 (wvpermit);
@@ -18883,7 +19359,7 @@ CREATE TABLE inspect_inspec2021 (
 , mine_res_sta INTEGER
 , enter_date TEXT
 , CONSTRAINT fk_inspect_inspec2021_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region, msha */
 );
 CREATE INDEX idx_inspect_inspec2021_record_id ON inspect_inspec2021 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2021_wvpermit ON inspect_inspec2021 (wvpermit);
@@ -18990,7 +19466,7 @@ CREATE TABLE inspect_inspec2022 (
 , mine_res_sta INTEGER
 , enter_date TEXT
 , CONSTRAINT fk_inspect_inspec2022_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region, msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region, msha */
 );
 CREATE INDEX idx_inspect_inspec2022_record_id ON inspect_inspec2022 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_inspec2022_wvpermit ON inspect_inspec2022 (wvpermit);
@@ -19606,9 +20082,9 @@ CREATE TABLE inspect_prev_assess_calc_pa (
 , flag_move_cd TEXT
 , case_no_seq INTEGER
 , CONSTRAINT fk_inspect_prev_assess_calc_pa_wvpermit_inspect_assess_data_pa_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES inspect_assess_data_pa (wvpermit) /* for dt_last_know as dt_last_know */
+  FOREIGN KEY (wvpermit) REFERENCES inspect_assess_data_pa (wvpermit) /* for dt_last_know */
 , CONSTRAINT fk_inspect_prev_assess_calc_pa_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for company as company */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for company */
 );
 CREATE INDEX idx_inspect_prev_assess_calc_pa_case_number ON inspect_prev_assess_calc_pa (case_number);
 CREATE INDEX idx_inspect_prev_assess_calc_pa_viol_number ON inspect_prev_assess_calc_pa (viol_number);
@@ -19645,8 +20121,8 @@ CREATE TABLE inspect_prev_grant_act (
 , metric INTEGER
 , no_miners INTEGER
 , flag_trans TEXT
-, CONSTRAINT fk_inspect_prev_grant_act_empl_id_admin_employees_empl_id
-  FOREIGN KEY (empl_id) REFERENCES admin_employees (empl_id) /* for name_ordered as name_ordered, empl_code as empl_code */
+, CONSTRAINT fk_inspect_prev_grant_act_empl_id_admin_employees_username
+  FOREIGN KEY (empl_id) REFERENCES admin_employees (username) /* for name_ordered, empl_code */
 );
 CREATE INDEX idx_inspect_prev_grant_act_grant_act_dt ON inspect_prev_grant_act (grant_act_dt);
 CREATE INDEX idx_inspect_prev_grant_act_empl_id ON inspect_prev_grant_act (empl_id);
@@ -19710,8 +20186,8 @@ CREATE TABLE inspect_prev_grant_act1 (
 , flag_incl TEXT
 , initials TEXT
 , enter_date TEXT
-, CONSTRAINT fk_inspect_prev_grant_act1_empl_id_admin_employees_empl_id
-  FOREIGN KEY (empl_id) REFERENCES admin_employees (empl_id) /* for name_ordered as name_ordered, empl_code as empl_code */
+, CONSTRAINT fk_inspect_prev_grant_act1_empl_id_admin_employees_username
+  FOREIGN KEY (empl_id) REFERENCES admin_employees (username) /* for name_ordered, empl_code */
 );
 CREATE INDEX idx_inspect_prev_grant_act1_grant_act_dt ON inspect_prev_grant_act1 (grant_act_dt);
 CREATE INDEX idx_inspect_prev_grant_act1_empl_id ON inspect_prev_grant_act1 (empl_id);
@@ -19806,9 +20282,9 @@ CREATE TABLE inspect_qinspec1994 (
 , hyphen2 TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_qinspec1994_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
-, CONSTRAINT fk_inspect_qinspec1994_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
+, CONSTRAINT fk_inspect_qinspec1994_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_qinspec1994_record_id ON inspect_qinspec1994 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_qinspec1994_wvpermit ON inspect_qinspec1994 (wvpermit);
@@ -19903,7 +20379,7 @@ CREATE TABLE inspect_qinspec1995 (
 , hyphen2 TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_qinspec1995_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_qinspec1995_record_id ON inspect_qinspec1995 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_qinspec1995_wvpermit ON inspect_qinspec1995 (wvpermit);
@@ -19998,7 +20474,7 @@ CREATE TABLE inspect_qinspec1996 (
 , hyphen2 TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_qinspec1996_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_qinspec1996_record_id ON inspect_qinspec1996 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_qinspec1996_wvpermit ON inspect_qinspec1996 (wvpermit);
@@ -20093,7 +20569,7 @@ CREATE TABLE inspect_qinspec1997 (
 , hyphen2 TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_qinspec1997_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_qinspec1997_record_id ON inspect_qinspec1997 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_qinspec1997_wvpermit ON inspect_qinspec1997 (wvpermit);
@@ -20166,9 +20642,9 @@ CREATE TABLE inspect_sinspec1994 (
 , original_wvp TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_sinspec1994_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
-, CONSTRAINT fk_inspect_sinspec1994_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
+, CONSTRAINT fk_inspect_sinspec1994_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_sinspec1994_record_id ON inspect_sinspec1994 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_sinspec1994_wvpermit ON inspect_sinspec1994 (wvpermit);
@@ -20241,7 +20717,7 @@ CREATE TABLE inspect_sinspec1995 (
 , original_wvp TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_sinspec1995_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_sinspec1995_record_id ON inspect_sinspec1995 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_sinspec1995_wvpermit ON inspect_sinspec1995 (wvpermit);
@@ -20314,7 +20790,7 @@ CREATE TABLE inspect_sinspec1996 (
 , original_wvp TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_sinspec1996_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_sinspec1996_record_id ON inspect_sinspec1996 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_sinspec1996_wvpermit ON inspect_sinspec1996 (wvpermit);
@@ -20387,7 +20863,7 @@ CREATE TABLE inspect_sinspec1997 (
 , original_wvp TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_sinspec1997_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_sinspec1997_record_id ON inspect_sinspec1997 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_sinspec1997_wvpermit ON inspect_sinspec1997 (wvpermit);
@@ -20530,9 +21006,9 @@ CREATE TABLE inspect_spec_to_reg_pa (
 , red_due_date TEXT
 , flag_not_abt TEXT
 , CONSTRAINT fk_inspect_spec_to_reg_pa_wvpermit_inspect_assess_data_pa_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES inspect_assess_data_pa (wvpermit) /* for dt_last_know as dt_last_know */
+  FOREIGN KEY (wvpermit) REFERENCES inspect_assess_data_pa (wvpermit) /* for dt_last_know */
 , CONSTRAINT fk_inspect_spec_to_reg_pa_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for company as company */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for company */
 );
 CREATE INDEX idx_inspect_spec_to_reg_pa_case_number ON inspect_spec_to_reg_pa (case_number);
 CREATE INDEX idx_inspect_spec_to_reg_pa_viol_number ON inspect_spec_to_reg_pa (viol_number);
@@ -20565,7 +21041,7 @@ CREATE TABLE inspect_special_topics (
 , flag_sort TEXT
 , ltr_overlay TEXT
 , CONSTRAINT fk_inspect_special_topics_ltr_overlay_inspect_ltrtr_region
-  FOREIGN KEY (ltr_overlay) REFERENCES inspect_ltrtr (region) /* for region as region */
+  FOREIGN KEY (ltr_overlay) REFERENCES inspect_ltrtr (region) /* for region */
 );
 CREATE INDEX idx_inspect_special_topics_record_id ON inspect_special_topics (record_id) /* Should have been UNIQUE. */;
 CREATE TABLE inspect_special_topics2 (
@@ -20581,7 +21057,7 @@ CREATE TABLE inspect_special_topics2 (
 , shift TEXT
 , flag_sort TEXT
 , CONSTRAINT fk_inspect_special_topics2_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for region as region */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for region */
 );
 CREATE TABLE inspect_tinspec1994 (
   record_id TEXT /* key, no duplicates*/
@@ -20672,9 +21148,9 @@ CREATE TABLE inspect_tinspec1994 (
 , hyphen2 TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_tinspec1994_wvpermit_sur_tipples_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
-, CONSTRAINT fk_inspect_tinspec1994_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
+, CONSTRAINT fk_inspect_tinspec1994_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_tinspec1994_record_id ON inspect_tinspec1994 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_tinspec1994_wvpermit ON inspect_tinspec1994 (wvpermit);
@@ -20769,7 +21245,7 @@ CREATE TABLE inspect_tinspec1995 (
 , hyphen2 TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_tinspec1995_wvpermit_sur_tipples_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_tinspec1995_record_id ON inspect_tinspec1995 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_tinspec1995_wvpermit ON inspect_tinspec1995 (wvpermit);
@@ -20864,7 +21340,7 @@ CREATE TABLE inspect_tinspec1996 (
 , hyphen2 TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_tinspec1996_wvpermit_sur_tipples_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_tinspec1996_record_id ON inspect_tinspec1996 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_tinspec1996_wvpermit ON inspect_tinspec1996 (wvpermit);
@@ -20959,7 +21435,7 @@ CREATE TABLE inspect_tinspec1997 (
 , hyphen2 TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_tinspec1997_wvpermit_sur_tipples_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_tinspec1997_record_id ON inspect_tinspec1997 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_tinspec1997_wvpermit ON inspect_tinspec1997 (wvpermit);
@@ -21106,7 +21582,7 @@ CREATE TABLE ton_dsum1982 (
 , wvgsquad INTEGER
 , misc_flag TEXT
 , CONSTRAINT fk_ton_dsum1982_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha */
 );
 CREATE INDEX idx_ton_dsum1982_wvpermit ON ton_dsum1982 (wvpermit) /* Should have been UNIQUE. */;
 CREATE TABLE ton_dt1983 (
@@ -21833,8 +22309,8 @@ CREATE TABLE ton_ssum1982 (
 , seam1 INTEGER
 , wvgsquad INTEGER
 , misc_flag TEXT
-, CONSTRAINT fk_ton_ssum1982_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_ton_ssum1982_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_ton_ssum1982_wvpermit ON ton_ssum1982 (wvpermit) /* Should have been UNIQUE. */;
 CREATE TABLE ton_st1983 (
@@ -22258,9 +22734,9 @@ CREATE TABLE assess_assess_ipa (
 , paid_fy INTEGER
 , flag_revoke TEXT
 , CONSTRAINT fk_assess_assess_ipa_ssn_assess_pers_bankrupt_lname_ssn
-  FOREIGN KEY (ssn) REFERENCES assess_pers_bankrupt (lname_ssn) /* for dt_bkrpt_beg as dt_bkrpt_beg, dt_bkrpt_end as dt_bkrpt_end */
+  FOREIGN KEY (ssn) REFERENCES assess_pers_bankrupt (lname_ssn) /* for dt_bkrpt_beg, dt_bkrpt_end */
 , CONSTRAINT fk_assess_assess_ipa_case_number_assess_partpay_ipa_case_number
-  FOREIGN KEY (case_number) REFERENCES assess_partpay_ipa (case_number) /* for amt_paid_1 as amt_paid_1, doe_amt_1 as doe_amt_1, colag_amt_1 as colag_amt_1, dep_date_1 as dep_date_1, dep_no_1 as dep_no_1, check_no_1 as check_no_1, paid_date_1 as paid_date_1, acc_holdr_1 as acc_holdr_1, amt_paid_2 as amt_paid_2, doe_amt_2 as doe_amt_2, colag_amt_2 as colag_amt_2, dep_date_2 as dep_date_2, dep_no_2 as dep_no_2, check_no_2 as check_no_2, paid_date_2 as paid_date_2, acc_holdr_2 as acc_holdr_2, amt_paid_3 as amt_paid_3, doe_amt_3 as doe_amt_3, colag_amt_3 as colag_amt_3, dep_date_3 as dep_date_3, dep_no_3 as dep_no_3, check_no_3 as check_no_3, paid_date_3 as paid_date_3, acc_holdr_3 as acc_holdr_3, amt_paid_4 as amt_paid_4, doe_amt_4 as doe_amt_4, colag_amt_4 as colag_amt_4, dep_date_4 as dep_date_4, dep_no_4 as dep_no_4, check_no_4 as check_no_4, paid_date_4 as paid_date_4, acc_holdr_4 as acc_holdr_4, amt_paid_5 as amt_paid_5, doe_amt_5 as doe_amt_5, colag_amt_5 as colag_amt_5, dep_date_5 as dep_date_5, dep_no_5 as dep_no_5, check_no_5 as check_no_5, paid_date_5 as paid_date_5, acc_holdr_5 as acc_holdr_5, amt_paid_6 as amt_paid_6, doe_amt_6 as doe_amt_6, colag_amt_6 as colag_amt_6, dep_date_6 as dep_date_6, dep_no_6 as dep_no_6, check_no_6 as check_no_6, paid_date_6 as paid_date_6, acc_holdr_6 as acc_holdr_6, amt_paid_7 as amt_paid_7, doe_amt_7 as doe_amt_7, colag_amt_7 as colag_amt_7, dep_date_7 as dep_date_7, dep_no_7 as dep_no_7, check_no_7 as check_no_7, paid_date_7 as paid_date_7, acc_holdr_7 as acc_holdr_7, amt_paid_8 as amt_paid_8, doe_amt_8 as doe_amt_8, colag_amt_8 as colag_amt_8, dep_date_8 as dep_date_8, dep_no_8 as dep_no_8, check_no_8 as check_no_8, paid_date_8 as paid_date_8, acc_holdr_8 as acc_holdr_8, amt_paid_9 as amt_paid_9, doe_amt_9 as doe_amt_9, colag_amt_9 as colag_amt_9, dep_date_9 as dep_date_9, dep_no_9 as dep_no_9, check_no_9 as check_no_9, paid_date_9 as paid_date_9, acc_holdr_9 as acc_holdr_9, amt_paid_10 as amt_paid_10, doe_amt_10 as doe_amt_10, colag_amt_10 as colag_amt_10, dep_date_10 as dep_date_10, dep_no_10 as dep_no_10, check_no_10 as check_no_10, paid_date_10 as paid_date_10, acc_holdr_10 as acc_holdr_10, amt_paid_11 as amt_paid_11, doe_amt_11 as doe_amt_11, colag_amt_11 as colag_amt_11, dep_date_11 as dep_date_11, dep_no_11 as dep_no_11, check_no_11 as check_no_11, paid_date_11 as paid_date_11, acc_holdr_11 as acc_holdr_11, amt_paid_12 as amt_paid_12, doe_amt_12 as doe_amt_12, colag_amt_12 as colag_amt_12, paid_date_12 as paid_date_12, due_date_1 as due_date_1, due_date_2 as due_date_2, due_date_3 as due_date_3, due_date_4 as due_date_4, due_date_5 as due_date_5, due_date_6 as due_date_6, due_date_7 as due_date_7, due_date_8 as due_date_8, due_date_9 as due_date_9, due_date_10 as due_date_10, due_date_11 as due_date_11, due_date_12 as due_date_12, last_due_dt as last_due_dt, dt_ch_rec_1 as dt_ch_rec_1, dt_ch_rec_2 as dt_ch_rec_2, dt_ch_rec_3 as dt_ch_rec_3, dt_ch_rec_4 as dt_ch_rec_4, dt_ch_rec_5 as dt_ch_rec_5, dt_ch_rec_6 as dt_ch_rec_6, dt_ch_rec_7 as dt_ch_rec_7, dt_ch_rec_8 as dt_ch_rec_8, dt_ch_rec_9 as dt_ch_rec_9, dt_ch_rec_10 as dt_ch_rec_10, dt_ch_rec_11 as dt_ch_rec_11, dt_ch_rec_12 as dt_ch_rec_12, dep_date_12 as dep_date_12, dep_no_12 as dep_no_12, check_no_12 as check_no_12, acc_holdr_12 as acc_holdr_12, last_due_mon as last_due_mon, last_due_day as last_due_day, last_due_yr as last_due_yr, dep_mon_1 as dep_mon_1, dep_day_1 as dep_day_1, dep_year_1 as dep_year_1, dep_mon_2 as dep_mon_2, dep_day_2 as dep_day_2, dep_year_2 as dep_year_2, dep_mon_3 as dep_mon_3, dep_day_3 as dep_day_3, dep_year_3 as dep_year_3, dep_mon_4 as dep_mon_4, dep_day_4 as dep_day_4, dep_year_4 as dep_year_4, dep_mon_5 as dep_mon_5, dep_day_5 as dep_day_5, dep_year_5 as dep_year_5, dep_mon_6 as dep_mon_6, dep_day_6 as dep_day_6, dep_year_6 as dep_year_6, dep_mon_7 as dep_mon_7, dep_day_7 as dep_day_7, dep_year_7 as dep_year_7, dep_mon_8 as dep_mon_8, dep_day_8 as dep_day_8, dep_year_8 as dep_year_8, dep_mon_9 as dep_mon_9, dep_day_9 as dep_day_9, dep_year_9 as dep_year_9, dep_mon_10 as dep_mon_10, dep_day_10 as dep_day_10, dep_year_10 as dep_year_10, dep_mon_11 as dep_mon_11, dep_day_11 as dep_day_11, dep_year_11 as dep_year_11, dep_mon_12 as dep_mon_12, dep_day_12 as dep_day_12, dep_year_12 as dep_year_12 */
+  FOREIGN KEY (case_number) REFERENCES assess_partpay_ipa (case_number) /* for amt_paid_1, doe_amt_1, colag_amt_1, dep_date_1, dep_no_1, check_no_1, paid_date_1, acc_holdr_1, amt_paid_2, doe_amt_2, colag_amt_2, dep_date_2, dep_no_2, check_no_2, paid_date_2, acc_holdr_2, amt_paid_3, doe_amt_3, colag_amt_3, dep_date_3, dep_no_3, check_no_3, paid_date_3, acc_holdr_3, amt_paid_4, doe_amt_4, colag_amt_4, dep_date_4, dep_no_4, check_no_4, paid_date_4, acc_holdr_4, amt_paid_5, doe_amt_5, colag_amt_5, dep_date_5, dep_no_5, check_no_5, paid_date_5, acc_holdr_5, amt_paid_6, doe_amt_6, colag_amt_6, dep_date_6, dep_no_6, check_no_6, paid_date_6, acc_holdr_6, amt_paid_7, doe_amt_7, colag_amt_7, dep_date_7, dep_no_7, check_no_7, paid_date_7, acc_holdr_7, amt_paid_8, doe_amt_8, colag_amt_8, dep_date_8, dep_no_8, check_no_8, paid_date_8, acc_holdr_8, amt_paid_9, doe_amt_9, colag_amt_9, dep_date_9, dep_no_9, check_no_9, paid_date_9, acc_holdr_9, amt_paid_10, doe_amt_10, colag_amt_10, dep_date_10, dep_no_10, check_no_10, paid_date_10, acc_holdr_10, amt_paid_11, doe_amt_11, colag_amt_11, dep_date_11, dep_no_11, check_no_11, paid_date_11, acc_holdr_11, amt_paid_12, doe_amt_12, colag_amt_12, paid_date_12, due_date_1, due_date_2, due_date_3, due_date_4, due_date_5, due_date_6, due_date_7, due_date_8, due_date_9, due_date_10, due_date_11, due_date_12, last_due_dt, dt_ch_rec_1, dt_ch_rec_2, dt_ch_rec_3, dt_ch_rec_4, dt_ch_rec_5, dt_ch_rec_6, dt_ch_rec_7, dt_ch_rec_8, dt_ch_rec_9, dt_ch_rec_10, dt_ch_rec_11, dt_ch_rec_12, dep_date_12, dep_no_12, check_no_12, acc_holdr_12, last_due_mon, last_due_day, last_due_yr, dep_mon_1, dep_day_1, dep_year_1, dep_mon_2, dep_day_2, dep_year_2, dep_mon_3, dep_day_3, dep_year_3, dep_mon_4, dep_day_4, dep_year_4, dep_mon_5, dep_day_5, dep_year_5, dep_mon_6, dep_day_6, dep_year_6, dep_mon_7, dep_day_7, dep_year_7, dep_mon_8, dep_day_8, dep_year_8, dep_mon_9, dep_day_9, dep_year_9, dep_mon_10, dep_day_10, dep_year_10, dep_mon_11, dep_day_11, dep_year_11, dep_mon_12, dep_day_12, dep_year_12 */
 );
 CREATE INDEX idx_assess_assess_ipa_case_number ON assess_assess_ipa (case_number) /* Should have been UNIQUE. */;
 CREATE INDEX idx_assess_assess_ipa_wvpermit ON assess_assess_ipa (wvpermit);
@@ -22429,8 +22905,10 @@ CREATE TABLE assess_assess_pa (
 , flag_17coll TEXT
 , flag_18coll TEXT
 , flag_19coll TEXT
+, CONSTRAINT fk_assess_assess_pa_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for dt_bkrpt_beg, dt_bkrpt_end */
 , CONSTRAINT fk_assess_assess_pa_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for dt_bkrpt_beg as dt_bkrpt_beg, dt_bkrpt_end as dt_bkrpt_end, closed as closed */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for closed */
 );
 CREATE INDEX idx_assess_assess_pa_case_number ON assess_assess_pa (case_number) /* Should have been UNIQUE. */;
 CREATE INDEX idx_assess_assess_pa_wvpermit ON assess_assess_pa (wvpermit);
@@ -22602,6 +23080,26 @@ CREATE TABLE assess_partpay_ipa (
 , year_ov INTEGER
 );
 CREATE INDEX idx_assess_partpay_ipa_case_number ON assess_partpay_ipa (case_number) /* Should have been UNIQUE. */;
+CREATE TABLE assess_partpay_pa (
+  case_number TEXT /* key*/
+, amt_paid INTEGER
+, doe_amt INTEGER
+, colag_amt INTEGER
+, dep_date TEXT
+, dep_no INTEGER
+, check_no TEXT
+, paid_date TEXT
+, acc_holder TEXT
+, due_date TEXT
+, dt_ch_rec TEXT
+, dep_mon INTEGER
+, dep_day INTEGER
+, dep_year INTEGER
+, year_ov INTEGER
+, CONSTRAINT fk_assess_partpay_pa_case_number_assess_assess_pa_insp_permit
+  FOREIGN KEY (case_number) REFERENCES assess_assess_pa (insp_permit) /* for flag_pp_done, status */
+);
+CREATE INDEX idx_assess_partpay_pa_case_number ON assess_partpay_pa (case_number);
 CREATE TABLE assess_pers_bankrupt (
   lname_ssn TEXT /* key, no duplicates*/
 , first_name TEXT
@@ -22660,8 +23158,10 @@ CREATE TABLE assess_special_assess (
 , reg_onesub TEXT
 , due_date TEXT
 , flag_not_abt TEXT
+, CONSTRAINT fk_assess_special_assess_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for region */
 , CONSTRAINT fk_assess_special_assess_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for region as region, company as company */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for company */
 );
 CREATE INDEX idx_assess_special_assess_case_number ON assess_special_assess (case_number);
 CREATE INDEX idx_assess_special_assess_viol_number ON assess_special_assess (viol_number);
@@ -22762,8 +23262,10 @@ CREATE TABLE cert_apprentice_miner (
 , test_year INTEGER
 , name_lookup TEXT /* key*/
 , lname_ssn TEXT /* key*/
+, CONSTRAINT fk_cert_apprentice_miner_ssn_cert_ov_cert_cert_print_lname_ssn
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (lname_ssn) /* for whole_name, first_name, middle_init, last_name, region, cert_no, date_issued, date_expired, revoke_flag, cert_prefix, cert_main, region_desc, cert_desc, issued_mm, issued_dd, issued_cent, issued_yy, expired_mm, expired_dd, expired_cent, expired_yy */
 , CONSTRAINT fk_cert_apprentice_miner_ssn_cert_ov_cert_cert_print_ssn_cert_ov
-  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (ssn_cert_ov) /* for whole_name as whole_name, first_name as first_name, middle_init as middle_init, last_name as last_name, region as region, cert_no as cert_no, date_issued as date_issued, date_expired as date_expired, revoke_flag as revoke_flag, cert_prefix as cert_prefix, cert_main as cert_main, region_desc as region_desc, cert_desc as cert_desc, issued_mm as issued_mm, issued_dd as issued_dd, issued_cent as issued_cent, issued_yy as issued_yy, expired_mm as expired_mm, expired_dd as expired_dd, expired_cent as expired_cent, expired_yy as expired_yy, issued_yyyy as issued_yyyy, expired_yyyy as expired_yyyy */
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (ssn_cert_ov) /* for issued_yyyy, expired_yyyy */
 );
 CREATE INDEX idx_cert_apprentice_miner_ssn_cert_ov ON cert_apprentice_miner (ssn_cert_ov) /* Should have been UNIQUE. */;
 CREATE INDEX idx_cert_apprentice_miner_name_lookup ON cert_apprentice_miner (name_lookup);
@@ -22778,8 +23280,10 @@ CREATE TABLE cert_asst_foreman (
 , no_mons_exp INTEGER
 , edit_flag TEXT
 , end_date_exp TEXT
+, CONSTRAINT fk_cert_asst_foreman_ssn_cert_ov_cert_cert_print_lname_ssn
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (lname_ssn) /* for whole_name, first_name, middle_init, last_name, region, cert_no, date_issued, date_expired, revoke_flag, cert_prefix, cert_main, region_desc, cert_desc, issued_mm, issued_dd, issued_cent, issued_yy, expired_mm, expired_dd, expired_cent, expired_yy */
 , CONSTRAINT fk_cert_asst_foreman_ssn_cert_ov_cert_cert_print_ssn_cert_ov
-  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (ssn_cert_ov) /* for whole_name as whole_name, first_name as first_name, middle_init as middle_init, last_name as last_name, region as region, cert_no as cert_no, date_issued as date_issued, date_expired as date_expired, revoke_flag as revoke_flag, cert_prefix as cert_prefix, cert_main as cert_main, region_desc as region_desc, cert_desc as cert_desc, issued_mm as issued_mm, issued_dd as issued_dd, issued_cent as issued_cent, issued_yy as issued_yy, expired_mm as expired_mm, expired_dd as expired_dd, expired_cent as expired_cent, expired_yy as expired_yy, issued_yyyy as issued_yyyy, expired_yyyy as expired_yyyy */
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (ssn_cert_ov) /* for issued_yyyy, expired_yyyy */
 );
 CREATE INDEX idx_cert_asst_foreman_ssn_cert_ov ON cert_asst_foreman (ssn_cert_ov) /* Should have been UNIQUE. */;
 CREATE INDEX idx_cert_asst_foreman_name_lookup ON cert_asst_foreman (name_lookup);
@@ -22788,11 +23292,170 @@ CREATE TABLE cert_cert_control (
   empl_id TEXT /* key, no duplicates*/
 , username TEXT /* key, no duplicates*/
 , cert_seq INTEGER
-, CONSTRAINT fk_cert_cert_control_empl_id_admin_employees_empl_id
-  FOREIGN KEY (empl_id) REFERENCES admin_employees (empl_id) /* for name_ordered as name_ordered, region as region */
+, CONSTRAINT fk_cert_cert_control_empl_id_admin_employees_username
+  FOREIGN KEY (empl_id) REFERENCES admin_employees (username) /* for name_ordered, region */
 );
 CREATE INDEX idx_cert_cert_control_empl_id ON cert_cert_control (empl_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_cert_cert_control_username ON cert_cert_control (username) /* Should have been UNIQUE. */;
+CREATE TABLE cert_cert_print (
+  ssn_cert_ov TEXT /* key, no duplicates*/
+, whole_name TEXT
+, ssn INTEGER /* key*/
+, cert_type TEXT
+, app_renew_no TEXT
+, first_name TEXT
+, middle_init TEXT
+, last_name TEXT
+, region INTEGER
+, cert_no TEXT
+, date_issued TEXT
+, date_expired TEXT
+, control_no TEXT
+, print_flag TEXT
+, dup_flag TEXT
+, date_printed TEXT
+, user_printed TEXT
+, cert_prefix TEXT
+, cert_main TEXT
+, cert_suffix TEXT
+, issued_mm INTEGER
+, issued_dd INTEGER
+, issued_cent INTEGER
+, issued_yy INTEGER
+, expired_mm INTEGER
+, expired_dd INTEGER
+, expired_cent INTEGER
+, expired_yy INTEGER
+, trans_flag TEXT
+, recip_flag TEXT
+, elect_only TEXT
+, orig_region INTEGER
+, orig_control TEXT
+, issued_yyyy INTEGER
+, expired_yyyy INTEGER
+, control_pre TEXT
+, control_seq INTEGER
+, move_profile TEXT
+, date_added TEXT
+, user_added TEXT
+, fl_pre_exist TEXT
+, printed_mm INTEGER
+, printed_dd INTEGER
+, printed_yyyy INTEGER
+, delete_flag TEXT
+, fl_no_issue TEXT
+, date_deleted TEXT
+, user_deleted TEXT
+, name_lookup TEXT /* key*/
+, ssn_non_num TEXT
+, grant_act_cd INTEGER
+, misc_flag TEXT
+, lname_ssn TEXT /* key*/
+, lname3 TEXT
+, ssn4 TEXT
+, pos1_lname TEXT
+, dob TEXT
+, address TEXT
+, city TEXT
+, state TEXT
+, zip INTEGER
+, pict_file TEXT
+, month_added INTEGER
+, day_added INTEGER
+, year_added INTEGER
+, arch_gastest TEXT
+, CONSTRAINT fk_cert_cert_print_ssn_cert_revoke_all_ssn
+  FOREIGN KEY (ssn) REFERENCES cert_revoke_all (ssn) /* for flag_revoke as revoke_flag */
+, CONSTRAINT fk_cert_cert_print_region_cert_regiontr_region
+  FOREIGN KEY (region) REFERENCES cert_regiontr (region) /* for region_desc */
+, CONSTRAINT fk_cert_cert_print_cert_type_cert_certcodetr_cert_type
+  FOREIGN KEY (cert_type) REFERENCES cert_certcodetr (cert_type) /* for cert_desc */
+, CONSTRAINT fk_cert_cert_print_ssn_cert_ov_cert_revoke_name_lookup
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_revoke (name_lookup) /* for flag_out_st, flag_revoke */
+);
+CREATE INDEX idx_cert_cert_print_ssn_cert_ov ON cert_cert_print (ssn_cert_ov) /* Should have been UNIQUE. */;
+CREATE INDEX idx_cert_cert_print_ssn ON cert_cert_print (ssn);
+CREATE INDEX idx_cert_cert_print_name_lookup ON cert_cert_print (name_lookup);
+CREATE INDEX idx_cert_cert_print_lname_ssn ON cert_cert_print (lname_ssn);
+CREATE TABLE cert_cert_print_archive (
+  ssn_cert_ov TEXT /* key*/
+, whole_name TEXT
+, ssn INTEGER /* key*/
+, cert_type TEXT
+, app_renew_no TEXT
+, first_name TEXT
+, middle_init TEXT
+, last_name TEXT
+, region INTEGER
+, cert_no TEXT
+, date_issued TEXT
+, date_expired TEXT
+, control_no TEXT
+, print_flag TEXT
+, dup_flag TEXT
+, date_printed TEXT
+, user_printed TEXT
+, cert_prefix TEXT
+, cert_main TEXT
+, cert_suffix TEXT
+, issued_mm INTEGER
+, issued_dd INTEGER
+, issued_cent INTEGER
+, issued_yy INTEGER
+, expired_mm INTEGER
+, expired_dd INTEGER
+, expired_cent INTEGER
+, expired_yy INTEGER
+, trans_flag TEXT
+, recip_flag TEXT
+, elect_only TEXT
+, orig_region INTEGER
+, orig_control TEXT
+, issued_yyyy INTEGER
+, expired_yyyy INTEGER
+, control_pre TEXT
+, control_seq INTEGER
+, move_profile TEXT
+, date_added TEXT
+, user_added TEXT
+, fl_pre_exist TEXT
+, printed_mm INTEGER
+, printed_dd INTEGER
+, printed_yyyy INTEGER
+, delete_flag TEXT
+, fl_no_issue TEXT
+, date_deleted TEXT
+, user_deleted TEXT
+, name_lookup TEXT /* key*/
+, ssn_non_num TEXT
+, grant_act_cd INTEGER
+, misc_flag TEXT
+, lname_ssn TEXT /* key*/
+, lname3 TEXT
+, ssn4 TEXT
+, pos1_lname TEXT
+, dob TEXT
+, address TEXT
+, city TEXT
+, state TEXT
+, zip INTEGER
+, pict_file TEXT
+, month_added INTEGER
+, day_added INTEGER
+, year_added INTEGER
+, CONSTRAINT fk_cert_cert_print_archive_ssn_cert_ov_cert_revoke_ssn_cert_ov
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_revoke (ssn_cert_ov) /* for flag_revoke as revoke_flag */
+, CONSTRAINT fk_cert_cert_print_archive_region_cert_regiontr_region
+  FOREIGN KEY (region) REFERENCES cert_regiontr (region) /* for region_desc */
+, CONSTRAINT fk_cert_cert_print_archive_cert_type_cert_certcodetr_cert_type
+  FOREIGN KEY (cert_type) REFERENCES cert_certcodetr (cert_type) /* for cert_desc */
+, CONSTRAINT fk_cert_cert_print_archive_ssn_cert_ov_cert_revoke_name_lookup
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_revoke (name_lookup) /* for flag_out_st, flag_revoke */
+);
+CREATE INDEX idx_cert_cert_print_archive_ssn_cert_ov ON cert_cert_print_archive (ssn_cert_ov);
+CREATE INDEX idx_cert_cert_print_archive_ssn ON cert_cert_print_archive (ssn);
+CREATE INDEX idx_cert_cert_print_archive_name_lookup ON cert_cert_print_archive (name_lookup);
+CREATE INDEX idx_cert_cert_print_archive_lname_ssn ON cert_cert_print_archive (lname_ssn);
 CREATE TABLE cert_cert_print_ref (
   ref_key TEXT /* key, no duplicates*/
 , ssn_cert_ov TEXT /* key*/
@@ -22803,6 +23466,85 @@ CREATE TABLE cert_cert_print_ref (
 );
 CREATE INDEX idx_cert_cert_print_ref_ref_key ON cert_cert_print_ref (ref_key) /* Should have been UNIQUE. */;
 CREATE INDEX idx_cert_cert_print_ref_ssn_cert_ov ON cert_cert_print_ref (ssn_cert_ov);
+CREATE TABLE cert_cert_print_revoke (
+  ssn_cert_ov TEXT /* key, no duplicates*/
+, whole_name TEXT
+, ssn INTEGER /* key*/
+, cert_type TEXT
+, app_renew_no TEXT
+, first_name TEXT
+, middle_init TEXT
+, last_name TEXT
+, region INTEGER
+, cert_no TEXT
+, date_issued TEXT
+, date_expired TEXT
+, control_no TEXT
+, print_flag TEXT
+, dup_flag TEXT
+, date_printed TEXT
+, user_printed TEXT
+, cert_prefix TEXT
+, cert_main TEXT
+, cert_suffix TEXT
+, issued_mm INTEGER
+, issued_dd INTEGER
+, issued_cent INTEGER
+, issued_yy INTEGER
+, expired_mm INTEGER
+, expired_dd INTEGER
+, expired_cent INTEGER
+, expired_yy INTEGER
+, trans_flag TEXT
+, recip_flag TEXT
+, elect_only TEXT
+, orig_region INTEGER
+, orig_control TEXT
+, issued_yyyy INTEGER
+, expired_yyyy INTEGER
+, control_pre TEXT
+, control_seq INTEGER
+, move_profile TEXT
+, date_added TEXT
+, user_added TEXT
+, fl_pre_exist TEXT
+, printed_mm INTEGER
+, printed_dd INTEGER
+, printed_yyyy INTEGER
+, delete_flag TEXT
+, fl_no_issue TEXT
+, date_deleted TEXT
+, user_deleted TEXT
+, name_lookup TEXT /* key*/
+, ssn_non_num TEXT
+, grant_act_cd INTEGER
+, misc_flag TEXT
+, lname_ssn TEXT /* key*/
+, lname3 TEXT
+, ssn4 TEXT
+, pos1_lname TEXT
+, dob TEXT
+, address TEXT
+, city TEXT
+, state TEXT
+, zip INTEGER
+, pict_file TEXT
+, month_added INTEGER
+, day_added INTEGER
+, year_added INTEGER
+, CONSTRAINT fk_cert_cert_print_revoke_ssn_cert_revoke_all_ssn
+  FOREIGN KEY (ssn) REFERENCES cert_revoke_all (ssn) /* for flag_revoke as revoke_flag */
+, CONSTRAINT fk_cert_cert_print_revoke_region_cert_regiontr_region
+  FOREIGN KEY (region) REFERENCES cert_regiontr (region) /* for region_desc */
+, CONSTRAINT fk_cert_cert_print_revoke_cert_type_cert_certcodetr_cert_type
+  FOREIGN KEY (cert_type) REFERENCES cert_certcodetr (cert_type) /* for cert_desc */
+, CONSTRAINT fk_cert_cert_print_revoke_ssn_cert_ov_cert_revoke_name_lookup
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_revoke (name_lookup) /* for flag_out_st */
+);
+CREATE INDEX idx_cert_cert_print_revoke_ssn_cert_ov ON cert_cert_print_revoke (ssn_cert_ov) /* Should have been UNIQUE. */;
+CREATE INDEX idx_cert_cert_print_revoke_ssn ON cert_cert_print_revoke (ssn);
+CREATE INDEX idx_cert_cert_print_revoke_name_lookup ON cert_cert_print_revoke (name_lookup);
+CREATE INDEX idx_cert_cert_print_revoke_lname_ssn ON cert_cert_print_revoke (lname_ssn);
 CREATE TABLE cert_certcodetr (
   cert_type TEXT /* key, no duplicates*/
 , cert_desc TEXT
@@ -22838,8 +23580,10 @@ CREATE TABLE cert_electrical (
 , flag_9_82 TEXT
 , name_lookup TEXT /* key*/
 , lname_ssn TEXT /* key*/
+, CONSTRAINT fk_cert_electrical_ssn_cert_ov_cert_cert_print_lname_ssn
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (lname_ssn) /* for whole_name, first_name, middle_init, last_name, region, cert_no, date_issued, date_expired, revoke_flag, cert_prefix, cert_main, region_desc, cert_desc, issued_mm, issued_dd, issued_cent, issued_yy, expired_mm, expired_dd, expired_cent, expired_yy, recip_flag, elect_only */
 , CONSTRAINT fk_cert_electrical_ssn_cert_ov_cert_cert_print_ssn_cert_ov
-  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (ssn_cert_ov) /* for whole_name as whole_name, first_name as first_name, middle_init as middle_init, last_name as last_name, region as region, cert_no as cert_no, date_issued as date_issued, date_expired as date_expired, revoke_flag as revoke_flag, cert_prefix as cert_prefix, cert_main as cert_main, region_desc as region_desc, cert_desc as cert_desc, issued_mm as issued_mm, issued_dd as issued_dd, issued_cent as issued_cent, issued_yy as issued_yy, expired_mm as expired_mm, expired_dd as expired_dd, expired_cent as expired_cent, expired_yy as expired_yy, recip_flag as recip_flag, elect_only as elect_only, issued_yyyy as issued_yyyy, expired_yyyy as expired_yyyy */
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (ssn_cert_ov) /* for issued_yyyy, expired_yyyy */
 );
 CREATE INDEX idx_cert_electrical_ssn_cert_ov ON cert_electrical (ssn_cert_ov) /* Should have been UNIQUE. */;
 CREATE INDEX idx_cert_electrical_name_lookup ON cert_electrical (name_lookup);
@@ -22881,8 +23625,10 @@ CREATE TABLE cert_emtm (
 , calc_year INTEGER
 , flag_ok TEXT
 , counter INTEGER
+, CONSTRAINT fk_cert_emtm_ssn_cert_ov_cert_cert_print_lname_ssn
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (lname_ssn) /* for whole_name, first_name, middle_init, last_name, region, cert_no, date_issued, date_expired, revoke_flag, cert_prefix, cert_main, region_desc, cert_desc, issued_mm, issued_dd, issued_cent, issued_yy, expired_mm, expired_dd, expired_cent, expired_yy, address, city, state, zip */
 , CONSTRAINT fk_cert_emtm_ssn_cert_ov_cert_cert_print_ssn_cert_ov
-  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (ssn_cert_ov) /* for whole_name as whole_name, first_name as first_name, middle_init as middle_init, last_name as last_name, region as region, cert_no as cert_no, date_issued as date_issued, date_expired as date_expired, revoke_flag as revoke_flag, cert_prefix as cert_prefix, cert_main as cert_main, region_desc as region_desc, cert_desc as cert_desc, issued_mm as issued_mm, issued_dd as issued_dd, issued_cent as issued_cent, issued_yy as issued_yy, expired_mm as expired_mm, expired_dd as expired_dd, expired_cent as expired_cent, expired_yy as expired_yy, issued_yyyy as issued_yyyy, expired_yyyy as expired_yyyy, address as address, city as city, state as state, zip as zip */
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (ssn_cert_ov) /* for issued_yyyy, expired_yyyy */
 );
 CREATE INDEX idx_cert_emtm_ssn_cert_ov ON cert_emtm (ssn_cert_ov) /* Should have been UNIQUE. */;
 CREATE INDEX idx_cert_emtm_name_lookup ON cert_emtm (name_lookup);
@@ -22929,13 +23675,112 @@ CREATE TABLE cert_fail_cert (
 , renewal_fail TEXT
 , ssn_cert_nk TEXT
 , CONSTRAINT fk_cert_fail_cert_cert_type_cert_certcodetr_cert_type
-  FOREIGN KEY (cert_type) REFERENCES cert_certcodetr (cert_type) /* for cert_desc as cert_desc */
-, CONSTRAINT fk_cert_fail_cert_ssn_cert_ov_cert_app_course_val_ssn_cert_ov
-  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_app_course_val (ssn_cert_ov) /* for cl_beg_date as cl_beg_date, cl_beg_month as cl_beg_month, cl_beg_day as cl_beg_day, cl_beg_cent as cl_beg_cent, cl_beg_year as cl_beg_year, cl_beg_yyyy as cl_beg_yyyy */
+  FOREIGN KEY (cert_type) REFERENCES cert_certcodetr (cert_type) /* for cert_desc */
+, CONSTRAINT fk_cert_fail_cert_ssn_cert_ov_cert_app_course_val_lname_ssn
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_app_course_val (lname_ssn) /* for cl_beg_date, cl_beg_month, cl_beg_day, cl_beg_cent, cl_beg_year, cl_beg_yyyy */
 );
 CREATE INDEX idx_cert_fail_cert_ssn_cert_ov ON cert_fail_cert (ssn_cert_ov);
 CREATE INDEX idx_cert_fail_cert_name_lookup ON cert_fail_cert (name_lookup);
 CREATE INDEX idx_cert_fail_cert_lname_ssn ON cert_fail_cert (lname_ssn);
+CREATE TABLE cert_gas_test_instr_arch (
+  ssn_cert_ov TEXT /* key*/
+, whole_name TEXT
+, ssn INTEGER /* key*/
+, cert_type TEXT
+, app_renew_no TEXT
+, first_name TEXT
+, middle_init TEXT
+, last_name TEXT
+, region INTEGER
+, cert_no TEXT
+, date_issued TEXT
+, date_expired TEXT
+, control_no TEXT
+, print_flag TEXT
+, dup_flag TEXT
+, date_printed TEXT
+, user_printed TEXT
+, cert_prefix TEXT
+, cert_main TEXT
+, cert_suffix TEXT
+, issued_mm INTEGER
+, issued_dd INTEGER
+, issued_cent INTEGER
+, issued_yy INTEGER
+, expired_mm INTEGER
+, expired_dd INTEGER
+, expired_cent INTEGER
+, expired_yy INTEGER
+, trans_flag TEXT
+, recip_flag TEXT
+, elect_only TEXT
+, orig_region INTEGER
+, orig_control TEXT
+, issued_yyyy INTEGER
+, expired_yyyy INTEGER
+, control_pre TEXT
+, control_seq INTEGER
+, move_profile TEXT
+, date_added TEXT
+, user_added TEXT
+, fl_pre_exist TEXT
+, printed_mm INTEGER
+, printed_dd INTEGER
+, printed_yyyy INTEGER
+, delete_flag TEXT
+, fl_no_issue TEXT
+, date_deleted TEXT
+, user_deleted TEXT
+, name_lookup TEXT /* key*/
+, ssn_non_num TEXT
+, grant_act_cd INTEGER
+, misc_flag TEXT
+, lname_ssn TEXT /* key*/
+, lname3 TEXT
+, ssn4 TEXT
+, pos1_lname TEXT
+, dob TEXT
+, address TEXT
+, city TEXT
+, state TEXT
+, zip INTEGER
+, pict_file TEXT
+, month_added INTEGER
+, day_added INTEGER
+, year_added INTEGER
+, arch_gastest TEXT
+, CONSTRAINT fk_cert_gas_test_instr_arch_ssn_cert_revoke_all_ssn
+  FOREIGN KEY (ssn) REFERENCES cert_revoke_all (ssn) /* for flag_revoke as revoke_flag */
+, CONSTRAINT fk_cert_gas_test_instr_arch_region_cert_regiontr_region
+  FOREIGN KEY (region) REFERENCES cert_regiontr (region) /* for region_desc */
+, CONSTRAINT fk_cert_gas_test_instr_arch_cert_type_cert_certcodetr_cert_type
+  FOREIGN KEY (cert_type) REFERENCES cert_certcodetr (cert_type) /* for cert_desc */
+, CONSTRAINT fk_cert_gas_test_instr_arch_ssn_cert_ov_cert_revoke_name_lookup
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_revoke (name_lookup) /* for flag_out_st, flag_revoke */
+);
+CREATE INDEX idx_cert_gas_test_instr_arch_ssn_cert_ov ON cert_gas_test_instr_arch (ssn_cert_ov);
+CREATE INDEX idx_cert_gas_test_instr_arch_ssn ON cert_gas_test_instr_arch (ssn);
+CREATE INDEX idx_cert_gas_test_instr_arch_name_lookup ON cert_gas_test_instr_arch (name_lookup);
+CREATE INDEX idx_cert_gas_test_instr_arch_lname_ssn ON cert_gas_test_instr_arch (lname_ssn);
+CREATE TABLE cert_gas_test_instr_test (
+  ssn_cert_ov TEXT /* key, no duplicates*/
+, ssn INTEGER /* key*/
+, cert_type TEXT
+, app_renew_no TEXT
+, test_date TEXT
+, test_month INTEGER
+, test_day INTEGER
+, test_year INTEGER
+, edit_flag TEXT
+, name_lookup TEXT
+, lname_ssn TEXT
+, CONSTRAINT fk_cert_gas_test_instr_test_ssn_cert_ov_cert_cert_print_lname_ssn
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (lname_ssn) /* for whole_name, first_name, middle_init, last_name, date_issued, region, cert_no, date_expired, revoke_flag, cert_prefix, cert_main, region_desc, cert_desc, issued_mm, issued_dd, issued_cent, issued_yy, expired_mm, expired_dd, expired_cent, expired_yy, address, city, state, zip, lname3, ssn4 */
+, CONSTRAINT fk_cert_gas_test_instr_test_ssn_cert_ov_cert_cert_print_ssn_cert_ov
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (ssn_cert_ov) /* for issued_yyyy, expired_yyyy */
+);
+CREATE INDEX idx_cert_gas_test_instr_test_ssn_cert_ov ON cert_gas_test_instr_test (ssn_cert_ov) /* Should have been UNIQUE. */;
+CREATE INDEX idx_cert_gas_test_instr_test_ssn ON cert_gas_test_instr_test (ssn);
 CREATE TABLE cert_instructor (
   ssn_cert_ov TEXT /* key, no duplicates*/
 , ssn INTEGER
@@ -22945,8 +23790,10 @@ CREATE TABLE cert_instructor (
 , edit_flag TEXT
 , name_lookup TEXT /* key*/
 , lname_ssn TEXT /* key*/
+, CONSTRAINT fk_cert_instructor_ssn_cert_ov_cert_cert_print_lname_ssn
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (lname_ssn) /* for whole_name, first_name, middle_init, last_name, region, cert_no, date_issued, date_expired, revoke_flag, cert_prefix, cert_main, region_desc, cert_desc, issued_mm, issued_dd, issued_cent, issued_yy, expired_mm, expired_dd, expired_cent, expired_yy */
 , CONSTRAINT fk_cert_instructor_ssn_cert_ov_cert_cert_print_ssn_cert_ov
-  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (ssn_cert_ov) /* for whole_name as whole_name, first_name as first_name, middle_init as middle_init, last_name as last_name, region as region, cert_no as cert_no, date_issued as date_issued, date_expired as date_expired, revoke_flag as revoke_flag, cert_prefix as cert_prefix, cert_main as cert_main, region_desc as region_desc, cert_desc as cert_desc, issued_mm as issued_mm, issued_dd as issued_dd, issued_cent as issued_cent, issued_yy as issued_yy, expired_mm as expired_mm, expired_dd as expired_dd, expired_cent as expired_cent, expired_yy as expired_yy, issued_yyyy as issued_yyyy, expired_yyyy as expired_yyyy */
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (ssn_cert_ov) /* for issued_yyyy, expired_yyyy */
 );
 CREATE INDEX idx_cert_instructor_ssn_cert_ov ON cert_instructor (ssn_cert_ov) /* Should have been UNIQUE. */;
 CREATE INDEX idx_cert_instructor_name_lookup ON cert_instructor (name_lookup);
@@ -22960,8 +23807,10 @@ CREATE TABLE cert_miner (
 , edit_flag TEXT
 , name_lookup TEXT /* key*/
 , lname_ssn TEXT /* key*/
+, CONSTRAINT fk_cert_miner_ssn_cert_ov_cert_cert_print_lname_ssn
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (lname_ssn) /* for whole_name, first_name, middle_init, last_name, region, cert_no, date_issued, date_expired, revoke_flag, cert_prefix, cert_main, region_desc, cert_desc, issued_mm, issued_dd, issued_cent, issued_yy, expired_mm, expired_dd, expired_cent, expired_yy, address, city, state, zip */
 , CONSTRAINT fk_cert_miner_ssn_cert_ov_cert_cert_print_ssn_cert_ov
-  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (ssn_cert_ov) /* for whole_name as whole_name, first_name as first_name, middle_init as middle_init, last_name as last_name, region as region, cert_no as cert_no, date_issued as date_issued, date_expired as date_expired, revoke_flag as revoke_flag, cert_prefix as cert_prefix, cert_main as cert_main, region_desc as region_desc, cert_desc as cert_desc, issued_mm as issued_mm, issued_dd as issued_dd, issued_cent as issued_cent, issued_yy as issued_yy, expired_mm as expired_mm, expired_dd as expired_dd, expired_cent as expired_cent, expired_yy as expired_yy, issued_yyyy as issued_yyyy, expired_yyyy as expired_yyyy, address as address, city as city, state as state, zip as zip */
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (ssn_cert_ov) /* for issued_yyyy, expired_yyyy */
 );
 CREATE INDEX idx_cert_miner_ssn_cert_ov ON cert_miner (ssn_cert_ov) /* Should have been UNIQUE. */;
 CREATE INDEX idx_cert_miner_name_lookup ON cert_miner (name_lookup);
@@ -22996,8 +23845,10 @@ CREATE TABLE cert_revoke (
 , flag_substab TEXT
 , date_2infrac TEXT
 , flag_rev_all TEXT
+, CONSTRAINT fk_cert_revoke_ssn_cert_ov_cert_cert_print_lname_ssn
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (lname_ssn) /* for whole_name, first_name, middle_init, last_name, region, cert_no, date_issued, date_expired, revoke_flag, cert_prefix, cert_main, region_desc, cert_desc, issued_mm, issued_dd, issued_cent, issued_yy, expired_mm, expired_dd, expired_cent, expired_yy, lname3, ssn4 */
 , CONSTRAINT fk_cert_revoke_ssn_cert_ov_cert_cert_print_ssn_cert_ov
-  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (ssn_cert_ov) /* for whole_name as whole_name, first_name as first_name, middle_init as middle_init, last_name as last_name, region as region, cert_no as cert_no, date_issued as date_issued, date_expired as date_expired, revoke_flag as revoke_flag, cert_prefix as cert_prefix, cert_main as cert_main, region_desc as region_desc, cert_desc as cert_desc, issued_mm as issued_mm, issued_dd as issued_dd, issued_cent as issued_cent, issued_yy as issued_yy, expired_mm as expired_mm, expired_dd as expired_dd, expired_cent as expired_cent, expired_yy as expired_yy, issued_yyyy as issued_yyyy, expired_yyyy as expired_yyyy, lname3 as lname3, ssn4 as ssn4 */
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (ssn_cert_ov) /* for issued_yyyy, expired_yyyy */
 );
 CREATE INDEX idx_cert_revoke_ssn_cert_ov ON cert_revoke (ssn_cert_ov);
 CREATE INDEX idx_cert_revoke_ssn ON cert_revoke (ssn);
@@ -23038,8 +23889,10 @@ CREATE TABLE cert_revoke_withdrawn (
 , flag_substab TEXT
 , date_2infrac TEXT
 , flag_rev_all TEXT
+, CONSTRAINT fk_cert_revoke_withdrawn_ssn_cert_ov_cert_withdrawn_lname_ssn
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_withdrawn (lname_ssn) /* for whole_name, first_name, middle_init, last_name, region, cert_no, date_issued, date_expired, revoke_flag, cert_prefix, cert_main, region_desc, cert_desc, issued_mm, issued_dd, issued_cent, issued_yy, expired_mm, expired_dd, expired_cent, expired_yy, lname3, ssn4 */
 , CONSTRAINT fk_cert_revoke_withdrawn_ssn_cert_ov_cert_withdrawn_ssn_cert_ov
-  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_withdrawn (ssn_cert_ov) /* for whole_name as whole_name, first_name as first_name, middle_init as middle_init, last_name as last_name, region as region, cert_no as cert_no, date_issued as date_issued, date_expired as date_expired, revoke_flag as revoke_flag, cert_prefix as cert_prefix, cert_main as cert_main, region_desc as region_desc, cert_desc as cert_desc, issued_mm as issued_mm, issued_dd as issued_dd, issued_cent as issued_cent, issued_yy as issued_yy, expired_mm as expired_mm, expired_dd as expired_dd, expired_cent as expired_cent, expired_yy as expired_yy, issued_yyyy as issued_yyyy, expired_yyyy as expired_yyyy, lname3 as lname3, ssn4 as ssn4 */
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_withdrawn (ssn_cert_ov) /* for issued_yyyy, expired_yyyy */
 );
 CREATE INDEX idx_cert_revoke_withdrawn_ssn_cert_ov ON cert_revoke_withdrawn (ssn_cert_ov);
 CREATE INDEX idx_cert_revoke_withdrawn_ssn ON cert_revoke_withdrawn (ssn);
@@ -23054,8 +23907,10 @@ CREATE TABLE cert_task (
 , edit_flag TEXT
 , name_lookup TEXT /* key*/
 , lname_ssn TEXT /* key*/
+, CONSTRAINT fk_cert_task_ssn_cert_ov_cert_cert_print_lname_ssn
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (lname_ssn) /* for whole_name, first_name, middle_init, last_name, region, cert_no, date_issued, date_expired, revoke_flag, cert_prefix, cert_main, region_desc, cert_desc, issued_mm, issued_dd, issued_cent, issued_yy, expired_mm, expired_dd, expired_cent, expired_yy */
 , CONSTRAINT fk_cert_task_ssn_cert_ov_cert_cert_print_ssn_cert_ov
-  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (ssn_cert_ov) /* for whole_name as whole_name, first_name as first_name, middle_init as middle_init, last_name as last_name, region as region, cert_no as cert_no, date_issued as date_issued, date_expired as date_expired, revoke_flag as revoke_flag, cert_prefix as cert_prefix, cert_main as cert_main, region_desc as region_desc, cert_desc as cert_desc, issued_mm as issued_mm, issued_dd as issued_dd, issued_cent as issued_cent, issued_yy as issued_yy, expired_mm as expired_mm, expired_dd as expired_dd, expired_cent as expired_cent, expired_yy as expired_yy, issued_yyyy as issued_yyyy, expired_yyyy as expired_yyyy */
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (ssn_cert_ov) /* for issued_yyyy, expired_yyyy */
 );
 CREATE INDEX idx_cert_task_ssn_cert_ov ON cert_task (ssn_cert_ov) /* Should have been UNIQUE. */;
 CREATE INDEX idx_cert_task_name_lookup ON cert_task (name_lookup);
@@ -23069,8 +23924,10 @@ CREATE TABLE cert_trucker (
 , edit_flag TEXT
 , name_lookup TEXT /* key*/
 , lname_ssn TEXT /* key*/
+, CONSTRAINT fk_cert_trucker_ssn_cert_ov_cert_cert_print_lname_ssn
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (lname_ssn) /* for whole_name, first_name, middle_init, last_name, region, cert_no, date_issued, date_expired, revoke_flag, cert_prefix, cert_main, region_desc, cert_desc, issued_mm, issued_dd, issued_cent, issued_yy, expired_mm, expired_dd, expired_cent, expired_yy */
 , CONSTRAINT fk_cert_trucker_ssn_cert_ov_cert_cert_print_ssn_cert_ov
-  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (ssn_cert_ov) /* for whole_name as whole_name, first_name as first_name, middle_init as middle_init, last_name as last_name, region as region, cert_no as cert_no, date_issued as date_issued, date_expired as date_expired, revoke_flag as revoke_flag, cert_prefix as cert_prefix, cert_main as cert_main, region_desc as region_desc, cert_desc as cert_desc, issued_mm as issued_mm, issued_dd as issued_dd, issued_cent as issued_cent, issued_yy as issued_yy, expired_mm as expired_mm, expired_dd as expired_dd, expired_cent as expired_cent, expired_yy as expired_yy, issued_yyyy as issued_yyyy, expired_yyyy as expired_yyyy */
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_cert_print (ssn_cert_ov) /* for issued_yyyy, expired_yyyy */
 );
 CREATE INDEX idx_cert_trucker_ssn_cert_ov ON cert_trucker (ssn_cert_ov) /* Should have been UNIQUE. */;
 CREATE INDEX idx_cert_trucker_name_lookup ON cert_trucker (name_lookup);
@@ -23088,6 +23945,85 @@ CREATE TABLE cert_ugmf_cont_ed_ssn (
 );
 CREATE INDEX idx_cert_ugmf_cont_ed_ssn_ssn ON cert_ugmf_cont_ed_ssn (ssn) /* Should have been UNIQUE. */;
 CREATE INDEX idx_cert_ugmf_cont_ed_ssn_lname_ssn ON cert_ugmf_cont_ed_ssn (lname_ssn) /* Should have been UNIQUE. */;
+CREATE TABLE cert_withdrawn (
+  ssn_cert_ov TEXT /* key, no duplicates*/
+, whole_name TEXT
+, ssn INTEGER /* key*/
+, cert_type TEXT
+, app_renew_no TEXT
+, first_name TEXT
+, middle_init TEXT
+, last_name TEXT
+, region INTEGER
+, cert_no TEXT
+, date_issued TEXT
+, date_expired TEXT
+, control_no TEXT
+, print_flag TEXT
+, dup_flag TEXT
+, date_printed TEXT
+, user_printed TEXT
+, cert_prefix TEXT
+, cert_main TEXT
+, cert_suffix TEXT
+, issued_mm INTEGER
+, issued_dd INTEGER
+, issued_cent INTEGER
+, issued_yy INTEGER
+, expired_mm INTEGER
+, expired_dd INTEGER
+, expired_cent INTEGER
+, expired_yy INTEGER
+, trans_flag TEXT
+, recip_flag TEXT
+, elect_only TEXT
+, orig_region INTEGER
+, orig_control TEXT
+, issued_yyyy INTEGER
+, expired_yyyy INTEGER
+, control_pre TEXT
+, control_seq INTEGER
+, move_profile TEXT
+, date_added TEXT
+, user_added TEXT
+, fl_pre_exist TEXT
+, printed_mm INTEGER
+, printed_dd INTEGER
+, printed_yyyy INTEGER
+, delete_flag TEXT
+, fl_no_issue TEXT
+, date_deleted TEXT
+, user_deleted TEXT
+, name_lookup TEXT /* key*/
+, ssn_non_num TEXT
+, grant_act_cd INTEGER
+, misc_flag TEXT
+, lname_ssn TEXT /* key*/
+, lname3 TEXT
+, ssn4 TEXT
+, pos1_lname TEXT
+, dob TEXT
+, address TEXT
+, city TEXT
+, state TEXT
+, zip INTEGER
+, pict_file TEXT
+, month_added INTEGER
+, day_added INTEGER
+, year_added INTEGER
+, CONSTRAINT fk_cert_withdrawn_ssn_cert_revoke_all_ssn
+  FOREIGN KEY (ssn) REFERENCES cert_revoke_all (ssn) /* for flag_revoke as revoke_flag */
+, CONSTRAINT fk_cert_withdrawn_region_cert_regiontr_region
+  FOREIGN KEY (region) REFERENCES cert_regiontr (region) /* for region_desc */
+, CONSTRAINT fk_cert_withdrawn_cert_type_cert_certcodetr_cert_type
+  FOREIGN KEY (cert_type) REFERENCES cert_certcodetr (cert_type) /* for cert_desc */
+, CONSTRAINT fk_cert_withdrawn_ssn_cert_ov_cert_revoke_name_lookup
+  FOREIGN KEY (ssn_cert_ov) REFERENCES cert_revoke (name_lookup) /* for flag_out_st, flag_revoke */
+);
+CREATE INDEX idx_cert_withdrawn_ssn_cert_ov ON cert_withdrawn (ssn_cert_ov) /* Should have been UNIQUE. */;
+CREATE INDEX idx_cert_withdrawn_ssn ON cert_withdrawn (ssn);
+CREATE INDEX idx_cert_withdrawn_name_lookup ON cert_withdrawn (name_lookup);
+CREATE INDEX idx_cert_withdrawn_lname_ssn ON cert_withdrawn (lname_ssn);
 CREATE TABLE inj_inj1982 (
   reference INTEGER /* key, no duplicates*/
 , company TEXT
@@ -23177,8 +24113,8 @@ CREATE TABLE inj_inj1982 (
 , ssn4 TEXT
 , lname_ssn TEXT
 , how TEXT
-, CONSTRAINT fk_inj_inj1982_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha, facility_typ as facility_typ */
+, CONSTRAINT fk_inj_inj1982_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha, facility_typ */
 );
 CREATE INDEX idx_inj_inj1982_reference ON inj_inj1982 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj1982_wvpermit ON inj_inj1982 (wvpermit);
@@ -23273,8 +24209,8 @@ CREATE TABLE inj_inj1983 (
 , ssn4 TEXT
 , lname_ssn TEXT
 , how TEXT
-, CONSTRAINT fk_inj_inj1983_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha, facility_typ as facility_typ */
+, CONSTRAINT fk_inj_inj1983_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha, facility_typ */
 );
 CREATE INDEX idx_inj_inj1983_reference ON inj_inj1983 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj1983_company ON inj_inj1983 (company);
@@ -23391,8 +24327,8 @@ CREATE TABLE inj_inj1984 (
 , ssn4 TEXT
 , lname_ssn TEXT
 , how TEXT
-, CONSTRAINT fk_inj_inj1984_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha, facility_typ as facility_typ */
+, CONSTRAINT fk_inj_inj1984_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha, facility_typ */
 );
 CREATE INDEX idx_inj_inj1984_reference ON inj_inj1984 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj1984_company ON inj_inj1984 (company);
@@ -23511,8 +24447,8 @@ CREATE TABLE inj_inj1985 (
 , ssn4 TEXT
 , lname_ssn TEXT
 , how TEXT
-, CONSTRAINT fk_inj_inj1985_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha, region as region, facility_typ as facility_typ */
+, CONSTRAINT fk_inj_inj1985_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha, region, facility_typ */
 );
 CREATE INDEX idx_inj_inj1985_reference ON inj_inj1985 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj1985_company ON inj_inj1985 (company);
@@ -23631,8 +24567,8 @@ CREATE TABLE inj_inj1986 (
 , ssn4 TEXT
 , lname_ssn TEXT
 , how TEXT
-, CONSTRAINT fk_inj_inj1986_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha, region as region, facility_typ as facility_typ */
+, CONSTRAINT fk_inj_inj1986_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha, region, facility_typ */
 );
 CREATE INDEX idx_inj_inj1986_reference ON inj_inj1986 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj1986_company ON inj_inj1986 (company);
@@ -23752,8 +24688,8 @@ CREATE TABLE inj_inj1987 (
 , ssn4 TEXT
 , lname_ssn TEXT
 , how TEXT
-, CONSTRAINT fk_inj_inj1987_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha, region as region, facility_typ as facility_typ */
+, CONSTRAINT fk_inj_inj1987_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha, region, facility_typ */
 );
 CREATE INDEX idx_inj_inj1987_reference ON inj_inj1987 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj1987_company ON inj_inj1987 (company);
@@ -23879,8 +24815,8 @@ CREATE TABLE inj_inj1988 (
 , ssn4 TEXT
 , lname_ssn TEXT
 , how TEXT
-, CONSTRAINT fk_inj_inj1988_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha, region as region, facility_typ as facility_typ */
+, CONSTRAINT fk_inj_inj1988_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha, region, facility_typ */
 );
 CREATE INDEX idx_inj_inj1988_reference ON inj_inj1988 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj1988_company ON inj_inj1988 (company);
@@ -24008,8 +24944,8 @@ CREATE TABLE inj_inj1989 (
 , ssn4 TEXT
 , lname_ssn TEXT
 , how TEXT
-, CONSTRAINT fk_inj_inj1989_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha, region as region, facility_typ as facility_typ */
+, CONSTRAINT fk_inj_inj1989_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha, region, facility_typ */
 );
 CREATE INDEX idx_inj_inj1989_reference ON inj_inj1989 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj1989_company ON inj_inj1989 (company);
@@ -24150,8 +25086,8 @@ CREATE TABLE inj_inj1990 (
 , ssn4 TEXT
 , lname_ssn TEXT
 , how TEXT
-, CONSTRAINT fk_inj_inj1990_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha, region as region, facility_typ as facility_typ */
+, CONSTRAINT fk_inj_inj1990_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha, region, facility_typ */
 );
 CREATE INDEX idx_inj_inj1990_reference ON inj_inj1990 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_inj1990_company ON inj_inj1990 (company);
@@ -24207,8 +25143,8 @@ CREATE TABLE inj_noinj1986 (
 , av_tot_empl INTEGER
 , pos1 TEXT
 , how TEXT
-, CONSTRAINT fk_inj_noinj1986_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for region as region */
+, CONSTRAINT fk_inj_noinj1986_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for region */
 );
 CREATE INDEX idx_inj_noinj1986_reference ON inj_noinj1986 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj1986_company ON inj_noinj1986 (company);
@@ -24261,8 +25197,8 @@ CREATE TABLE inj_noinj1987 (
 , av_tot_empl INTEGER
 , pos1 TEXT
 , how TEXT
-, CONSTRAINT fk_inj_noinj1987_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for region as region */
+, CONSTRAINT fk_inj_noinj1987_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for region */
 );
 CREATE INDEX idx_inj_noinj1987_reference ON inj_noinj1987 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj1987_company ON inj_noinj1987 (company);
@@ -24317,8 +25253,8 @@ CREATE TABLE inj_noinj1988 (
 , other_ug_loc TEXT
 , loc_sect TEXT
 , how TEXT
-, CONSTRAINT fk_inj_noinj1988_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for region as region */
+, CONSTRAINT fk_inj_noinj1988_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for region */
 );
 CREATE INDEX idx_inj_noinj1988_reference ON inj_noinj1988 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj1988_company ON inj_noinj1988 (company);
@@ -24373,8 +25309,8 @@ CREATE TABLE inj_noinj1989 (
 , other_ug_loc TEXT
 , loc_sect TEXT
 , how TEXT
-, CONSTRAINT fk_inj_noinj1989_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for region as region */
+, CONSTRAINT fk_inj_noinj1989_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for region */
 );
 CREATE INDEX idx_inj_noinj1989_reference ON inj_noinj1989 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj1989_company ON inj_noinj1989 (company);
@@ -24442,8 +25378,8 @@ CREATE TABLE inj_noinj1990 (
 , hyphen TEXT
 , hyphen2 TEXT
 , how TEXT
-, CONSTRAINT fk_inj_noinj1990_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for region as region */
+, CONSTRAINT fk_inj_noinj1990_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for region */
 );
 CREATE INDEX idx_inj_noinj1990_reference ON inj_noinj1990 (reference) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inj_noinj1990_company ON inj_noinj1990 (company);
@@ -24544,10 +25480,10 @@ CREATE TABLE inspect_cinspec1990 (
 , hyphen TEXT
 , case_no_seq INTEGER
 , company TEXT /* key*/
-, CONSTRAINT fk_inspect_cinspec1990_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_cinspec1990_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_cinspec1990_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
+, CONSTRAINT fk_inspect_cinspec1990_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_cinspec1990_record_id ON inspect_cinspec1990 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_cinspec1990_wvpermit ON inspect_cinspec1990 (wvpermit);
@@ -24648,10 +25584,10 @@ CREATE TABLE inspect_cinspec1991 (
 , hyphen TEXT
 , case_no_seq INTEGER
 , company TEXT /* key*/
-, CONSTRAINT fk_inspect_cinspec1991_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_cinspec1991_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_cinspec1991_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
+, CONSTRAINT fk_inspect_cinspec1991_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_cinspec1991_record_id ON inspect_cinspec1991 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_cinspec1991_wvpermit ON inspect_cinspec1991 (wvpermit);
@@ -24753,10 +25689,10 @@ CREATE TABLE inspect_cinspec1992 (
 , hyphen TEXT
 , case_no_seq INTEGER
 , company TEXT /* key*/
-, CONSTRAINT fk_inspect_cinspec1992_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_cinspec1992_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_cinspec1992_wvpermit_sur_contractors_dba
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (dba) /* for region */
+, CONSTRAINT fk_inspect_cinspec1992_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_cinspec1992_record_id ON inspect_cinspec1992 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_cinspec1992_wvpermit ON inspect_cinspec1992 (wvpermit);
@@ -24853,9 +25789,9 @@ CREATE TABLE inspect_cinspec1993 (
 , hyphen2 TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_cinspec1993_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
-, CONSTRAINT fk_inspect_cinspec1993_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
+, CONSTRAINT fk_inspect_cinspec1993_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_cinspec1993_record_id ON inspect_cinspec1993 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_cinspec1993_wvpermit ON inspect_cinspec1993 (wvpermit);
@@ -24951,7 +25887,7 @@ CREATE TABLE inspect_cjsabit1994 (
 , comb_insp INTEGER
 , hours INTEGER
 , CONSTRAINT fk_inspect_cjsabit1994_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_cjsabit1994_record_id ON inspect_cjsabit1994 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_cjsabit1994_wvpermit ON inspect_cjsabit1994 (wvpermit);
@@ -25047,7 +25983,7 @@ CREATE TABLE inspect_cjsabit1995 (
 , hours INTEGER
 , insp_no_ov INTEGER
 , CONSTRAINT fk_inspect_cjsabit1995_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_cjsabit1995_record_id ON inspect_cjsabit1995 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_cjsabit1995_wvpermit ON inspect_cjsabit1995 (wvpermit);
@@ -25143,7 +26079,7 @@ CREATE TABLE inspect_cjsabit1996 (
 , hours INTEGER
 , insp_no_ov INTEGER
 , CONSTRAINT fk_inspect_cjsabit1996_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_cjsabit1996_record_id ON inspect_cjsabit1996 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_cjsabit1996_wvpermit ON inspect_cjsabit1996 (wvpermit);
@@ -25242,7 +26178,7 @@ CREATE TABLE inspect_cjsabit1997 (
 , grant_act_cd INTEGER
 , grant_ref_no TEXT
 , CONSTRAINT fk_inspect_cjsabit1997_wvpermit_sur_contractors_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_contractors (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_cjsabit1997_record_id ON inspect_cjsabit1997 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_cjsabit1997_wvpermit ON inspect_cjsabit1997 (wvpermit);
@@ -25457,10 +26393,10 @@ CREATE TABLE inspect_dinspec1984 (
 , total INTEGER
 , flag_contr TEXT
 , flag_sort TEXT
-, CONSTRAINT fk_inspect_dinspec1984_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_dinspec1984_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_dinspec1984_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
+, CONSTRAINT fk_inspect_dinspec1984_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_dinspec1984_record_id ON inspect_dinspec1984 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_dinspec1984_wvpermit ON inspect_dinspec1984 (wvpermit);
@@ -25644,10 +26580,10 @@ CREATE TABLE inspect_dinspec1985 (
 , _22a_2_75 INTEGER
 , flag_contr TEXT
 , flag_sort TEXT
-, CONSTRAINT fk_inspect_dinspec1985_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_dinspec1985_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_dinspec1985_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
+, CONSTRAINT fk_inspect_dinspec1985_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_dinspec1985_record_id ON inspect_dinspec1985 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_dinspec1985_wvpermit ON inspect_dinspec1985 (wvpermit);
@@ -25831,10 +26767,10 @@ CREATE TABLE inspect_dinspec1986 (
 , _22a_2_75 INTEGER
 , flag_contr TEXT
 , flag_sort TEXT
-, CONSTRAINT fk_inspect_dinspec1986_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_dinspec1986_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_dinspec1986_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
+, CONSTRAINT fk_inspect_dinspec1986_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_dinspec1986_record_id ON inspect_dinspec1986 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_dinspec1986_wvpermit ON inspect_dinspec1986 (wvpermit);
@@ -26038,10 +26974,10 @@ CREATE TABLE inspect_dinspec1987 (
 , _38_series_16 INTEGER
 , _38_series_20 INTEGER
 , _38_other INTEGER
-, CONSTRAINT fk_inspect_dinspec1987_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_dinspec1987_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_dinspec1987_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
+, CONSTRAINT fk_inspect_dinspec1987_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_dinspec1987_record_id ON inspect_dinspec1987 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_dinspec1987_wvpermit ON inspect_dinspec1987 (wvpermit);
@@ -26249,10 +27185,10 @@ CREATE TABLE inspect_dinspec1988 (
 , insp_month INTEGER
 , insp_day INTEGER
 , insp_year INTEGER
-, CONSTRAINT fk_inspect_dinspec1988_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_dinspec1988_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_dinspec1988_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
+, CONSTRAINT fk_inspect_dinspec1988_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_dinspec1988_record_id ON inspect_dinspec1988 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_dinspec1988_wvpermit ON inspect_dinspec1988 (wvpermit);
@@ -26329,10 +27265,10 @@ CREATE TABLE inspect_dinspec1989 (
 , case_no_seq INTEGER
 , flag_problem TEXT
 , company TEXT /* key*/
-, CONSTRAINT fk_inspect_dinspec1989_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_dinspec1989_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_dinspec1989_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
+, CONSTRAINT fk_inspect_dinspec1989_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_dinspec1989_record_id ON inspect_dinspec1989 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_dinspec1989_wvpermit ON inspect_dinspec1989 (wvpermit);
@@ -26410,10 +27346,10 @@ CREATE TABLE inspect_dinspec1990 (
 , case_no_seq INTEGER
 , flag_problem TEXT
 , company TEXT /* key*/
-, CONSTRAINT fk_inspect_dinspec1990_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_dinspec1990_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_dinspec1990_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
+, CONSTRAINT fk_inspect_dinspec1990_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_dinspec1990_record_id ON inspect_dinspec1990 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_dinspec1990_wvpermit ON inspect_dinspec1990 (wvpermit);
@@ -26491,10 +27427,10 @@ CREATE TABLE inspect_dinspec1991 (
 , case_no_seq INTEGER
 , flag_problem TEXT
 , company TEXT /* key*/
-, CONSTRAINT fk_inspect_dinspec1991_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_dinspec1991_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_dinspec1991_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
+, CONSTRAINT fk_inspect_dinspec1991_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_dinspec1991_record_id ON inspect_dinspec1991 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_dinspec1991_wvpermit ON inspect_dinspec1991 (wvpermit);
@@ -26573,10 +27509,10 @@ CREATE TABLE inspect_dinspec1992 (
 , case_no_seq INTEGER
 , flag_problem TEXT
 , company TEXT /* key*/
-, CONSTRAINT fk_inspect_dinspec1992_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_dinspec1992_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_dinspec1992_wvpermit_deep_dmines_rec_company
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (rec_company) /* for region */
+, CONSTRAINT fk_inspect_dinspec1992_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_dinspec1992_record_id ON inspect_dinspec1992 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_dinspec1992_wvpermit ON inspect_dinspec1992 (wvpermit);
@@ -26650,9 +27586,9 @@ CREATE TABLE inspect_dinspec1993 (
 , hyphen2 TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_dinspec1993_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
-, CONSTRAINT fk_inspect_dinspec1993_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
+, CONSTRAINT fk_inspect_dinspec1993_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_dinspec1993_record_id ON inspect_dinspec1993 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_dinspec1993_wvpermit ON inspect_dinspec1993 (wvpermit);
@@ -26726,7 +27662,7 @@ CREATE TABLE inspect_djsabit1994 (
 , comb_insp INTEGER
 , hours INTEGER
 , CONSTRAINT fk_inspect_djsabit1994_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_djsabit1994_record_id ON inspect_djsabit1994 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_djsabit1994_wvpermit ON inspect_djsabit1994 (wvpermit);
@@ -26800,7 +27736,7 @@ CREATE TABLE inspect_djsabit1995 (
 , hours INTEGER
 , insp_no_ov INTEGER
 , CONSTRAINT fk_inspect_djsabit1995_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_djsabit1995_record_id ON inspect_djsabit1995 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_djsabit1995_wvpermit ON inspect_djsabit1995 (wvpermit);
@@ -26874,7 +27810,7 @@ CREATE TABLE inspect_djsabit1996 (
 , hours INTEGER
 , insp_no_ov INTEGER
 , CONSTRAINT fk_inspect_djsabit1996_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_djsabit1996_record_id ON inspect_djsabit1996 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_djsabit1996_wvpermit ON inspect_djsabit1996 (wvpermit);
@@ -26951,7 +27887,7 @@ CREATE TABLE inspect_djsabit1997 (
 , grant_act_cd INTEGER
 , grant_ref_no TEXT
 , CONSTRAINT fk_inspect_djsabit1997_wvpermit_deep_dmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_djsabit1997_record_id ON inspect_djsabit1997 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_djsabit1997_wvpermit ON inspect_djsabit1997 (wvpermit);
@@ -27043,7 +27979,7 @@ CREATE TABLE inspect_jsabit1995 (
 , insp_year INTEGER
 , comment_ov TEXT
 , CONSTRAINT fk_inspect_jsabit1995_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region */
 );
 CREATE INDEX idx_inspect_jsabit1995_record_id ON inspect_jsabit1995 (record_id);
 CREATE INDEX idx_inspect_jsabit1995_wvpermit ON inspect_jsabit1995 (wvpermit);
@@ -27135,7 +28071,7 @@ CREATE TABLE inspect_jsabit1996 (
 , insp_year INTEGER
 , comment_ov TEXT
 , CONSTRAINT fk_inspect_jsabit1996_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region */
 );
 CREATE INDEX idx_inspect_jsabit1996_record_id ON inspect_jsabit1996 (record_id);
 CREATE INDEX idx_inspect_jsabit1996_wvpermit ON inspect_jsabit1996 (wvpermit);
@@ -27232,7 +28168,7 @@ CREATE TABLE inspect_jsabit1997 (
 , insp_non_num TEXT
 , grcd_non_num TEXT
 , CONSTRAINT fk_inspect_jsabit1997_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region */
 );
 CREATE INDEX idx_inspect_jsabit1997_record_id ON inspect_jsabit1997 (record_id);
 CREATE INDEX idx_inspect_jsabit1997_wvpermit ON inspect_jsabit1997 (wvpermit);
@@ -27331,7 +28267,7 @@ CREATE TABLE inspect_jsabit1998 (
 , insp_non_num TEXT
 , grcd_non_num TEXT
 , CONSTRAINT fk_inspect_jsabit1998_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region */
 );
 CREATE INDEX idx_inspect_jsabit1998_record_id ON inspect_jsabit1998 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_jsabit1998_wvpermit ON inspect_jsabit1998 (wvpermit);
@@ -27430,7 +28366,7 @@ CREATE TABLE inspect_jsabit1999 (
 , insp_non_num TEXT
 , grcd_non_num TEXT
 , CONSTRAINT fk_inspect_jsabit1999_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region */
 );
 CREATE INDEX idx_inspect_jsabit1999_record_id ON inspect_jsabit1999 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_jsabit1999_wvpermit ON inspect_jsabit1999 (wvpermit);
@@ -27529,7 +28465,7 @@ CREATE TABLE inspect_jsabit2000 (
 , insp_non_num TEXT
 , grcd_non_num TEXT
 , CONSTRAINT fk_inspect_jsabit2000_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region */
 );
 CREATE INDEX idx_inspect_jsabit2000_record_id ON inspect_jsabit2000 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_jsabit2000_wvpermit ON inspect_jsabit2000 (wvpermit);
@@ -27628,7 +28564,7 @@ CREATE TABLE inspect_jsabit2001 (
 , insp_non_num TEXT
 , grcd_non_num TEXT
 , CONSTRAINT fk_inspect_jsabit2001_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county as county, region as region */
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for county, region */
 );
 CREATE INDEX idx_inspect_jsabit2001_record_id ON inspect_jsabit2001 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_jsabit2001_wvpermit ON inspect_jsabit2001 (wvpermit);
@@ -28287,10 +29223,10 @@ CREATE TABLE inspect_qinspec1984 (
 , flag_contr TEXT
 , flag_deep TEXT
 , flag_sort TEXT
-, CONSTRAINT fk_inspect_qinspec1984_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_qinspec1984_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_qinspec1984_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for region */
+, CONSTRAINT fk_inspect_qinspec1984_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_qinspec1984_record_id ON inspect_qinspec1984 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_qinspec1984_wvpermit ON inspect_qinspec1984 (wvpermit);
@@ -28537,10 +29473,10 @@ CREATE TABLE inspect_qinspec1985 (
 , flag_contr TEXT
 , flag_deep TEXT
 , flag_sort TEXT
-, CONSTRAINT fk_inspect_qinspec1985_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_qinspec1985_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_qinspec1985_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for region */
+, CONSTRAINT fk_inspect_qinspec1985_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_qinspec1985_record_id ON inspect_qinspec1985 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_qinspec1985_wvpermit ON inspect_qinspec1985 (wvpermit);
@@ -28787,10 +29723,10 @@ CREATE TABLE inspect_qinspec1986 (
 , flag_contr TEXT
 , flag_deep TEXT
 , flag_sort TEXT
-, CONSTRAINT fk_inspect_qinspec1986_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_qinspec1986_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_qinspec1986_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for region */
+, CONSTRAINT fk_inspect_qinspec1986_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_qinspec1986_record_id ON inspect_qinspec1986 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_qinspec1986_wvpermit ON inspect_qinspec1986 (wvpermit);
@@ -29060,10 +29996,10 @@ CREATE TABLE inspect_qinspec1987 (
 , _48_other INTEGER
 , _38_series_6 INTEGER
 , _38_series_7 INTEGER
-, CONSTRAINT fk_inspect_qinspec1987_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_qinspec1987_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_qinspec1987_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for region */
+, CONSTRAINT fk_inspect_qinspec1987_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_qinspec1987_record_id ON inspect_qinspec1987 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_qinspec1987_wvpermit ON inspect_qinspec1987 (wvpermit);
@@ -29338,10 +30274,10 @@ CREATE TABLE inspect_qinspec1988 (
 , insp_month INTEGER
 , insp_day INTEGER
 , insp_year INTEGER
-, CONSTRAINT fk_inspect_qinspec1988_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_qinspec1988_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_qinspec1988_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for region */
+, CONSTRAINT fk_inspect_qinspec1988_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_qinspec1988_record_id ON inspect_qinspec1988 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_qinspec1988_wvpermit ON inspect_qinspec1988 (wvpermit);
@@ -29436,10 +30372,10 @@ CREATE TABLE inspect_qinspec1989 (
 , comment_ov TEXT
 , flag_problem TEXT
 , company TEXT /* key*/
-, CONSTRAINT fk_inspect_qinspec1989_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_qinspec1989_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_qinspec1989_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for region */
+, CONSTRAINT fk_inspect_qinspec1989_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_qinspec1989_record_id ON inspect_qinspec1989 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_qinspec1989_wvpermit ON inspect_qinspec1989 (wvpermit);
@@ -29538,10 +30474,10 @@ CREATE TABLE inspect_qinspec1990 (
 , hyphen TEXT
 , case_no_seq INTEGER
 , company TEXT /* key*/
-, CONSTRAINT fk_inspect_qinspec1990_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_qinspec1990_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_qinspec1990_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for region */
+, CONSTRAINT fk_inspect_qinspec1990_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_qinspec1990_record_id ON inspect_qinspec1990 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_qinspec1990_wvpermit ON inspect_qinspec1990 (wvpermit);
@@ -29640,10 +30576,10 @@ CREATE TABLE inspect_qinspec1991 (
 , hyphen TEXT
 , case_no_seq INTEGER
 , company TEXT /* key*/
-, CONSTRAINT fk_inspect_qinspec1991_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_qinspec1991_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_qinspec1991_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for region */
+, CONSTRAINT fk_inspect_qinspec1991_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_qinspec1991_record_id ON inspect_qinspec1991 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_qinspec1991_wvpermit ON inspect_qinspec1991 (wvpermit);
@@ -29743,10 +30679,10 @@ CREATE TABLE inspect_qinspec1992 (
 , hyphen TEXT
 , case_no_seq INTEGER
 , company TEXT /* key*/
-, CONSTRAINT fk_inspect_qinspec1992_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_qinspec1992_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_qinspec1992_wvpermit_sur_qmines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (co_id) /* for region */
+, CONSTRAINT fk_inspect_qinspec1992_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_qinspec1992_record_id ON inspect_qinspec1992 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_qinspec1992_wvpermit ON inspect_qinspec1992 (wvpermit);
@@ -29841,9 +30777,9 @@ CREATE TABLE inspect_qinspec1993 (
 , hyphen2 TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_qinspec1993_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
-, CONSTRAINT fk_inspect_qinspec1993_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
+, CONSTRAINT fk_inspect_qinspec1993_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_qinspec1993_record_id ON inspect_qinspec1993 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_qinspec1993_wvpermit ON inspect_qinspec1993 (wvpermit);
@@ -29938,7 +30874,7 @@ CREATE TABLE inspect_qjsabit1994 (
 , comb_insp INTEGER
 , hours INTEGER
 , CONSTRAINT fk_inspect_qjsabit1994_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_qjsabit1994_record_id ON inspect_qjsabit1994 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_qjsabit1994_wvpermit ON inspect_qjsabit1994 (wvpermit);
@@ -30033,7 +30969,7 @@ CREATE TABLE inspect_qjsabit1995 (
 , hours INTEGER
 , insp_no_ov INTEGER
 , CONSTRAINT fk_inspect_qjsabit1995_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_qjsabit1995_record_id ON inspect_qjsabit1995 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_qjsabit1995_wvpermit ON inspect_qjsabit1995 (wvpermit);
@@ -30128,7 +31064,7 @@ CREATE TABLE inspect_qjsabit1996 (
 , hours INTEGER
 , insp_no_ov INTEGER
 , CONSTRAINT fk_inspect_qjsabit1996_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_qjsabit1996_record_id ON inspect_qjsabit1996 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_qjsabit1996_wvpermit ON inspect_qjsabit1996 (wvpermit);
@@ -30226,7 +31162,7 @@ CREATE TABLE inspect_qjsabit1997 (
 , grant_act_cd INTEGER
 , grant_ref_no TEXT
 , CONSTRAINT fk_inspect_qjsabit1997_wvpermit_sur_qmines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_qjsabit1997_record_id ON inspect_qjsabit1997 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_qjsabit1997_wvpermit ON inspect_qjsabit1997 (wvpermit);
@@ -30375,10 +31311,10 @@ CREATE TABLE inspect_sinspec1984 (
 , total INTEGER
 , flag_contr TEXT
 , flag_sort TEXT
-, CONSTRAINT fk_inspect_sinspec1984_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_sinspec1984_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_sinspec1984_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
+, CONSTRAINT fk_inspect_sinspec1984_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_sinspec1984_record_id ON inspect_sinspec1984 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_sinspec1984_wvpermit ON inspect_sinspec1984 (wvpermit);
@@ -30496,10 +31432,10 @@ CREATE TABLE inspect_sinspec1985 (
 , section_63 INTEGER
 , flag_contr TEXT
 , flag_sort TEXT
-, CONSTRAINT fk_inspect_sinspec1985_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_sinspec1985_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_sinspec1985_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
+, CONSTRAINT fk_inspect_sinspec1985_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_sinspec1985_record_id ON inspect_sinspec1985 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_sinspec1985_wvpermit ON inspect_sinspec1985 (wvpermit);
@@ -30617,10 +31553,10 @@ CREATE TABLE inspect_sinspec1986 (
 , section_63 INTEGER
 , flag_contr TEXT
 , flag_sort TEXT
-, CONSTRAINT fk_inspect_sinspec1986_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_sinspec1986_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_sinspec1986_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
+, CONSTRAINT fk_inspect_sinspec1986_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_sinspec1986_record_id ON inspect_sinspec1986 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_sinspec1986_wvpermit ON inspect_sinspec1986 (wvpermit);
@@ -30754,10 +31690,10 @@ CREATE TABLE inspect_sinspec1987 (
 , _48_series_6 INTEGER
 , _48_series_7 INTEGER
 , _48_other INTEGER
-, CONSTRAINT fk_inspect_sinspec1987_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_sinspec1987_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_sinspec1987_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
+, CONSTRAINT fk_inspect_sinspec1987_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_sinspec1987_record_id ON inspect_sinspec1987 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_sinspec1987_wvpermit ON inspect_sinspec1987 (wvpermit);
@@ -30895,10 +31831,10 @@ CREATE TABLE inspect_sinspec1988 (
 , insp_month INTEGER
 , insp_day INTEGER
 , insp_year INTEGER
-, CONSTRAINT fk_inspect_sinspec1988_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_sinspec1988_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_sinspec1988_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
+, CONSTRAINT fk_inspect_sinspec1988_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_sinspec1988_record_id ON inspect_sinspec1988 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_sinspec1988_wvpermit ON inspect_sinspec1988 (wvpermit);
@@ -30973,10 +31909,10 @@ CREATE TABLE inspect_sinspec1989 (
 , case_no_seq INTEGER
 , flag_problem TEXT
 , company TEXT /* key*/
-, CONSTRAINT fk_inspect_sinspec1989_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_sinspec1989_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_sinspec1989_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
+, CONSTRAINT fk_inspect_sinspec1989_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_sinspec1989_record_id ON inspect_sinspec1989 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_sinspec1989_wvpermit ON inspect_sinspec1989 (wvpermit);
@@ -31052,10 +31988,10 @@ CREATE TABLE inspect_sinspec1990 (
 , case_no_seq INTEGER
 , flag_problem TEXT
 , company TEXT /* key*/
-, CONSTRAINT fk_inspect_sinspec1990_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_sinspec1990_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_sinspec1990_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
+, CONSTRAINT fk_inspect_sinspec1990_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_sinspec1990_record_id ON inspect_sinspec1990 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_sinspec1990_wvpermit ON inspect_sinspec1990 (wvpermit);
@@ -31131,10 +32067,10 @@ CREATE TABLE inspect_sinspec1991 (
 , case_no_seq INTEGER
 , flag_problem TEXT
 , company TEXT /* key*/
-, CONSTRAINT fk_inspect_sinspec1991_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_sinspec1991_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_sinspec1991_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
+, CONSTRAINT fk_inspect_sinspec1991_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_sinspec1991_record_id ON inspect_sinspec1991 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_sinspec1991_wvpermit ON inspect_sinspec1991 (wvpermit);
@@ -31212,10 +32148,10 @@ CREATE TABLE inspect_sinspec1992 (
 , flag_problem TEXT
 , original_wvp TEXT
 , company TEXT /* key*/
-, CONSTRAINT fk_inspect_sinspec1992_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_sinspec1992_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_sinspec1992_wvpermit_sur_smines_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (co_id) /* for region */
+, CONSTRAINT fk_inspect_sinspec1992_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_sinspec1992_record_id ON inspect_sinspec1992 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_sinspec1992_wvpermit ON inspect_sinspec1992 (wvpermit);
@@ -31288,9 +32224,9 @@ CREATE TABLE inspect_sinspec1993 (
 , original_wvp TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_sinspec1993_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
-, CONSTRAINT fk_inspect_sinspec1993_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
+, CONSTRAINT fk_inspect_sinspec1993_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_sinspec1993_record_id ON inspect_sinspec1993 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_sinspec1993_wvpermit ON inspect_sinspec1993 (wvpermit);
@@ -31363,7 +32299,7 @@ CREATE TABLE inspect_sjsabit1994 (
 , comb_insp INTEGER
 , hours INTEGER
 , CONSTRAINT fk_inspect_sjsabit1994_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_sjsabit1994_record_id ON inspect_sjsabit1994 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_sjsabit1994_wvpermit ON inspect_sjsabit1994 (wvpermit);
@@ -31436,7 +32372,7 @@ CREATE TABLE inspect_sjsabit1995 (
 , hours INTEGER
 , insp_no_ov INTEGER
 , CONSTRAINT fk_inspect_sjsabit1995_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_sjsabit1995_record_id ON inspect_sjsabit1995 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_sjsabit1995_wvpermit ON inspect_sjsabit1995 (wvpermit);
@@ -31509,7 +32445,7 @@ CREATE TABLE inspect_sjsabit1996 (
 , hours INTEGER
 , insp_no_ov INTEGER
 , CONSTRAINT fk_inspect_sjsabit1996_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_sjsabit1996_record_id ON inspect_sjsabit1996 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_sjsabit1996_wvpermit ON inspect_sjsabit1996 (wvpermit);
@@ -31585,7 +32521,7 @@ CREATE TABLE inspect_sjsabit1997 (
 , grant_act_cd INTEGER
 , grant_ref_no TEXT
 , CONSTRAINT fk_inspect_sjsabit1997_wvpermit_sur_smines_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_sjsabit1997_record_id ON inspect_sjsabit1997 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_sjsabit1997_wvpermit ON inspect_sjsabit1997 (wvpermit);
@@ -31833,10 +32769,10 @@ CREATE TABLE inspect_tinspec1985 (
 , flag_contr TEXT
 , flag_deep TEXT
 , flag_sort TEXT
-, CONSTRAINT fk_inspect_tinspec1985_wvpermit_sur_tipples_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_tinspec1985_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_tinspec1985_wvpermit_sur_tipples_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (co_id) /* for region */
+, CONSTRAINT fk_inspect_tinspec1985_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_tinspec1985_record_id ON inspect_tinspec1985 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_tinspec1985_wvpermit ON inspect_tinspec1985 (wvpermit);
@@ -32083,10 +33019,10 @@ CREATE TABLE inspect_tinspec1986 (
 , flag_contr TEXT
 , flag_deep TEXT
 , flag_sort TEXT
-, CONSTRAINT fk_inspect_tinspec1986_wvpermit_sur_tipples_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_tinspec1986_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_tinspec1986_wvpermit_sur_tipples_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (co_id) /* for region */
+, CONSTRAINT fk_inspect_tinspec1986_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_tinspec1986_record_id ON inspect_tinspec1986 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_tinspec1986_wvpermit ON inspect_tinspec1986 (wvpermit);
@@ -32356,10 +33292,10 @@ CREATE TABLE inspect_tinspec1987 (
 , _48_other INTEGER
 , _38_series_6 INTEGER
 , _38_series_7 INTEGER
-, CONSTRAINT fk_inspect_tinspec1987_wvpermit_sur_tipples_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_tinspec1987_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_tinspec1987_wvpermit_sur_tipples_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (co_id) /* for region */
+, CONSTRAINT fk_inspect_tinspec1987_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_tinspec1987_record_id ON inspect_tinspec1987 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_tinspec1987_wvpermit ON inspect_tinspec1987 (wvpermit);
@@ -32634,10 +33570,10 @@ CREATE TABLE inspect_tinspec1988 (
 , insp_month INTEGER
 , insp_day INTEGER
 , insp_year INTEGER
-, CONSTRAINT fk_inspect_tinspec1988_wvpermit_sur_tipples_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_tinspec1988_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_tinspec1988_wvpermit_sur_tipples_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (co_id) /* for region */
+, CONSTRAINT fk_inspect_tinspec1988_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_tinspec1988_record_id ON inspect_tinspec1988 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_tinspec1988_wvpermit ON inspect_tinspec1988 (wvpermit);
@@ -32732,10 +33668,10 @@ CREATE TABLE inspect_tinspec1989 (
 , comment_ov TEXT
 , flag_problem TEXT
 , company TEXT /* key*/
-, CONSTRAINT fk_inspect_tinspec1989_wvpermit_sur_tipples_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_tinspec1989_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_tinspec1989_wvpermit_sur_tipples_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (co_id) /* for region */
+, CONSTRAINT fk_inspect_tinspec1989_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_tinspec1989_record_id ON inspect_tinspec1989 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_tinspec1989_wvpermit ON inspect_tinspec1989 (wvpermit);
@@ -32834,10 +33770,10 @@ CREATE TABLE inspect_tinspec1990 (
 , hyphen TEXT
 , case_no_seq INTEGER
 , company TEXT /* key*/
-, CONSTRAINT fk_inspect_tinspec1990_wvpermit_sur_tipples_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_tinspec1990_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_tinspec1990_wvpermit_sur_tipples_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (co_id) /* for region */
+, CONSTRAINT fk_inspect_tinspec1990_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_tinspec1990_record_id ON inspect_tinspec1990 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_tinspec1990_wvpermit ON inspect_tinspec1990 (wvpermit);
@@ -32936,10 +33872,10 @@ CREATE TABLE inspect_tinspec1991 (
 , hyphen TEXT
 , case_no_seq INTEGER
 , company TEXT /* key*/
-, CONSTRAINT fk_inspect_tinspec1991_wvpermit_sur_tipples_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_tinspec1991_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_tinspec1991_wvpermit_sur_tipples_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (co_id) /* for region */
+, CONSTRAINT fk_inspect_tinspec1991_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_tinspec1991_record_id ON inspect_tinspec1991 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_tinspec1991_wvpermit ON inspect_tinspec1991 (wvpermit);
@@ -33039,10 +33975,10 @@ CREATE TABLE inspect_tinspec1992 (
 , hyphen TEXT
 , case_no_seq INTEGER
 , company TEXT /* key*/
-, CONSTRAINT fk_inspect_tinspec1992_wvpermit_sur_tipples_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for region as region */
-, CONSTRAINT fk_inspect_tinspec1992_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+, CONSTRAINT fk_inspect_tinspec1992_wvpermit_sur_tipples_co_id
+  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (co_id) /* for region */
+, CONSTRAINT fk_inspect_tinspec1992_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_tinspec1992_record_id ON inspect_tinspec1992 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_tinspec1992_wvpermit ON inspect_tinspec1992 (wvpermit);
@@ -33137,9 +34073,9 @@ CREATE TABLE inspect_tinspec1993 (
 , hyphen2 TEXT
 , company TEXT /* key*/
 , CONSTRAINT fk_inspect_tinspec1993_wvpermit_sur_tipples_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
-, CONSTRAINT fk_inspect_tinspec1993_wvpermit_deep_profile_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES deep_profile (wvpermit) /* for msha as msha */
+  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
+, CONSTRAINT fk_inspect_tinspec1993_wvpermit_deep_profile_co_id
+  FOREIGN KEY (wvpermit) REFERENCES deep_profile (co_id) /* for msha */
 );
 CREATE INDEX idx_inspect_tinspec1993_record_id ON inspect_tinspec1993 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_tinspec1993_wvpermit ON inspect_tinspec1993 (wvpermit);
@@ -33234,7 +34170,7 @@ CREATE TABLE inspect_tjsabit1994 (
 , comb_insp INTEGER
 , hours INTEGER
 , CONSTRAINT fk_inspect_tjsabit1994_wvpermit_sur_tipples_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_tjsabit1994_record_id ON inspect_tjsabit1994 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_tjsabit1994_wvpermit ON inspect_tjsabit1994 (wvpermit);
@@ -33329,7 +34265,7 @@ CREATE TABLE inspect_tjsabit1995 (
 , hours INTEGER
 , insp_no_ov INTEGER
 , CONSTRAINT fk_inspect_tjsabit1995_wvpermit_sur_tipples_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_tjsabit1995_record_id ON inspect_tjsabit1995 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_tjsabit1995_wvpermit ON inspect_tjsabit1995 (wvpermit);
@@ -33424,7 +34360,7 @@ CREATE TABLE inspect_tjsabit1996 (
 , hours INTEGER
 , insp_no_ov INTEGER
 , CONSTRAINT fk_inspect_tjsabit1996_wvpermit_sur_tipples_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_tjsabit1996_record_id ON inspect_tjsabit1996 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_tjsabit1996_wvpermit ON inspect_tjsabit1996 (wvpermit);
@@ -33522,7 +34458,7 @@ CREATE TABLE inspect_tjsabit1997 (
 , grant_act_cd INTEGER
 , grant_ref_no TEXT
 , CONSTRAINT fk_inspect_tjsabit1997_wvpermit_sur_tipples_wvpermit
-  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for formn_fname as formn_fname, formn_mi as formn_mi, formn_lname as formn_lname, formn_cert as formn_cert, agent_fname as agent_fname, agent_mi as agent_mi, agent_lname as agent_lname, county as county, region as region, cman_fname as cman_fname, cman_mi as cman_mi, cman_lname as cman_lname, cman_address as cman_address, cman_city as cman_city, cman_state as cman_state, cman_zip as cman_zip */
+  FOREIGN KEY (wvpermit) REFERENCES sur_tipples (wvpermit) /* for formn_fname, formn_mi, formn_lname, formn_cert, agent_fname, agent_mi, agent_lname, county, region, cman_fname, cman_mi, cman_lname, cman_address, cman_city, cman_state, cman_zip */
 );
 CREATE INDEX idx_inspect_tjsabit1997_record_id ON inspect_tjsabit1997 (record_id) /* Should have been UNIQUE. */;
 CREATE INDEX idx_inspect_tjsabit1997_wvpermit ON inspect_tjsabit1997 (wvpermit);
