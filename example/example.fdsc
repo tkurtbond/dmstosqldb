@@ -1,4 +1,4 @@
-13-Feb-22 02:34 PM                                                      Page 1
+14-Feb-22 03:17 PM                                                      Page 1
                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                              EXAMPLE FULL DSC LIST
@@ -53,7 +53,7 @@ Field 6:     .DATE_YMD
   5) Initial? YES                           10) Numeric? YES/DATE=YMD
                                             11) Decimal: 0
 
-13-Feb-22 02:34 PM                                                      Page 2
+14-Feb-22 03:17 PM                                                      Page 2
                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                              EXAMPLE FULL DSC LIST
@@ -108,7 +108,7 @@ Field 13:    .DATE_YMD_DAY
   4) Prompt : <Explanation>                  9) EditMsk: <None>
   5) Initial? NO                            10) Numeric? NO
 
-13-Feb-22 02:34 PM                                                      Page 3
+14-Feb-22 03:17 PM                                                      Page 3
                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                              EXAMPLE FULL DSC LIST
@@ -163,7 +163,7 @@ Field 20:    .ALTPREFIX
   4) Prompt : <Explanation>                  9) EditMsk: <None>
   5) Initial? NO                            10) Numeric? NO
 
-13-Feb-22 02:34 PM                                                      Page 4
+14-Feb-22 03:17 PM                                                      Page 4
                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                              EXAMPLE FULL DSC LIST
@@ -218,7 +218,7 @@ Field 25:    .DESC_BY_PK
          (MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES)
        where data comes from field .DESCRIPTION
 
-13-Feb-22 02:34 PM                                                      Page 5
+14-Feb-22 03:17 PM                                                      Page 5
                   MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                              EXAMPLE FULL DSC LIST

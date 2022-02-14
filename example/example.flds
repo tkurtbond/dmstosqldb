@@ -1,4 +1,4 @@
-$1$DIA5:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE.DSC;
+$1$DIA5:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE.DSC|84
 1|.KEY|1|5|0|non-updatable,numeric,initial entry,non-date,key,no duplicate keys,primary key|
 2|.TEXT|6|20|0|non-numeric,initial entry,non-date|
 3|.CODE|36|2|0|non-numeric,initial entry,non-date|

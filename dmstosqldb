@@ -155,10 +155,11 @@ def filename_to_tablename (filename):
 ### POISE DMS files, fields, and virtual files.
 ################################################################################
 class DMS_File:                 # Information about a Poise DMS file.
-    def __init__ (self, filename, fields):
+    def __init__ (self, filename, record_length, fields):
         # Note that this is the original VMS filename, in all it's possibly
         # baroque VMS file specification glory, except for node names.
         self.filename = filename
+        self.record_length = record_length
         self.fields_by_name = dict ()
         self.fields_by_number = dict ()
         for field in fields:
@@ -228,7 +229,8 @@ class Edge ():
 
 def read_fields_file (fields_file):
     with open (fields_file, 'r', encoding='ascii') as f:
-        filename = f.readline ().rstrip ().lower ()
+        [filename, record_length] = f.readline ().rstrip ().lower ().split ('|')
+        record_length = int (record_length)
         fields = []
         for line in f:
             line = line.rstrip()
@@ -267,7 +269,7 @@ def read_fields_file (fields_file):
             fields.append (field)
         # We want the original filename, since that may help us figure out
         # what the table name should be.
-        return DMS_File (filename, fields)
+        return DMS_File (filename, record_length, fields)
     
 if args.verbose > 0: print (f'===> Processing field definitions file: {args.fields_file}', flush=True)
 if args.verbose > 0: print (f'---> Verbosity: {args.verbose}')
@@ -294,6 +296,7 @@ indexes = []
 foreign_keys = {}
 i = 0
 for field in dms_file.fields_by_name.values(): #??? Do we need the .values()?
+    record_length = 0
     i = i + 1
     if field.is_virtual ():
         if not field.linkage:
@@ -510,11 +513,13 @@ if args.print_inserts: print (insert_stmt)
 if args.verbose > 0:
     print (f'---> Processing .DTA file: {args.data_file}', flush=True)
 with open (args.data_file, 'rb') as f:
-    f.readline()                # get rid of the header line
+    f.read (dms_file.record_length + 1)                # get rid of the header line; should have a '\n' because of zip?
     lineno = 1
     num_records = 0
     num_records_processed = 0
-    for data in f:
+    while True:
+        data = f.read (dms_file.record_length + 1)
+        if not data: break      # No more data to read.
         lineno = lineno + 1
         num_records += 1
         #data = data.rstrip ()
