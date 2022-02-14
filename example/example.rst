@@ -52,16 +52,17 @@ The Fields in EXAMPLE.DSC
 * ``.DESC_BY_PK`` is a virtual field, linking to the file
   :file:`CODES`, using the field ``.CODE`` in file :file:`EXAMPLES` to
   look up via the primary key in the file :file:`CODES` the data value
-  in the field ``.DESCRIPTION``.   This shows that the key field in
-  the foreign file may be specified as an empty string, which means
-  the primay key.
+  in the field ``.DESCRIPTION``.  This shows that the key field in the
+  foreign file (the **link_file_key**) may be specified as an empty
+  string, which means the primay key.
 * ``.VALUE_BY_K1`` is a virtual field, linking to the foreign file
   :file:`CODES`, using the field ``.CODE`` in the :file:`EXAMPLES` to
   look up via the key with Key Index 1 in the file :file:`CODES` the
   data value in the field ``.VALUE``.  This shows that the key field
-  in the foreign file may be specified as a key index; that is, as a
-  "K" followed by an integer that is index of the key desired.  (Key
-  indexes have no relation to field numbers, by the way.)
+  in the foreign file (the **link_file_key**) may be specified as a
+  key index; that is, as a "K" followed by an integer that is index of
+  the key desired.  (Key indexes have no relation to field numbers, by
+  the way.)
 
 The Data in EXAMPLE.DTA
 =======================
