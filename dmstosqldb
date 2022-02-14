@@ -35,8 +35,12 @@ args = parser.parse_args ()
 
 CAPITAL_D = ord ('D')
 digits_set = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'}
+def is_digit (c):
+    return c in digits_set
 
-# See https://www.sqlite.org/lang_keywords.html
+# See https://www.sqlite.org/lang_keywords.html.  Lowercase because
+# we'll be comparing them to table and column names, which will be in
+# lower case.
 sqlite_keywords = {'abort','action','add','after','all','alter','always','analyze','and','as','asc','attach','autoincrement','before','begin','between','by','cascade','case','cast','check','collate','column','commit','conflict','constraint','create','cross','current','current_date','current_time','current_timestamp','database','default','deferrable','deferred','delete','desc','detach','distinct','do','drop','each','else','end','escape','except','exclude','exclusive','exists','explain','fail','filter','first','following','for','foreign','from','full','generated','glob','group','groups','having','if','ignore','immediate','in','index','indexed','initially','inner','insert','instead','intersect','into','is','isnull','join','key','last','left','like','limit','match','materialized','natural','no','not','nothing','notnull','null','nulls','of','offset','on','or','order','others','outer','over','partition','plan','pragma','preceding','primary','query','raise','range','recursive','references','regexp','reindex','release','rename','replace','restrict','returning','right','rollback','row','rows','savepoint','select','set','table','temp','temporary','then','ties','to','transaction','trigger','unbounded','union','unique','update','using','vacuum','values','view','virtual','when','where','window','with','without'}
 
 def to_sql (name):
@@ -44,6 +48,17 @@ def to_sql (name):
         return name + '_'
     else:
         return name
+
+def execute (sql, values = None):
+    try:
+        if values:
+            cur.execute (sql, values)
+        else:
+            cur.execute (sql)
+    except sqlite3.OperationalError as ex:
+        print ('!!!> Error executing SQL statement: ')
+        print (sql)
+        raise ex
 
 # Convert a VMS filename into an SQL tablename, with entirely too many
 # options.
@@ -142,7 +157,7 @@ def filename_to_tablename (filename):
 class DMS_File:                 # Information about a Poise DMS file.
     def __init__ (self, filename, fields):
         # Note that this is the original VMS filename, in all it's possibly
-        # baroque VMS file specification glory.
+        # baroque VMS file specification glory, except for node names.
         self.filename = filename
         self.fields_by_name = dict ()
         self.fields_by_number = dict ()
@@ -156,11 +171,12 @@ class DMS_File:                 # Information about a Poise DMS file.
         return self.__str__ ()
 
 class DMS_Linkage:              # Information about linkages in virtual fields.
-    def __init__ (self, link_file_name, link_key, link_file_key, link_file_data):
+    def __init__ (self, link_file_name, link_key, link_file_key, link_file_data, linkage_source_exp):
         self.link_file_name = link_file_name
         self.link_key = link_key
         self.link_file_key = link_file_key
         self.link_file_data = link_file_data
+        self.linkage_source_exp = linkage_source_exp
     def __str__ (self):
         return f'DMS_Linkage(link_file_name="{self.link_file_name}",link_key="{self.link_key}",link_file_key="{self.link_file_key}",link_file_data="{self.link_file_data}")'
     def __repr__ (self):
@@ -168,13 +184,13 @@ class DMS_Linkage:              # Information about linkages in virtual fields.
 
 class DMS_Field:                # Information about a POISE DMS field.
     def __init__ (self, number, name, location, length, scale, flags, linkage):
-        self.number = number     # Field number
-        self.name = name         # Field name (could be the empty string)
-        self.location = location # Starting location in the record, counting from 1.
-        self.length = length     # Length of field.
-        self.scale = scale       # How many decimal points does it have if it is a number.
-        self.flags = set (flags) # Other information about the field.
-        self.linkage = linkage   # Information about linkage in a virtual field.
+        self.number = number           # Field number
+        self.name = name               # Field name (could be the empty string, if it is an unnamed field.)
+        self.location = location       # Starting location in the record, counting from 1.
+        self.length = length           # Length of field.
+        self.scale = scale             # How many decimal points does it have if it is a number.
+        self.flags = set (flags)       # Other information about the field.
+        self.linkage = linkage         # Information about linkage in a virtual field.
     def __str__ (self):
         return f'DMS_Field(number={self.number},name="{self.name}",location={self.location},length={self.length},scale={self.scale},flags={self.flags},linkage={self.linkage})'
     def __repr__ (self):
@@ -282,13 +298,75 @@ for field in dms_file.fields_by_name.values(): #??? Do we need the .values()?
     if field.is_virtual ():
         if not field.linkage:
             # It shouldn't be possible to have a virtual field without accompanying linkage.
-            print ('@@@> Internal error: linkage missing for virtual field!')
+            print (f'@@@> Internal error: linkage missing for virtual field {field.name} (field #{field.number}); abandoning virtual field processing')
             continue
-        if args.verbose > 3: print (f'---> Adding foreign key constraints for virtual field {field.name} (field #{field.number})')
+        if field.linkage.link_file_name == '':
+            # There was an error in the source .DSC files, and the link_file_name was not specified.
+            print (f'???> missing link_file_name for virtual field {field.name} (field #{field.number}); abandoning virtual field processing')
+            continue
+
         foreign_tablename = filename_to_tablename (field.linkage.link_file_name).lower ()
-        link_key = to_sql (field.linkage.link_key[1:].lower ()) # get rid of . in field name.
-        link_file_key = to_sql (field.linkage.link_file_key[1:].lower ())
-        link_file_data = to_sql (field.linkage.link_file_data[1:].lower ())
+        # Ok, this is more complicated than I thought.  Looking at DMS-Plus® System Reference Manual
+        # Volume 2 (hereafter REFV2), pp. 8.17, DMS:DESCRIBE ADD /VIRTUAL has the following prompts:
+        #
+        # 1.  "Field in current file to key on".
+        #     This is called the **link_key** in the "Support Procedure Library Reference Manual" (hearafter SPLREF), Appendix A, 
+        #     "Description Files".  It can be a field identifier.  Though not mentioned **at all** in the SPLREF, it can *also* be 
+        #     an *expression* containing "+"s and or "&"s combining field identifiers and/or constants!  (See REFV2, the section 
+        #     "Alternate response to prompt" on p. 8-18., and the definition of DREC in [DMS.SOURCE]DSC_DEFS.BAS.
+        # 2.  "Foreign field identifier".
+        #     This is called the **link_file_data** in SPLREF, Appendix A, "Description Files".  
+        #     The field identifier in the foreign data file that contains the data you want to use for the virtual field in question.
+        # 3.  "Look-up key identifier".
+        #     This is called the **link_file_key** in SPLREF, Appendix A, "Description Files". 
+        #     It indicates which key field of the foreign data file to use to look up the data.  By default, it is the primary key.
+        #     (And should be blank in that case.) It can also be specified as a field identifier or as "K<num>" where "<num>" is a key 
+        #     index number.  (K0 represents the primary key.)
+        if field.linkage.linkage_source_exp != '' : # Oh, bloody hell it has a LINKAGE SOURCE EXPRESSION!
+            print (f'???> virtual field {field.name} (field #{field.number}) has an LINK SOURCE EXPRESSION!  Abandoning virtual field processing.')
+            continue
+
+        link_key = field.linkage.link_key
+        if (len (link_key) >= 1) and (link_key[0] == '.'): # get rid of . in field name.
+            link_key = link_key[1:]
+        elif is_digit (link_key[0]): # Must be a field number.  Better hope it is from an unnamed field.
+            print (f'???> found a link key specified as a field number; hoping it was from an unnamed field.')
+            link_key = 'field_' + link_key
+        else:
+            print (f'???> do not understand link key {link_key} for virtual field {field.name} (field #{field.number}); abandoning virtual field processing')
+            continue
+        link_key = to_sql (link_key)
+        link_key = link_key.lower ()
+
+        link_file_key = field.linkage.link_file_key
+        if link_file_key == '':      # Missing link_file_key, which means it was supposed to default to the primary key.
+            print (f'???> missing link_file_key for virtual field {field.name} (field #{field.number}); DMSFIELDS should have resolved this; abandoning virtual field processing')
+            continue
+        elif is_digit (link_file_key[0]):
+            print (f'???> link_file_key {link_file_key} for virtual field {field.name} (field #{field.number}) specified as a field number; hope it is from an unnamed field.')
+            link_file_key = 'field_' + link_file_key
+        elif (len (link_file_key) >= 2) and (link_file_key[0] == 'K') and (is_digit (link_file_key[1])):
+            print (f'???> link_file_key specified as key identifier {link_file_key} for virtual field {field.name} (field #{field.number}); this should have been caught by DMSFIELDS; abandoning virtual field processing')
+            continue
+        elif link_file_key[0] == '.': # get rid of the dot.
+            link_file_key = link_file_key[1:]
+        link_file_key = link_file_key.lower ()
+        link_file_key = to_sql (link_file_key)
+                                
+        link_file_data = field.linkage.link_file_data
+        if is_digit (link_file_data[0]): # It is a field number.  Better hope it is from an unnamed field.
+            print (f'???> found a link_file_data specified as a field number for virtual field {field.name} (field #{field.number}).  Better hope it is from an unnamed field.')
+            link_file_data = 'field_' + link_file_data
+        elif link_file_data[0] == '.': # Get rid of the dot at the front of the name.
+            link_file_data = link_file_data[1:]
+        else:
+            print (f'???> do not understand link_file_data for virtual field {field.name} (field #{field.number}).  Abandoning virtual fifeld processing.')
+            continue
+        link_file_data = link_file_data.lower ()
+        link_file_data = to_sql (link_file_data)
+
+        if args.verbose > 3: print (f'---> Adding foreign key constraints for virtual field {field.name} (field #{field.number})')
+            
         # fk_ChildTable_ChildColumn_ParentTable_ParentColumn
         constraint_name = 'fk_' + tablename + '_' + link_key + '_' + foreign_tablename + '_' + link_file_key
         constraint = f'''CONSTRAINT {constraint_name}\n  FOREIGN KEY ({link_key}) REFERENCES {foreign_tablename} ({link_file_key})'''
@@ -393,10 +471,10 @@ except sqlite3.OperationalError as ex:
 cur = con.cursor ()
 
 # In SQLite3 dropping a table drops any indexes on it.
-if args.drop_table: cur.execute (f'DROP TABLE IF EXISTS {tablename}\n')
-cur.execute (create)
+if args.drop_table: execute (f'DROP TABLE IF EXISTS {tablename}\n')
+execute (create)
 for idx in indexes:
-    cur.execute (idx)
+    execute (idx)
 
 # Create the INSERT statement to be used.
 insert_head = f'INSERT INTO {tablename} ('
@@ -478,7 +556,7 @@ with open (args.data_file, 'rb') as f:
                 if field1_name in values:
                     field1_info = f', field #1 is {field1_name} value "{values[field1_name]}"'
                 print (f'???> Invalid data {orig_d} for field {field.name} in file {dms_file.filename} on line {lineno}, record {num_records}{field1_info}')
-                print ('     ', ex)
+                print ( '???- ', ex)
                 # So, we'll just drop any non-ASCII characters.
                 d_len = len (d)
                 d = bytes ([c for c in d if c <= 127])
@@ -487,9 +565,9 @@ with open (args.data_file, 'rb') as f:
                 if num_invalid == 1: plural = ''
                 else: plural = 's'
                 v = d.decode('ascii').strip ()
-                print (f'    Dropped {num_invalid} invalid character{plural}.')
-                print (f'    Converted data: {v}')
-            if args.debug > 0: print (f'v: {v}')
+                print (f'???- Dropped {num_invalid} invalid character{plural}.')
+                print (f'???- Converted data: {v}')
+            if args.debug > 1: print (f'v: {v}')
             # POISE stores dates as numeric, which means that they need
             # zero padded, if they are MDY.  If not, the year is first
             # so won't need to be zero padded.
@@ -536,17 +614,17 @@ with open (args.data_file, 'rb') as f:
                         if field1_name in values:
                             field1_info = f', field #1 is {field1_name} value "{values[field1_name]}"'
                         print (f'???> Invalid value "{v}" (data was {orig_d}) for numeric field {field.name} in file {dms_file.filename} on line {lineno}, record {num_records}{field1_info} (table name {tablename})')
-                        print ('     ', ex)
+                        print ( '???- ', ex)
             values[field.name] = v
         try:
-            cur.execute (insert_stmt, values)
+            execute (insert_stmt, values)
         except sqlite3.IntegrityError as ex:
             msg = str (ex)
             key_field = msg.split ()[3].split ('.')[1]
             key_data = values[key_field]
             print (f'???> IntegrityError on data from line {lineno}, record {num_records} dms file {dms_file.filename}, field name {key_field}, key field data "{key_data}", field #1 is {dms_file.fields_by_number[1].name} value "{values[dms_file.fields_by_number[1].name]}"')
-            print (f'     values: {values}')
-            print ('    ', ex)
+            print (f'???- values: {values}')
+            print ( '???- ', ex)
             
 
     
