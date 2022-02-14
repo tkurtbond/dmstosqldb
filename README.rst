@@ -92,11 +92,11 @@ files that virtual fields link to.  It can be blank if the field is
 not a virtual field, or if information about the linkage files is not
 available.  Its subsections are separated by commas.
 
-* ``link_file_name`` - The complete MS file specification for the
+* ``link_file_name`` — The complete MS file specification for the
   foreign file which is linked.
-* ``link_key`` - The field in the main file that is used to look up
+* ``link_key`` — The field in the main file that is used to look up
   the record in the foreign file.
-* ``link_file_key`` - The key in the foreign file used to look up the
+* ``link_file_key`` — The key in the foreign file used to look up the
   record.
   - **Note 1:** This can be a field number, since fields do not have
     to have a field name.
@@ -131,6 +131,28 @@ already) or updates the SQLite3_ database :file:`example/example.db`.
 
 Execute ``./test_process_dtas`` to use :cmd:`process_dtas` to run
 :cmd:`dmstosqldb` on the example data.
+
+dmstosqldb Limitations
+======================
+
+When processing virtual fields, :cmd:`dmstosqldb` depends on having
+field names for the fields involved in linking to the foreign file.
+If any of the three (the **link_key**, the field in the main file to
+use for the value to look up in the foreign file, the
+**link_file_key**, the field in the foreign file to use for the key
+lookup, and the **link_file_data**, the field in the foreign file to
+get the data from) are not available or specified as field numbers,
+then the foreign key constraints (and the diagrams of the virtual
+field connections) can't be produced.  If the fields are actually unnamed
+fields then it should be ok, because those get turned into column
+names like ``field_10``, but if the field actually has a name then that
+is used for the column name when the table is created, so the
+``field_<n>`` that the virtual field processing uses when a field number
+is specified will not match up with a column name.
+
+It is possible to use a limited expression for the link_key when
+defining virtual fields.  There is no way to produce a foreign key
+constraint for that!
 
 SQLite3 (and potentially other database) Considerations.
 ========================================================
