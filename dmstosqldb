@@ -513,7 +513,16 @@ if args.print_inserts: print (insert_stmt)
 if args.verbose > 0:
     print (f'---> Processing .DTA file: {args.data_file}', flush=True)
 with open (args.data_file, 'rb') as f:
-    f.read (dms_file.record_length + 1)                # get rid of the header line; should have a '\n' because of zip?
+    # Don't be seduced by the fact that POISE .DTA files look like text
+    # files, and have “Record attributes: Carriage return carriage
+    # control” on VMS.  Zip puts a newline at the end of the record
+    # when you extract them on Unix, so they act like text files.
+    # However, they really aren’t, and if a byte in the first header
+    # record looks like a newline, it gets split across two lines if
+    # you use .readline().  So only use .read(record_length + 1) to
+    # read a .DTA file.  (The newline is there, so the record is 1 byte
+    # longer on Unix than it was on VMS.
+    f.read (dms_file.record_length + 1)                # get rid of the header line
     lineno = 1
     num_records = 0
     num_records_processed = 0
