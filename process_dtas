@@ -31,11 +31,13 @@ echo db_name: $db_name
 echo base_directory: $base_directory
 
 shift 3
-
+((i = 0))
 # add "| head -3 " after the find for debugging.
 find $base_directory -iname \*.dta -print | sed 's#^\./##' |
     while read dta_filename
     do
+        ((i++))
+        echo "Working on file $i, $dta_filename"
         flds_filename=$(dirname $dta_filename)/$(basename $dta_filename .dta).flds
         [[ -e $flds_filename ]] || {
             echo '***> ' $dta_filename has no matching $flds_filename, skipping
