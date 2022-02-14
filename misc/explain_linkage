@@ -6,15 +6,23 @@ def is_fldnum (field):
     if field[0] == '.': return False
     else: return True
 
+digits = set (['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'])
+def is_key_index (field):
+    return (len (field) >= 2) and (field[0] == 'K') and (field[1] in digits)
+
 files = {}
+i = 0
 for line in sys.stdin:
+    i = i + 1
     line = line.rstrip ()
+    # print ('Line #', i, ': ', line)
     [filename, fldnum, fldname, location, length, scale, flags, linkage] = line.split ('|')
     [link_file_name, link_key, link_file_key, link_file_data] = linkage.split (',')
     if not filename in files:
         files[filename] = []
     files[filename].append ([link_file_name, link_key, link_file_key, link_file_data])
 
+# print ('len (files): ', len (files))
 filemsgs = {}
 for filename in files:
     used_numbers = []
@@ -22,17 +30,20 @@ for filename in files:
         [link_file_name, link_key, link_file_key, link_file_data] = linkage
         link_key_is_num = is_fldnum (link_key)
         link_file_key_is_num = is_fldnum (link_file_key)
+        link_file_key_is_key_index = is_key_index (link_file_key)
         link_file_data_is_num = is_fldnum (link_file_data)
-        if link_key_is_num or link_file_key_is_num or link_file_data_is_num:
+        if link_key_is_num or link_file_key_is_num or link_file_key_is_key_index or link_file_data_is_num:
             msg = '``' + link_key + '``' + (' (a field #) ' if is_fldnum (link_key) else '') + ' is used to lookup via ' + \
                 '``' + link_file_key + '``' + (' (a field #) ' if is_fldnum (link_file_key) else '') + \
+                (' (a key index) ' if is_key_index (link_file_key) else '') + \
                 ' the field ' + '``' + link_file_data + '``' + (' (a field #) ' if is_fldnum (link_file_data) else '') + ' in file ' \
                 ':file:`' + link_file_name + '`'
             used_numbers.append (msg)
+    # print ('len (used_numbers): ', len (used_numbers))
     if len (used_numbers) > 0:
         if not filename in filemsgs:
-            filemsgs[filename] = []
-        filemsgs[filename].append (msg)
+            filemsgs[filename] = used_numbers
+        filemsgs[filename].extend (used_numbers)
             
 print ('.. role:: file')
 for filename in filemsgs:

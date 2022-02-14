@@ -4,5 +4,5 @@
 dir=$(dirname $0)
 find /Volumes/MHSTWork/data/specific \
      -type f -name \*.flds -exec grep -H -e virtual \{\} + | # find virtual fields, prefixing their field definitions with the .dta name.
-    sed -E 's#^([^:]+):(.+)$#\1|\2#' | grep -E ',[0-9]+' |   # Change the ":" ending the filename to a "|" and find linkage info with field numbers.
+    sed -E 's#^([^:]+):(.+)$#\1|\2#' | grep -E ',K?[0-9]+' |   # Change the ":" ending the filename to a "|" and find linkage info with field numbers.
     $dir/explain_linkage
