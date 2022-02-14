@@ -75,3 +75,37 @@ The Data in EXAMPLE.DTA
 * Record 5
   - Has a negative number in ``.SCALED_NUM``.  Notice that in the .DTA
     file the minus sign is separated from the number by blanks.
+
+
+An Example Query
+================
+
+After running
+
+.. code:: bash
+
+    ./test_process_dtas
+
+you should be able to execute
+
+.. code:: bash
+
+    sqlite3 example/example.db
+
+and then issue the following SQL select statement.
+
+.. code:: sql
+
+    select example.key_, example.text, codes.description as code_desc,
+           codes.item, codes2.description as desc_by_pk, codes2.value as value_by_k1
+    from example join codes on (example.code = codes.code) 
+    join codes as codes2 on (example.code = codes2.vcode);
+
+and get something like this:
+
+.. code::
+
+    1|Record 1|Description 1|Item 1|Description 4|Value 1
+    2|Record 2|Description 2|Item 2|Description 3|Value 2
+    3|Record 3|Description 3|Item 3|Description 2|Value 3
+    5|Record 5|Description 3|Item 3|Description 2|Value 3   
