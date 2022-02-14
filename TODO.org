@@ -35,5 +35,15 @@
   Looks like macOS and Linux default to en_US.UTF-8.
 * TODO Move the SIS directory to its on repo?
 * TODO Make a version that uses postgresql or mysql.
-* TODO Change '???>' continuation lines to have '???-' at the beginning?
+* DONE Change '???>' continuation lines to have '???-' at the beginning?
   "-" is the DCL continuation symbol.
+
+  Can't do it for tracebacks...
+* DONE INJ$DATA:[MINES.INJ]INJ2017.DSC /Volumes/MHSTWork/data/specific/dua2/mines/inj/inj2017.flds
+  Field 4 should be .WVPERMIT, but showed up as .N.
+
+  Fixed.  POISE leaves garbage in the field groups after the end of
+  the valid fields.  Don't assign a field name if the field already
+  has a field name.
+* TODO DESCRIBE a file that uses a linkage source expression. 
+* DONE Make process_dtas count the files and annouce the number of the one it is working on.
