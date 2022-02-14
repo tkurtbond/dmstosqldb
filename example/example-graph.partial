@@ -1,6 +1,6 @@
 source|example|code|ocode
-source|codes|code|vcode
+source|codes|vcode|code
 source|ocodes|ocode
-edge|example|code|codes|code|item|description
+edge|example|code|codes|code|description|item
 edge|example|ocode|ocodes|ocode|description
-edge|example|code|codes|vcode|description|value
+edge|example|code|codes|vcode|value|description

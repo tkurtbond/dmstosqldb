@@ -2,7 +2,7 @@ digraph g {
   graph [rankdir="LR";ranksep="6"];
   node [fontsize="10";shape="plaintext"]
   edge [fontsize="10"]
-  "example":"code" -> "codes":"code" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD>item</TD></TR><TR><TD>description</TD></TR></TABLE>>]
+  "example":"code" -> "codes":"code" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD>description</TD></TR><TR><TD>item</TD></TR></TABLE>>]
   "example":"ocode" -> "ocodes":"ocode" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD>description</TD></TR></TABLE>>]
   "example":"code" -> "codes":"vcode" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD>description</TD></TR><TR><TD>value</TD></TR></TABLE>>]
   "example" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="lightskyblue">example</TD></TR><TR><TD PORT="code">code</TD></TR><TR><TD PORT="ocode">ocode</TD></TR></TABLE>>]

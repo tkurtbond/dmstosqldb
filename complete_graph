@@ -30,14 +30,17 @@ import sys
 
 def generate_edge_label (link_file_datas):
     label = '<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0">'
+    link_file_datas.sort ()
     for link_file_data in link_file_datas:
-        # This don't need ports.
+        # This doesn't need ports.
         label += f'<TR><TD>{link_file_data}</TD></TR>'
     label += '</TABLE>'
     return label
 
 def generate_table_label (table, keys):
     label = f'<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="lightskyblue">{table}</TD></TR>'
+    keys = list(keys)
+    keys.sort ()
     for key in keys:
         # These all need ports.  Either they are a link_key in a source table, or they are link_file_key in a foreign table.  And a
         # foreign table can show up later as a source table!
