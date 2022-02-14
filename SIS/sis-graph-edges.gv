@@ -1,5 +1,5 @@
 digraph g {
-  graph [rankdir="LR";ranksep="6"];
+  graph [rankdir="LR";ranksep="12"];
   node [fontsize="10";shape="plaintext"]
   edge [fontsize="10"]
   "ton_ctr2001":"wvpermit" -> "sur_contractors":"dba" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD>co_id</TD></TR><TR><TD>company</TD></TR><TR><TD>pos1_company</TD></TR><TR><TD>region</TD></TR><TR><TD>ton_email</TD></TR></TABLE>>]

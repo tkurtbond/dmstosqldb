@@ -29,7 +29,7 @@ SIS/sis-graph.gv: SIS/SIS-graph.partial complete_graph
 SIS/sis-graph.gv: CGOPTS+=--no-edge-labels
 
 SIS/sis-graph-edges.gv : SIS/sis-graph.partial
-	./complete_graph <$< >$@
+	./complete_graph --rank-separation=12 <$< >$@
 
 SIS/sis-schema.sql: /Volumes/MHSTWork/work/specific/sis.db
 	sqlite3 $< >$@ .schema

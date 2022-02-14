@@ -51,6 +51,7 @@ def generate_table_label (table, keys):
 
 parser = argparse.ArgumentParser (description='Read a partial graph and generate a complete GraphViz graph from it.')
 parser.add_argument ('--no-edge-labels', '-E', dest='no_edge_labels', action='store_true', help='Do not add edge labels (which are lists of link_file_data columns and can get very long).')
+parser.add_argument ('--rank-separation', '-r', dest='ranksep', type=int, default=6, help='Set rank seperation for the GraphViz output.')
 
 args = parser.parse_args ()
 
@@ -58,7 +59,7 @@ newline = '\n'
 out = sys.stdout.write
 
 out ('digraph g {\n')
-out (f'  graph [rankdir="LR";ranksep="6"];{newline}  node [fontsize="10";shape="plaintext"]{newline}  edge [fontsize="10"]{newline}')
+out (f'  graph [rankdir="LR";ranksep="{args.ranksep}"];{newline}  node [fontsize="10";shape="plaintext"]{newline}  edge [fontsize="10"]{newline}')
 
 tables = {}
 lineno = 0
