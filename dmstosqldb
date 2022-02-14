@@ -370,10 +370,14 @@ for field in dms_file.fields_by_name.values(): #??? Do we need the .values()?
         # fk_ChildTable_ChildColumn_ParentTable_ParentColumn
         constraint_name = 'fk_' + tablename + '_' + link_key + '_' + foreign_tablename + '_' + link_file_key
         constraint = f'''CONSTRAINT {constraint_name}\n  FOREIGN KEY ({link_key}) REFERENCES {foreign_tablename} ({link_file_key})'''
-        if constraint_name in foreign_keys:
-            foreign_keys[constraint_name].destinations.append (link_file_data + ' as ' + field.name)
+        if link_file_data == field.name: # They have the same name, don't use as.
+            field_message = link_file_data
         else:
-            foreign_keys[constraint_name] = Foreign_Key (constraint, link_file_data + ' as ' + field.name)
+            field_message = link_file_data + ' as ' + field.name
+        if constraint_name in foreign_keys:
+            foreign_keys[constraint_name].destinations.append (field_message)
+        else:
+            foreign_keys[constraint_name] = Foreign_Key (constraint, field_message)
         if args.partial_graph:
             if args.verbose > 3: print (f'---> writing edge information linkage for field {field.name} (field #{field.number})')
             # Generate partial graph information.
