@@ -47,3 +47,4 @@
   has a field name.
 * TODO DESCRIBE a file that uses a linkage source expression. 
 * DONE Make process_dtas count the files and annouce the number of the one it is working on.
+* TODO Sort edge label and source labels before writing them to .partial file.
