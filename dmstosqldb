@@ -563,8 +563,8 @@ with open (args.data_file, 'rb') as f:
             d = orig_d
             v = ''
             try:
-                # Strip leading and trailing whitespace off fields.
-                v = d.decode('ascii').strip ()
+                # Do NOT strip leading and trailing whitespace off fields.
+                v = d.decode('ascii')
             except UnicodeDecodeError as ex:
                 # Everything from the VAX should be ASCII, so if it can't be
                 # converted to a string using the ascii encoding there is
@@ -582,7 +582,7 @@ with open (args.data_file, 'rb') as f:
                 num_invalid = d_len - new_d_len
                 if num_invalid == 1: plural = ''
                 else: plural = 's'
-                v = d.decode('ascii').strip ()
+                v = d.decode('ascii')
                 print (f'???- Dropped {num_invalid} invalid character{plural}.')
                 print (f'???- Converted data: {v}')
             if args.debug > 1: print (f'v: {v}')
@@ -600,24 +600,29 @@ with open (args.data_file, 'rb') as f:
             # dates.  You'll have to look at the POISE description listings
             # to figure that out from the description of the field.
             if field.is_numeric () and not (field.is_mdy () or field.is_ymd ()):
+                # Only change v if the conversion to a number succeeds.  If it does not, we want to put the original value in to the field,
+                # because SQLite3 has dynammic typing: types are associated with values, and the type declared for a column is only an
+                # affinity.  See: https://www.sqlite.org/datatype3.html
+                n_string = v.strip ()
                 # Numeric fields without data just have blanks (because these
                 # are fixed width fields, so they have to have something),
                 # By the time we get here blanks have been discarded.
-                if v == '': v = None
+                if n_string == '':
+                    v = None
                 else:
                     try:
                         # The number "-12.23" in an 8 character numeric field
                         # is stored as "-   12.23".  So, if the first character
                         # of the value is "-", drop it, trim the spaces, and
                         # use that.  Remember to multiply by -1!
-                        if v[0] == '-':
-                            v_is_neg = True
-                            v = v[1:].strip ()
+                        if n_string[0] == '-':
+                            n_is_neg = True
+                            n_string = n_string[1:].strip ()
                         else:
-                            v_is_neg = False
-                        v = int (v)
-                        if v_is_neg:
-                            v = v * -1 
+                            n_is_neg = False
+                        n = int (n_string)
+                        if n_is_neg:
+                            n = n * -1 
                         # Only adjust for decimal point if the actual data was
                         # an integer.  
 
@@ -625,7 +630,9 @@ with open (args.data_file, 'rb') as f:
                         # the scale is negative, we need to multiply it the
                         # scale factor.
                         if field.scale < 0:
-                            v = v * 10 ** field.scale
+                            n = n * 10 ** field.scale
+                        # If we have gotten to here, we can save the number as the value.
+                        v = n
                     except ValueError as ex:
                         field1_name = dms_file.fields_by_number[1].name
                         field1_info = ''
@@ -634,6 +641,7 @@ with open (args.data_file, 'rb') as f:
                         print (f'???> Invalid value "{v}" (data was {orig_d}) for numeric field {field.name} in file {dms_file.filename} on line {lineno}, record {num_records}{field1_info} (table name {tablename})')
                         print ( '???- ', ex)
             values[field.name] = v
+        if args.debug > 1: print ('values: ', values)
         try:
             execute (insert_stmt, values)
         except sqlite3.IntegrityError as ex:
