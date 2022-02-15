@@ -48,3 +48,8 @@ that overlay the latitude and longitude fields, and the people doing
 data entry don't bother to zero pad the data on the left.
 
 
+deep:codetr.dta has non-numeric data in field numeric_no because for
+some codes (those for the inspector numbers), that field actually has
+only numeric data.
+
+LONGITUDE and LATITUDE.

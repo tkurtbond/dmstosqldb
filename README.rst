@@ -132,8 +132,12 @@ already) or updates the SQLite3_ database :file:`example/example.db`.
 Execute ``./test_process_dtas`` to use :cmd:`process_dtas` to run
 :cmd:`dmstosqldb` on the example data.
 
-dmstosqldb Limitations
-======================
+Limitations
+===========
+
+Because it is impossible to know which will be needed, overlay fields,
+the fields they overlay, or both, :cmd:`dmstosqldb` creates them all.
+This does tend to expand the amount of data stored.
 
 When processing virtual fields, :cmd:`dmstosqldb` depends on having
 field names for the fields involved in linking to the foreign file.
