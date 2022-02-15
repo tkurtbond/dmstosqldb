@@ -1,0 +1,7 @@
+#! /usr/bin/env bash
+#!> just_dt2005 - Run dmstosqldb on dt2005.dta for debugging
+../dmstosqldb --use-directories --drop-directories=1 --verbose --debug --debug\
+              /Volumes/MHSTWork/work/specific/dt2005.db \
+              /Volumes/MHSTWork/data/specific/dia0/mines/ton/dt2005.flds \
+              /Volumes/MHSTWork/data/specific/dia0/mines/ton/dt2005.dta \
+              "$@" 2>&1 | tee /Volumes/MHSTWork/work/specific/dt2005.log
