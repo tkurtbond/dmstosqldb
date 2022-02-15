@@ -32,6 +32,7 @@ CREATE TABLE example (
 , altprefix TEXT
 , altsuffix TEXT
 , ocode TEXT
+, not_num TEXT
 , CONSTRAINT fk_example_code_codes_code
   FOREIGN KEY (code) REFERENCES codes (code) /* for description as code_desc, item */
 , CONSTRAINT fk_example_ocode_ocodes_ocode

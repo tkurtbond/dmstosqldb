@@ -64,6 +64,8 @@ The Fields in EXAMPLE.DSC
   key index; that is, as a "K" followed by an integer that is index of
   the key desired.  (Key indexes have no relation to field numbers, by
   the way.)
+* ``.NOT_NUM`` is an overlay on ``.UNSCALED_NUM`` to make it easy to
+  put a non-numeric value into ``.UNSCALED_NUM``.
 
 The Data in EXAMPLE.DTA
 =======================
@@ -72,8 +74,13 @@ The Data in EXAMPLE.DTA
   - Has a zero in ``.SCALED_NUM``.
   - Has a negative number in ``UNSCALED_NUM``.  Notice that in the
     .DTA file the minus sign is separated from the number by blanks.
+* Record 3
+  - Has the letters “``N a N``” in ``.UNSCALED_NUM``, as an example that
+    numeric fields can non-numeric data in them.  This sometimes
+    happens as a mistake when entering data in overlays.
 * Record 4 is deleted.
 * Record 5
+  - Has leading spaces in the value for ``.TEXT``.
   - Has a negative number in ``.SCALED_NUM``.  Notice that in the .DTA
     file the minus sign is separated from the number by blanks.
 
