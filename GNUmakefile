@@ -12,9 +12,14 @@ from_sis: SIS/sis-check-linkage.html SIS/sis-check-filenames.html \
 		--lua-filter=pandoc/general.lua \
 		-o $@ $<
 
-example-graph.partial: dmstosqldb example/example.dta example/example.flds \
+# Produce a database and partial graph with data from all the example .DTA files.
+example.db example-graph.partial: dmstosqldb example/example.dta example/example.flds \
 		example/codes.dta example/codes.flds example/ocodes.dta example/ocodes.flds
 	./test_process_dtas
+
+# Produce a database with data from just example.dta.
+test_dmstosqldb.db: dmstosqldb example/example.dta example/example.flds
+	./test_dmstosqldb
 
 SIS/sis-check-linkage.html:
 	misc/check_linkage | pandoc -r rst -w html --lua-filter=general.lua -o $@
@@ -52,6 +57,7 @@ clean:
 	-rm -v README.{pdf,html} example.{pdf,html} SIS/SIS.{pdf,html}
 	-rm -v example-graph.{partial,gv,pdf}
 	-rm -v SIS/sis-graph.{partial,gv,pdf}
+	-rm -v *.db
 
 zipit:
 	cd .. && { ZF="dmstosqldb-`date '+%Y-%m-%d'`.zip"; rm $$ZF; zip -r $$ZF dmstosqldb/ -x .\* \*/.~/\* \*/.git\* \*/.git/\*; }
