@@ -3,4 +3,4 @@
 # This assumes the name in example.flds is 
 # MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE.DSC
 ./dmstosqldb --drop=4 --verbose --verbose --print-create --print-insert --debug \
-             example.db example/example.flds example/example.dta "$@"
+             test_dmstosqldb.db example/example.flds example/example.dta "$@"
