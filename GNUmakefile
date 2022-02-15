@@ -1,5 +1,5 @@
-all:	README.pdf README.html example/example.pdf example/example.html \
-	example/example-graph.partial example/example-graph.gv example/example-graph.pdf \
+all:	README.pdf README.html example.pdf example.html \
+	example-schema.sql example-graph.partial example-graph.gv example-graph.pdf \
 	SIS/SIS.pdf SIS/SIS.html
 
 from_sis: SIS/sis-check-linkage.html SIS/sis-check-filenames.html \
@@ -12,7 +12,7 @@ from_sis: SIS/sis-check-linkage.html SIS/sis-check-filenames.html \
 		--lua-filter=pandoc/general.lua \
 		-o $@ $<
 
-example/example-graph.partial: dmstosqldb example/example.dta example/example.flds \
+example-graph.partial: dmstosqldb example/example.dta example/example.flds \
 		example/codes.dta example/codes.flds example/ocodes.dta example/ocodes.flds
 	./test_process_dtas
 
@@ -34,10 +34,13 @@ SIS/sis-graph-edges.gv : SIS/sis-graph.partial
 SIS/sis-schema.sql: /Volumes/MHSTWork/work/specific/sis.db
 	sqlite3 $< >$@ .schema
 
-example/example-graph.gv: complete_graph example/example-graph.partial 
+example-graph.gv: complete_graph example-graph.partial 
 
 %.gv : %.partial
 	./complete_graph $(CGOPTS) <$< >$@
+
+example-schema.sql: example.db
+	sqlite3 $< .schema >$@
 
 %.pdf : %.gv
 	dot -Tpdf -o $@ $<
@@ -46,8 +49,8 @@ example/example-graph.gv: complete_graph example/example-graph.partial
 	pandoc -r rst -w html --lua-filter=pandoc/general.lua -o $@ $<
 
 clean:
-	-rm -v README.{pdf,html} example/example.{pdf,html} SIS/SIS.{pdf,html}
-	-rm -v example/example-graph.{partial,gv,pdf}
+	-rm -v README.{pdf,html} example.{pdf,html} SIS/SIS.{pdf,html}
+	-rm -v example-graph.{partial,gv,pdf}
 	-rm -v SIS/sis-graph.{partial,gv,pdf}
 
 zipit:

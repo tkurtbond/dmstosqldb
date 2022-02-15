@@ -13,7 +13,7 @@ The Fields in EXAMPLE.DSC
   to look up via the key field ``.CODE`` in ``CODES`` the data value
   in the field ``.DESCRIPTION``.
 * ``.DATE_MDY`` and ``.DATE_YMD`` are 8 digit numeric fields that hold
-  dates.  There are ``_MON``, ``_DAY``, ``_YR`` overlay fields for
+  dates.  There are ``*_MON``, ``*_DAY``, ``*_YR`` overlay fields for
   each of them that provide access to the parts of the date.
 * ``.SCALED_NUM`` is a number that has two decimal places.
 * ``.OUT_OF_ORDER`` is a field that is in the middle of the fields,
@@ -23,8 +23,9 @@ The Fields in EXAMPLE.DSC
 * Field number 15 is a field without a name.
 * Field 16 is an unused field.  It can't be used for anything.  Unused
   fields show up when a field is deleted in the middle of other
-  fields.
-* ``.UNSCALED_NUM`` is a numeric field that has not decimal places.
+  fields.  Because existing applications may have specified the
+  field number, fields *cannot be renumbered*.
+* ``.UNSCALED_NUM`` is a numeric field that has no decimal places.
 * ``.WHOLE_REC`` is a field that overlays the whole record.  This is
   often used for transferring the whole record from one file to
   another file with the exact same field layout.  :cmd:`dmstosqldb`
