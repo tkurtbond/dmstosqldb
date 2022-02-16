@@ -1,6 +1,11 @@
 #! /usr/bin/env bash
-log_file=/Volumes/MHSTWork/work/specific/process_sis_dtas_2022-02-14_5.log
-[[ -n $1 ]] && log_file="$1"
+if [[ -n $1 ]]
+then
+    log_file="$1"
+else
+    log_dir=/Volumes/MHSTWork/work/specific
+    log_file=$(ls $log_dir/process_sis_dtas_*.log | sort -r | head -1)
+fi
 
 grep -a non-deleted $log_file |
     awk '{ total += $3; } END { printf "Total non-deleted records: %d\n", total; }'
