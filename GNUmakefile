@@ -4,7 +4,7 @@ all:	README.pdf README.html example.pdf example.html \
 
 from_sis: SIS/sis-check-linkage.html SIS/sis-check-filenames.html \
 	SIS/sis-graph.partial SIS/sis-graph.gv SIS/sis-graph.pdf \
-	SIS/sis-schema.sql SIS/sis-graph-edges.pdf
+	SIS/sis-schema.sql SIS/sis-graph-edges.pdf SIS/sis-graph-fdp.pdf
 
 %.pdf : %.rst
 	pandoc -r rst -w ms --template=pandoc/tkb -V verywidemargins \
@@ -49,6 +49,9 @@ example-schema.sql: example.db
 
 %.pdf : %.gv
 	dot -Tpdf -o $@ $<
+
+%-fdp.pdf : %.gv
+	dot -Kfdp -Tpdf -o $@ $<
 
 %.html : %.rst
 	pandoc -r rst -w html --lua-filter=pandoc/general.lua -o $@ $<
