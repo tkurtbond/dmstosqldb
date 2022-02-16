@@ -405,8 +405,14 @@ for field in dms_file.fields_by_name.values(): #??? Do we need the .values()?
     if i > 1: create += ', '
     else: create += '  '
     # SQLite wants dates to be stored as datatype TEXT.
-    if field.is_numeric () and not (field.is_mdy () or field.is_ymd ()):
-        if field.scale > 0:
+    #
+    # Ad hocery: the latitude and longitude fields, while described as numeric, are actually entered by the users in
+    # separate overlay fields for the degrees, minutes, and seconds of each, and the clerks rarely enter leading zeros, or
+    # any missing fields, so there are often spaces in the middle of the conglomerate latitude and longitude fields.  Also,
+    # if you convert them to numbers, a value entered and degrees and minutes only is indistinguishable from a value that
+    # was erroneously entered as minutes and seconds only.  So don't declare them as numbers, use TEXT instead.
+    if field.is_numeric () and not (field.is_mdy () or field.is_ymd () or field.name == 'latitude' or field.name == 'longitude'):
+        if field.scale < 0:
             data_type = 'REAL'
         else:
             data_type = 'INTEGER'
@@ -532,8 +538,8 @@ with open (args.data_file, 'rb') as f:
         lineno = lineno + 1
         num_records += 1
         #data = data.rstrip ()
-        if args.debug > 0: print (f'data: {data}')
-        if args.verbose > 1: print (f'---> Working on record {num_records}')
+        if args.debug > 3: print (f'data: {data}')
+        if args.verbose > 1 or args.debug > 2: print (f'---> Working on record {num_records}')
         # Deleted records (including records which have been allocated
         # but not yet used) start with NUL and D.
         if data[0] == 0 and data[1] == CAPITAL_D:   # it is deleted, skip it.
@@ -544,7 +550,7 @@ with open (args.data_file, 'rb') as f:
         i = 0
         values = {}
         for field in dms_file.fields_by_name.values ():
-            if args.debug > 1: print (field)
+            if args.debug > 4: print (field)
             i = i + 1
             if field.is_virtual ():
                 if args.verbose > 3: print (f'---> Skipping virtual field {field.name} (field #{field.number}) in data extraction.')
@@ -585,21 +591,29 @@ with open (args.data_file, 'rb') as f:
                 v = d.decode('ascii')
                 print (f'???- Dropped {num_invalid} invalid character{plural}.')
                 print (f'???- Converted data: {v}')
-            if args.debug > 1: print (f'v: {v}')
-            # POISE stores dates as numeric, which means that they need
-            # zero padded, if they are MDY.  If not, the year is first
-            # so won't need to be zero padded.
-            if field.is_mdy ():
-                if field.length == 6 or field.length == 8:
-                    v = v.zfill (field.length)
-                else:
-                    sys.stderr.write (f'???> Unexpected date length {field.length} in field {field.name} on line number {lineno}\n')
-            # SQLite wants dates to be stored as datatype TEXT, so we don't
-            # scale those that we know are MDY or YMD.  There may be fields
-            # that weren't entered as /DATE so POISE doesn't know those are
-            # dates.  You'll have to look at the POISE description listings
-            # to figure that out from the description of the field.
-            if field.is_numeric () and not (field.is_mdy () or field.is_ymd ()):
+            if args.debug > 4: print (f'{field.name+":":13} initial v: {v!r}')
+            if field.is_mdy () or field.is_ymd ():
+                # It is a date field.
+                s = v.strip ()
+                if s == '':
+                    v = None
+                # POISE stores dates as numeric, with leading spaces, which means that they need zero padded, if they are MDY.  If
+                # not, the year is first so the date won't need to be zero padded.
+                elif field.is_mdy ():
+                    if field.length == 6 or field.length == 8:
+                        v = s.zfill (field.length)
+                    else:
+                        sys.stderr.write (f'???> Unexpected date length {field.length} in field {field.name} on line number {lineno}\n')
+            # SQLite wants dates to be stored as datatype TEXT, so we don't try to convert to numeric those that we know are MDY or
+            # YMD.  There may be fields that weren't entered as /DATE so POISE doesn't know those are dates.  You'll have to look
+            # at the POISE description listings to figure that out from the description of the field.
+            #
+            # Ad hocery: the latitude and longitude fields, while described as numeric, are actually entered by the users in
+            # separate overlay fields for the degrees, minutes, and seconds of each, and the clerks rarely enter leading zeros, or
+            # any missing fields, so there are often spaces in the middle of the conglomerate latitude and longitude fields.  Also,
+            # if you convert them to numbers, a value entered and degrees and minutes only is indistinguishable from a value that
+            # was erroneously entered as minutes and seconds only.  So don't try to convert them to numbers.
+            if field.is_numeric () and not (field.is_mdy () or field.is_ymd () or field.name == 'latitude' or field.name == 'longitude'):
                 # Only change v if the conversion to a number succeeds.  If it does not, we want to put the original value in to the field,
                 # because SQLite3 has dynammic typing: types are associated with values, and the type declared for a column is only an
                 # affinity.  See: https://www.sqlite.org/datatype3.html
@@ -640,8 +654,15 @@ with open (args.data_file, 'rb') as f:
                             field1_info = f', field #1 is {field1_name} value "{values[field1_name]}"'
                         print (f'???> Invalid value "{v}" (data was {orig_d}) for numeric field {field.name} in file {dms_file.filename} on line {lineno}, record {num_records}{field1_info} (table name {tablename})')
                         print ( '???- ', ex)
+            elif not field.is_numeric () and not (field.name == 'latitude' or field.name == 'longitude'):
+                # It is a non-numeric field.  Strip blanks off the end of field, since those were just padding for the fixed width fields in
+                # POISE records.
+                v = v.rstrip ()
+                if v == '': v = None
+            # I had "and v and v != ''", but it think it is better to print all the values.
+            if args.debug > 2: print (f'{field.name+":":13} final v: {v!r}')
             values[field.name] = v
-        if args.debug > 1: print ('values: ', values)
+        if args.debug > 3: print ('values: ', values)
         try:
             execute (insert_stmt, values)
         except sqlite3.IntegrityError as ex:
