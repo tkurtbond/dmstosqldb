@@ -49,10 +49,10 @@ The directory :file:`example` contains the example files.
   file.
 * :file:`example.lis` — A listing of the data in :file:`example.dta`.
 * :file:`example.db` - An SQLite3_ database created from
-:file:`example.dta` and :file:`example.flds`.
+  :file:`example.dta` and :file:`example.flds`.
 
 There are also corresponding files for :file:`codes.dta` and
-:file:`ocodes.dta`, which are the files to which that virtual fields
+:file:`ocodes.dta`, which are the files to which the virtual fields
 in :file:`example.dta` link.
 
 Format of the field definitions file
@@ -68,12 +68,12 @@ The format of the field definition file is pretty simple.
 
       field_no|field_name|location|length|scale|flags|linkage
 
-**Note:** ``field_name`` can be blank: some fields have no name, just
-a field number.
+* **Note:** ``field_name`` can be blank: some fields have no name,
+  just a field number.
 
-**Note:** if ``location`` is ``1`` and ``length`` is ``0``, by
-definition that is an *unused field*.  It has no useful information
-other than those two sections and the ``field_no`` section.
+* **Note:** if ``location`` is ``1`` and ``length`` is ``0``, by
+  definition that is an *unused field*.  It has no useful information
+  other than those two sections and the ``field_no`` section.
 
 The ``flags`` section is the interesting things about the field,
 separated by commas.  It can contain the following items:
@@ -98,9 +98,9 @@ available.  Its subsections are separated by commas.
   the record in the foreign file.
 * ``link_file_key`` — The key in the foreign file used to look up the
   record.
-  - **Note 1:** This can be a field number, since fields do not have
+  - **Note 1:** This can be a field number, since fields do not have
     to have a field name.
-  - **Note 2:** This can be blank, if the foreign file does not
+  - **Note 2:** This can be blank, if the foreign file does not
     actually exist, and the ``link_file_key`` was blank in the main
     file.  If the ``link_file_key`` is blank it indicates it defaults
     to the primary key of the foreign file, but finding out what that
@@ -113,13 +113,14 @@ Programs Provided
 =================
 
 * :cmd:`dmstosqldb` — The data converter.
-* :cmd:`test_dmstosqldb` — Run the data converter on the example
-  data.
+* :cmd:`test_dmstosqldb` — Run the data converter on just the data
+  from :file:`example.dta`.
 * :cmd:`process_dtas` — A convenient way to run the data converter on
   a large number of ``.DTA`` and ``.flds`` files, putting the results
   all in one SQLite3_ database.
-* :cmd:`test_process_dtas` — Run the :cmd:`process_data` on the example
-  data.
+* :cmd:`test_process_dtas` — Run :cmd:`process_data` on the example
+  data, consisting of the files :file:`example.dta`,
+  :file:`codes.dta`, and file:`ocodes.dta`.
 
 
 Running the Scripts on the Examples
