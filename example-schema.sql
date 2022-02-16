@@ -18,7 +18,7 @@ CREATE TABLE example (
 , code TEXT
 , date_mdy TEXT
 , date_ymd TEXT
-, scaled_num INTEGER
+, scaled_num REAL
 , date_mdy_mon TEXT
 , date_mdy_day TEXT
 , date_mdy_yr TEXT

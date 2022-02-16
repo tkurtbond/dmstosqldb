@@ -1240,7 +1240,7 @@ CREATE TABLE ton_dt2004 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , CONSTRAINT fk_ton_dt2004_wvpermit_deep_dmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
 , CONSTRAINT fk_ton_dt2004_wvpermit_deep_dmines_rec_company
@@ -1286,7 +1286,7 @@ CREATE TABLE ton_dt2005 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , CONSTRAINT fk_ton_dt2005_wvpermit_deep_dmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
 , CONSTRAINT fk_ton_dt2005_wvpermit_deep_dmines_rec_company
@@ -1332,7 +1332,7 @@ CREATE TABLE ton_dt2006 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , CONSTRAINT fk_ton_dt2006_wvpermit_deep_dmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
@@ -1379,7 +1379,7 @@ CREATE TABLE ton_dt2007 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , CONSTRAINT fk_ton_dt2007_wvpermit_deep_dmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
@@ -1426,7 +1426,7 @@ CREATE TABLE ton_dt2008 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , CONSTRAINT fk_ton_dt2008_wvpermit_deep_dmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
@@ -1473,7 +1473,7 @@ CREATE TABLE ton_dt2009 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , CONSTRAINT fk_ton_dt2009_wvpermit_deep_dmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
@@ -1520,7 +1520,7 @@ CREATE TABLE ton_dt2010 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , CONSTRAINT fk_ton_dt2010_wvpermit_deep_dmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
@@ -1567,7 +1567,7 @@ CREATE TABLE ton_dt2010q (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , comp_inside INTEGER
 , comp_outside INTEGER
@@ -1617,7 +1617,7 @@ CREATE TABLE ton_dt2011 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , CONSTRAINT fk_ton_dt2011_wvpermit_deep_dmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
@@ -1664,7 +1664,7 @@ CREATE TABLE ton_dt2011q (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , comp_inside INTEGER
 , comp_outside INTEGER
@@ -1714,7 +1714,7 @@ CREATE TABLE ton_dt2012 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , CONSTRAINT fk_ton_dt2012_wvpermit_deep_dmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
@@ -1761,7 +1761,7 @@ CREATE TABLE ton_dt2012q (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , comp_inside INTEGER
 , comp_outside INTEGER
@@ -1811,7 +1811,7 @@ CREATE TABLE ton_dt2013 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , CONSTRAINT fk_ton_dt2013_wvpermit_deep_dmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
@@ -1858,7 +1858,7 @@ CREATE TABLE ton_dt2013q (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , comp_inside INTEGER
 , comp_outside INTEGER
@@ -1908,7 +1908,7 @@ CREATE TABLE ton_dt2014 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , CONSTRAINT fk_ton_dt2014_wvpermit_deep_dmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
@@ -1955,7 +1955,7 @@ CREATE TABLE ton_dt2014q (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , comp_inside INTEGER
 , comp_outside INTEGER
@@ -2005,7 +2005,7 @@ CREATE TABLE ton_dt2015 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , CONSTRAINT fk_ton_dt2015_wvpermit_deep_dmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES deep_dmines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
@@ -2052,7 +2052,7 @@ CREATE TABLE ton_dt2016 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_dt2016_wvpermit_deep_dmines_wvpermit
@@ -2100,7 +2100,7 @@ CREATE TABLE ton_dt2017 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_dt2017_wvpermit_deep_dmines_wvpermit
@@ -2148,7 +2148,7 @@ CREATE TABLE ton_dt2018 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_dt2018_wvpermit_deep_dmines_wvpermit
@@ -2196,7 +2196,7 @@ CREATE TABLE ton_dt2019 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_dt2019_wvpermit_deep_dmines_wvpermit
@@ -2244,7 +2244,7 @@ CREATE TABLE ton_dt2020 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_dt2020_wvpermit_deep_dmines_wvpermit
@@ -2292,7 +2292,7 @@ CREATE TABLE ton_dt2021 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_dt2021_wvpermit_deep_dmines_wvpermit
@@ -2340,7 +2340,7 @@ CREATE TABLE ton_dt2022 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_dt2022_wvpermit_deep_dmines_wvpermit
@@ -2929,7 +2929,7 @@ CREATE TABLE ton_qt2004 (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , CONSTRAINT fk_ton_qt2004_wvpermit_sur_qmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
 , CONSTRAINT fk_ton_qt2004_wvpermit_sur_qmines_co_id
@@ -2977,7 +2977,7 @@ CREATE TABLE ton_qt2005 (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , CONSTRAINT fk_ton_qt2005_wvpermit_sur_qmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
 , CONSTRAINT fk_ton_qt2005_wvpermit_sur_qmines_co_id
@@ -3025,7 +3025,7 @@ CREATE TABLE ton_qt2006 (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , CONSTRAINT fk_ton_qt2006_wvpermit_sur_qmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
@@ -3074,7 +3074,7 @@ CREATE TABLE ton_qt2007 (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , CONSTRAINT fk_ton_qt2007_wvpermit_sur_qmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
@@ -3123,7 +3123,7 @@ CREATE TABLE ton_qt2008 (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , CONSTRAINT fk_ton_qt2008_wvpermit_sur_qmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
@@ -3172,7 +3172,7 @@ CREATE TABLE ton_qt2009 (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , CONSTRAINT fk_ton_qt2009_wvpermit_sur_qmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
@@ -3221,7 +3221,7 @@ CREATE TABLE ton_qt2010 (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , CONSTRAINT fk_ton_qt2010_wvpermit_sur_qmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
@@ -3269,7 +3269,7 @@ CREATE TABLE ton_qt2010q (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , sort_flag INTEGER
@@ -3323,7 +3323,7 @@ CREATE TABLE ton_qt2011 (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , CONSTRAINT fk_ton_qt2011_wvpermit_sur_qmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
@@ -3371,7 +3371,7 @@ CREATE TABLE ton_qt2011q (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , sort_flag INTEGER
@@ -3425,7 +3425,7 @@ CREATE TABLE ton_qt2012 (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , CONSTRAINT fk_ton_qt2012_wvpermit_sur_qmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
@@ -3473,7 +3473,7 @@ CREATE TABLE ton_qt2012q (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , sort_flag INTEGER
@@ -3527,7 +3527,7 @@ CREATE TABLE ton_qt2013 (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , CONSTRAINT fk_ton_qt2013_wvpermit_sur_qmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
@@ -3575,7 +3575,7 @@ CREATE TABLE ton_qt2013q (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , sort_flag INTEGER
@@ -3629,7 +3629,7 @@ CREATE TABLE ton_qt2014 (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , CONSTRAINT fk_ton_qt2014_wvpermit_sur_qmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
@@ -3677,7 +3677,7 @@ CREATE TABLE ton_qt2014q (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , sort_flag INTEGER
@@ -3730,7 +3730,7 @@ CREATE TABLE ton_qt2015 (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , CONSTRAINT fk_ton_qt2015_wvpermit_sur_qmines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES sur_qmines (wvpermit) /* for county, co_id, wvgsquad, region */
@@ -3778,7 +3778,7 @@ CREATE TABLE ton_qt2016 (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , sort_flag INTEGER
@@ -3828,7 +3828,7 @@ CREATE TABLE ton_qt2017 (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , sort_flag INTEGER
@@ -3878,7 +3878,7 @@ CREATE TABLE ton_qt2018 (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , sort_flag INTEGER
@@ -3928,7 +3928,7 @@ CREATE TABLE ton_qt2019 (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , sort_flag INTEGER
@@ -3978,7 +3978,7 @@ CREATE TABLE ton_qt2020 (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , sort_flag INTEGER
@@ -4028,7 +4028,7 @@ CREATE TABLE ton_qt2021 (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , sort_flag INTEGER
@@ -4078,7 +4078,7 @@ CREATE TABLE ton_qt2022 (
 , flag_problem TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , sort_flag INTEGER
@@ -4592,7 +4592,7 @@ CREATE TABLE ton_st2004 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , month_ov INTEGER
 , CONSTRAINT fk_ton_st2004_wvpermit_sur_smines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
@@ -4634,7 +4634,7 @@ CREATE TABLE ton_st2005 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , month_ov INTEGER
 , CONSTRAINT fk_ton_st2005_wvpermit_sur_smines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
@@ -4676,7 +4676,7 @@ CREATE TABLE ton_st2006 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , month_ov INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_st2006_wvpermit_sur_smines_wvpermit
@@ -4719,7 +4719,7 @@ CREATE TABLE ton_st2007 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , month_ov INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_st2007_wvpermit_sur_smines_wvpermit
@@ -4762,7 +4762,7 @@ CREATE TABLE ton_st2008 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , month_ov INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_st2008_wvpermit_sur_smines_wvpermit
@@ -4805,7 +4805,7 @@ CREATE TABLE ton_st2009 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , month_ov INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_st2009_wvpermit_sur_smines_wvpermit
@@ -4848,7 +4848,7 @@ CREATE TABLE ton_st2010 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , month_ov INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_st2010_wvpermit_sur_smines_wvpermit
@@ -4891,7 +4891,7 @@ CREATE TABLE ton_st2010q (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , comp_outside INTEGER
 , comp_super INTEGER
@@ -4936,7 +4936,7 @@ CREATE TABLE ton_st2011 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , month_ov INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_st2011_wvpermit_sur_smines_wvpermit
@@ -4979,7 +4979,7 @@ CREATE TABLE ton_st2011q (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , comp_outside INTEGER
 , comp_super INTEGER
@@ -5023,7 +5023,7 @@ CREATE TABLE ton_st2012 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , month_ov INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_st2012_wvpermit_sur_smines_wvpermit
@@ -5066,7 +5066,7 @@ CREATE TABLE ton_st2012q (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , comp_outside INTEGER
 , comp_super INTEGER
@@ -5110,7 +5110,7 @@ CREATE TABLE ton_st2013 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , month_ov INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_st2013_wvpermit_sur_smines_wvpermit
@@ -5153,7 +5153,7 @@ CREATE TABLE ton_st2013q (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , comp_outside INTEGER
 , comp_super INTEGER
@@ -5197,7 +5197,7 @@ CREATE TABLE ton_st2014 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , month_ov INTEGER
 , date_added TEXT
 , CONSTRAINT fk_ton_st2014_wvpermit_sur_smines_wvpermit
@@ -5240,7 +5240,7 @@ CREATE TABLE ton_st2014q (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , comp_outside INTEGER
 , comp_super INTEGER
@@ -5284,7 +5284,7 @@ CREATE TABLE ton_st2015 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , CONSTRAINT fk_ton_st2015_wvpermit_sur_smines_wvpermit
   FOREIGN KEY (wvpermit) REFERENCES sur_smines (wvpermit) /* for seam1, county, co_id, wvgsquad, region */
@@ -5326,7 +5326,7 @@ CREATE TABLE ton_st2016 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_st2016_wvpermit_sur_smines_wvpermit
@@ -5369,7 +5369,7 @@ CREATE TABLE ton_st2017 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_st2017_wvpermit_sur_smines_wvpermit
@@ -5412,7 +5412,7 @@ CREATE TABLE ton_st2018 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_st2018_wvpermit_sur_smines_wvpermit
@@ -5455,7 +5455,7 @@ CREATE TABLE ton_st2019 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_st2019_wvpermit_sur_smines_wvpermit
@@ -5498,7 +5498,7 @@ CREATE TABLE ton_st2020 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_st2020_wvpermit_sur_smines_wvpermit
@@ -5541,7 +5541,7 @@ CREATE TABLE ton_st2021 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_st2021_wvpermit_sur_smines_wvpermit
@@ -5584,7 +5584,7 @@ CREATE TABLE ton_st2022 (
 , enter_date TEXT
 , belt INTEGER
 , from_web TEXT
-, work_day INTEGER
+, work_day REAL
 , date_added TEXT
 , conv_rec TEXT
 , CONSTRAINT fk_ton_st2022_wvpermit_sur_smines_wvpermit
@@ -5630,10 +5630,10 @@ CREATE TABLE budget_employees (
 , comment1 TEXT
 , comment2 TEXT
 , comment3 TEXT
-, annual_hrs INTEGER
-, sickleave INTEGER
-, ann_days INTEGER
-, sick_days INTEGER
+, annual_hrs REAL
+, sickleave REAL
+, ann_days REAL
+, sick_days REAL
 , mm_beg_state INTEGER
 , dd_beg_state INTEGER
 , yy_beg_state INTEGER
@@ -5821,7 +5821,7 @@ CREATE TABLE deep_dextfee1999 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -5839,7 +5839,7 @@ CREATE TABLE deep_dextfee2000 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -5861,7 +5861,7 @@ CREATE TABLE deep_dextfee2001 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -5883,7 +5883,7 @@ CREATE TABLE deep_dextfee2002 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -5905,7 +5905,7 @@ CREATE TABLE deep_dextfee2003 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -5927,7 +5927,7 @@ CREATE TABLE deep_dextfee2004 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -5949,7 +5949,7 @@ CREATE TABLE deep_dextfee2005 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -5974,7 +5974,7 @@ CREATE TABLE deep_dextfee2006 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -5996,7 +5996,7 @@ CREATE TABLE deep_dextfee2007 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -6018,7 +6018,7 @@ CREATE TABLE deep_dextfee2008 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -6044,7 +6044,7 @@ CREATE TABLE deep_dextfee2009 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -6070,7 +6070,7 @@ CREATE TABLE deep_dextfee2010 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -6096,7 +6096,7 @@ CREATE TABLE deep_dextfee2011 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -6122,7 +6122,7 @@ CREATE TABLE deep_dextfee2012 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -6148,7 +6148,7 @@ CREATE TABLE deep_dextfee2013 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -6174,7 +6174,7 @@ CREATE TABLE deep_dextfee2014 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -6200,7 +6200,7 @@ CREATE TABLE deep_dextfee2015 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -6226,7 +6226,7 @@ CREATE TABLE deep_dextfee2016 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -6252,7 +6252,7 @@ CREATE TABLE deep_dextfee2017 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -6278,7 +6278,7 @@ CREATE TABLE deep_dextfee2018 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -6304,7 +6304,7 @@ CREATE TABLE deep_dextfee2019 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -6330,7 +6330,7 @@ CREATE TABLE deep_dextfee2020 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -6356,7 +6356,7 @@ CREATE TABLE deep_dextfee2021 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -6382,7 +6382,7 @@ CREATE TABLE deep_dextfee2022 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -6494,7 +6494,7 @@ CREATE TABLE deep_dmines (
 , assess_lname TEXT
 , assess_name TEXT
 , assess_phone INTEGER
-, acres INTEGER
+, acres REAL
 , shifts INTEGER
 , direction TEXT
 , type_haulage INTEGER
@@ -6610,7 +6610,7 @@ CREATE TABLE deep_dmines (
 , assess_title TEXT
 , ch_own_97 TEXT
 , flag_no_gi TEXT
-, del_assess INTEGER
+, del_assess REAL
 , per_fee_pd TEXT
 , per_check_no TEXT
 , per_pd_date TEXT
@@ -6642,8 +6642,8 @@ CREATE TABLE deep_dmines (
 , ton_prob TEXT
 , extprobletdt TEXT
 , flag_no_pgm TEXT
-, latitude INTEGER
-, longitude INTEGER
+, latitude TEXT
+, longitude TEXT
 , co_email TEXT
 , assess_email TEXT
 , trner_email TEXT
@@ -7488,7 +7488,7 @@ CREATE TABLE sur_cextfee1999 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -7506,7 +7506,7 @@ CREATE TABLE sur_cextfee2000 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -7528,7 +7528,7 @@ CREATE TABLE sur_cextfee2001 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -7550,7 +7550,7 @@ CREATE TABLE sur_cextfee2002 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -7572,7 +7572,7 @@ CREATE TABLE sur_cextfee2003 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -7594,7 +7594,7 @@ CREATE TABLE sur_cextfee2004 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -7616,7 +7616,7 @@ CREATE TABLE sur_cextfee2005 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -7641,7 +7641,7 @@ CREATE TABLE sur_cextfee2006 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -7663,7 +7663,7 @@ CREATE TABLE sur_cextfee2007 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -7685,7 +7685,7 @@ CREATE TABLE sur_cextfee2008 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -7711,7 +7711,7 @@ CREATE TABLE sur_cextfee2009 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -7737,7 +7737,7 @@ CREATE TABLE sur_cextfee2010 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -7763,7 +7763,7 @@ CREATE TABLE sur_cextfee2011 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -7789,7 +7789,7 @@ CREATE TABLE sur_cextfee2012 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -7815,7 +7815,7 @@ CREATE TABLE sur_cextfee2013 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -7841,7 +7841,7 @@ CREATE TABLE sur_cextfee2014 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -7867,7 +7867,7 @@ CREATE TABLE sur_cextfee2015 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -7893,7 +7893,7 @@ CREATE TABLE sur_cextfee2016 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -7919,7 +7919,7 @@ CREATE TABLE sur_cextfee2017 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -7945,7 +7945,7 @@ CREATE TABLE sur_cextfee2018 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -7971,7 +7971,7 @@ CREATE TABLE sur_cextfee2019 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -7997,7 +7997,7 @@ CREATE TABLE sur_cextfee2020 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -8023,7 +8023,7 @@ CREATE TABLE sur_cextfee2021 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -8049,7 +8049,7 @@ CREATE TABLE sur_cextfee2022 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -8120,7 +8120,7 @@ CREATE TABLE sur_contr_exempt (
 , per_pd_date TEXT
 , pmtfee_depno TEXT
 , pmtfee_depdt TEXT
-, pmtfee_amt INTEGER
+, pmtfee_amt REAL
 , pmtfee_comm TEXT
 , nature_work1 TEXT
 , nature_work2 TEXT
@@ -8145,7 +8145,7 @@ CREATE TABLE sur_contr_exempt (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -8280,7 +8280,7 @@ CREATE TABLE sur_contractors (
 , five_zip INTEGER
 , other_nar TEXT
 , ann_date TEXT
-, del_assess INTEGER
+, del_assess REAL
 , exempt TEXT
 , app_mailed TEXT
 , mailed_date TEXT
@@ -8322,7 +8322,7 @@ CREATE TABLE sur_contractors (
 , flag_new_ext TEXT
 , pmtfee_depno TEXT
 , pmtfee_depdt TEXT
-, pmtfee_amt INTEGER
+, pmtfee_amt REAL
 , pmtfee_comm TEXT
 , active_flag TEXT
 , bkrpt_type INTEGER
@@ -8487,7 +8487,7 @@ CREATE TABLE sur_qmines (
 , lon_min INTEGER
 , lon_sec INTEGER
 , wvgsquad INTEGER
-, acres INTEGER
+, acres REAL
 , location TEXT
 , flag_gi_updt TEXT
 , flagaddcoid TEXT
@@ -8581,8 +8581,8 @@ CREATE TABLE sur_qmines (
 , inhouse_trg TEXT
 , assess_title TEXT
 , bkrpt_type INTEGER
-, latitude INTEGER
-, longitude INTEGER
+, latitude TEXT
+, longitude TEXT
 , co_email TEXT
 , assess_email TEXT
 , trner_email TEXT
@@ -8658,7 +8658,7 @@ CREATE TABLE sur_sextfee1999 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -8676,7 +8676,7 @@ CREATE TABLE sur_sextfee2000 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -8698,7 +8698,7 @@ CREATE TABLE sur_sextfee2001 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -8720,7 +8720,7 @@ CREATE TABLE sur_sextfee2002 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -8742,7 +8742,7 @@ CREATE TABLE sur_sextfee2003 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -8764,7 +8764,7 @@ CREATE TABLE sur_sextfee2004 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -8786,7 +8786,7 @@ CREATE TABLE sur_sextfee2005 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -8811,7 +8811,7 @@ CREATE TABLE sur_sextfee2006 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -8833,7 +8833,7 @@ CREATE TABLE sur_sextfee2007 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -8855,7 +8855,7 @@ CREATE TABLE sur_sextfee2008 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -8881,7 +8881,7 @@ CREATE TABLE sur_sextfee2009 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -8907,7 +8907,7 @@ CREATE TABLE sur_sextfee2010 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -8933,7 +8933,7 @@ CREATE TABLE sur_sextfee2011 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -8959,7 +8959,7 @@ CREATE TABLE sur_sextfee2012 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -8985,7 +8985,7 @@ CREATE TABLE sur_sextfee2013 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -9011,7 +9011,7 @@ CREATE TABLE sur_sextfee2014 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -9037,7 +9037,7 @@ CREATE TABLE sur_sextfee2015 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -9063,7 +9063,7 @@ CREATE TABLE sur_sextfee2016 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -9089,7 +9089,7 @@ CREATE TABLE sur_sextfee2017 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -9115,7 +9115,7 @@ CREATE TABLE sur_sextfee2018 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -9141,7 +9141,7 @@ CREATE TABLE sur_sextfee2019 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -9167,7 +9167,7 @@ CREATE TABLE sur_sextfee2020 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -9193,7 +9193,7 @@ CREATE TABLE sur_sextfee2021 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -9219,7 +9219,7 @@ CREATE TABLE sur_sextfee2022 (
 , ext_pd_date TEXT
 , deposit_no TEXT
 , deposit_date TEXT
-, ext_fee_amt INTEGER
+, ext_fee_amt REAL
 , comment TEXT
 , ext_pd_month INTEGER
 , ext_pd_day INTEGER
@@ -9271,7 +9271,7 @@ CREATE TABLE sur_smines (
 , size2 INTEGER
 , seam3 INTEGER
 , size3 INTEGER
-, acres INTEGER
+, acres REAL
 , location TEXT
 , flag_gi_updt TEXT
 , flagaddcoid TEXT
@@ -9458,7 +9458,7 @@ CREATE TABLE sur_smines (
 , ex_cno_year INTEGER
 , flag_no_gi TEXT
 , date_ex_viol TEXT
-, del_assess INTEGER
+, del_assess REAL
 , ch_own_98 TEXT
 , ch_own_99 TEXT
 , hyphen TEXT
@@ -9488,8 +9488,8 @@ CREATE TABLE sur_smines (
 , extprobletdt TEXT
 , flag_no_pgm TEXT
 , flag_subpmts TEXT
-, latitude INTEGER
-, longitude INTEGER
+, latitude TEXT
+, longitude TEXT
 , co_email TEXT
 , assess_email TEXT
 , trner_email TEXT
@@ -9609,7 +9609,7 @@ CREATE TABLE sur_smines_subpermits (
 , size2 INTEGER
 , seam3 INTEGER
 , size3 INTEGER
-, acres INTEGER
+, acres REAL
 , location TEXT
 , editflag TEXT
 , region INTEGER
@@ -9763,8 +9763,8 @@ CREATE TABLE sur_tipples (
 , sp_cno_hyph TEXT
 , sp_cno_hyph2 TEXT
 , bkrpt_type INTEGER
-, latitude INTEGER
-, longitude INTEGER
+, latitude TEXT
+, longitude TEXT
 , co_email TEXT
 , assess_email TEXT
 , trner_email TEXT
@@ -9866,9 +9866,9 @@ CREATE TABLE inj_fatal (
 , year_ov INTEGER
 , age INTEGER
 , sex TEXT
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , occupation TEXT
 , occ_code INTEGER
 , regular TEXT
@@ -9912,7 +9912,7 @@ CREATE TABLE inj_fatal (
 , line9 TEXT
 , line10 TEXT
 , portals INTEGER
-, accfreq INTEGER
+, accfreq REAL
 , activity INTEGER
 , obj_code INTEGER
 , mac_code INTEGER
@@ -9968,9 +9968,9 @@ CREATE TABLE inj_inj1991 (
 , age INTEGER
 , occupation TEXT
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , acc_class TEXT
 , injclass INTEGER
 , inj_date TEXT
@@ -10048,7 +10048,7 @@ CREATE TABLE inj_inj1991 (
 , flag16 TEXT
 , excused TEXT
 , seam1 INTEGER
-, av_tot_empl INTEGER
+, av_tot_empl REAL
 , flag_lost INTEGER
 , flag_awards TEXT
 , pos1 TEXT
@@ -10116,9 +10116,9 @@ CREATE TABLE inj_inj1992 (
 , age INTEGER
 , occupation TEXT
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , acc_class TEXT
 , injclass INTEGER
 , inj_date TEXT
@@ -10196,7 +10196,7 @@ CREATE TABLE inj_inj1992 (
 , flag16 TEXT
 , excused TEXT
 , seam1 INTEGER
-, av_tot_empl INTEGER
+, av_tot_empl REAL
 , flag_lost INTEGER
 , flag_awards TEXT
 , pos1 TEXT
@@ -10256,9 +10256,9 @@ CREATE TABLE inj_inj1993 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , acc_class TEXT
 , inj_date TEXT
 , inj_time INTEGER
@@ -10290,7 +10290,7 @@ CREATE TABLE inj_inj1993 (
 , flag16 TEXT
 , excused TEXT
 , seam1 INTEGER
-, av_tot_empl INTEGER
+, av_tot_empl REAL
 , flag_lost INTEGER
 , flag_awards TEXT
 , whole_name TEXT
@@ -10363,9 +10363,9 @@ CREATE TABLE inj_inj1994 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , acc_class TEXT
 , inj_date TEXT
 , inj_time INTEGER
@@ -10397,7 +10397,7 @@ CREATE TABLE inj_inj1994 (
 , flag16 TEXT
 , excused TEXT
 , seam1 INTEGER
-, av_tot_empl INTEGER
+, av_tot_empl REAL
 , flag_lost INTEGER
 , flag_awards TEXT
 , whole_name TEXT
@@ -10470,9 +10470,9 @@ CREATE TABLE inj_inj1995 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , acc_class TEXT
 , inj_date TEXT
 , inj_time INTEGER
@@ -10504,7 +10504,7 @@ CREATE TABLE inj_inj1995 (
 , flag16 TEXT
 , excused TEXT
 , seam1 INTEGER
-, av_tot_empl INTEGER
+, av_tot_empl REAL
 , flag_lost INTEGER
 , flag_awards TEXT
 , whole_name TEXT
@@ -10577,9 +10577,9 @@ CREATE TABLE inj_inj1996 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , acc_class TEXT
 , inj_date TEXT
 , inj_time INTEGER
@@ -10611,7 +10611,7 @@ CREATE TABLE inj_inj1996 (
 , flag16 TEXT
 , excused TEXT
 , seam1 INTEGER
-, av_tot_empl INTEGER
+, av_tot_empl REAL
 , flag_lost INTEGER
 , flag_awards TEXT
 , whole_name TEXT
@@ -10684,9 +10684,9 @@ CREATE TABLE inj_inj1997 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , acc_class TEXT
 , inj_date TEXT
 , inj_time INTEGER
@@ -10718,7 +10718,7 @@ CREATE TABLE inj_inj1997 (
 , flag16 TEXT
 , excused TEXT
 , seam1 INTEGER
-, av_tot_empl INTEGER
+, av_tot_empl REAL
 , flag_lost INTEGER
 , flag_awards TEXT
 , whole_name TEXT
@@ -10792,9 +10792,9 @@ CREATE TABLE inj_inj1998 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , acc_class TEXT
 , inj_date TEXT
 , inj_time INTEGER
@@ -10826,7 +10826,7 @@ CREATE TABLE inj_inj1998 (
 , flag16 TEXT
 , excused TEXT
 , seam1 INTEGER
-, av_tot_empl INTEGER
+, av_tot_empl REAL
 , flag_lost INTEGER
 , flag_awards TEXT
 , whole_name TEXT
@@ -10899,9 +10899,9 @@ CREATE TABLE inj_inj1999 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , acc_class TEXT
 , inj_date TEXT
 , inj_time INTEGER
@@ -10933,7 +10933,7 @@ CREATE TABLE inj_inj1999 (
 , flag16 TEXT
 , excused TEXT
 , seam1 INTEGER
-, av_tot_empl INTEGER
+, av_tot_empl REAL
 , flag_lost INTEGER
 , flag_awards TEXT
 , whole_name TEXT
@@ -11010,9 +11010,9 @@ CREATE TABLE inj_inj2000 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , inj_date TEXT
 , inj_time INTEGER
 , shift INTEGER
@@ -11043,7 +11043,7 @@ CREATE TABLE inj_inj2000 (
 , flag16 TEXT
 , excused TEXT
 , seam1 INTEGER
-, av_tot_empl INTEGER
+, av_tot_empl REAL
 , flag_lost INTEGER
 , flag_awards TEXT
 , whole_name TEXT
@@ -11120,9 +11120,9 @@ CREATE TABLE inj_inj2001 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , inj_date TEXT
 , inj_time INTEGER
 , shift INTEGER
@@ -11153,7 +11153,7 @@ CREATE TABLE inj_inj2001 (
 , flag16 TEXT
 , excused TEXT
 , seam1 INTEGER
-, av_tot_empl INTEGER
+, av_tot_empl REAL
 , flag_lost INTEGER
 , flag_awards TEXT
 , whole_name TEXT
@@ -11231,9 +11231,9 @@ CREATE TABLE inj_inj2002 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , inj_date TEXT
 , inj_time INTEGER
 , shift INTEGER
@@ -11345,9 +11345,9 @@ CREATE TABLE inj_inj2003 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , inj_date TEXT
 , inj_time INTEGER
 , shift INTEGER
@@ -11459,9 +11459,9 @@ CREATE TABLE inj_inj2004 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , inj_date TEXT
 , inj_time INTEGER
 , shift INTEGER
@@ -11574,9 +11574,9 @@ CREATE TABLE inj_inj2005 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , inj_date TEXT
 , inj_time INTEGER
 , shift INTEGER
@@ -11690,9 +11690,9 @@ CREATE TABLE inj_inj2006 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , inj_date TEXT
 , inj_time INTEGER
 , shift INTEGER
@@ -11808,9 +11808,9 @@ CREATE TABLE inj_inj2007 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , inj_date TEXT
 , inj_time INTEGER
 , shift INTEGER
@@ -11926,9 +11926,9 @@ CREATE TABLE inj_inj2008 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , inj_date TEXT
 , inj_time INTEGER
 , shift INTEGER
@@ -12044,9 +12044,9 @@ CREATE TABLE inj_inj2009 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , inj_date TEXT
 , inj_time INTEGER
 , shift INTEGER
@@ -12162,9 +12162,9 @@ CREATE TABLE inj_inj2010 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , inj_date TEXT
 , inj_time INTEGER
 , shift INTEGER
@@ -12280,9 +12280,9 @@ CREATE TABLE inj_inj2011 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , inj_date TEXT
 , inj_time INTEGER
 , shift INTEGER
@@ -12398,9 +12398,9 @@ CREATE TABLE inj_inj2012 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , inj_date TEXT
 , inj_time INTEGER
 , shift INTEGER
@@ -12516,9 +12516,9 @@ CREATE TABLE inj_inj2013 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , inj_date TEXT
 , inj_time INTEGER
 , shift INTEGER
@@ -12634,9 +12634,9 @@ CREATE TABLE inj_inj2014 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , inj_date TEXT
 , inj_time INTEGER
 , shift INTEGER
@@ -12752,9 +12752,9 @@ CREATE TABLE inj_inj2015 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , inj_date TEXT
 , inj_time INTEGER
 , shift INTEGER
@@ -12870,9 +12870,9 @@ CREATE TABLE inj_inj2016 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , inj_date TEXT
 , inj_time INTEGER
 , shift INTEGER
@@ -12988,9 +12988,9 @@ CREATE TABLE inj_inj2017 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , inj_date TEXT
 , inj_time INTEGER
 , shift INTEGER
@@ -13106,9 +13106,9 @@ CREATE TABLE inj_inj2018 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , acc_class INTEGER
 , inj_date TEXT
 , inj_time INTEGER
@@ -13231,9 +13231,9 @@ CREATE TABLE inj_inj2019 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , acc_class INTEGER
 , inj_date TEXT
 , inj_time INTEGER
@@ -13356,9 +13356,9 @@ CREATE TABLE inj_inj2020 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , acc_class INTEGER
 , inj_date TEXT
 , inj_time INTEGER
@@ -13481,9 +13481,9 @@ CREATE TABLE inj_inj2021 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , acc_class INTEGER
 , inj_date TEXT
 , inj_time INTEGER
@@ -13606,9 +13606,9 @@ CREATE TABLE inj_inj2022 (
 , birth_date TEXT
 , age INTEGER
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , acc_class INTEGER
 , inj_date TEXT
 , inj_time INTEGER
@@ -15761,7 +15761,7 @@ CREATE TABLE inspect_assess_calc_ipa (
 , no_persons INTEGER
 , history_viol INTEGER
 , total_points INTEGER
-, amount_due INTEGER
+, amount_due REAL
 , region INTEGER
 , flag_issued TEXT
 , date_moved TEXT
@@ -15820,7 +15820,7 @@ CREATE TABLE inspect_assess_calc_pa (
 , size INTEGER
 , history_viol INTEGER
 , total_points INTEGER
-, amount_due INTEGER
+, amount_due REAL
 , pos1 TEXT
 , flag_issued TEXT
 , date_moved TEXT
@@ -16574,7 +16574,7 @@ CREATE TABLE inspect_grant_act (
 , empl_id INTEGER /* key*/
 , grant_act_cd INTEGER
 , last_name TEXT /* key*/
-, grant_act_hr INTEGER
+, grant_act_hr REAL
 , region INTEGER
 , grant_act_mm INTEGER
 , grant_act_dd INTEGER
@@ -16612,7 +16612,7 @@ CREATE TABLE inspect_grant_act2 (
 , empl_id INTEGER /* key*/
 , grant_act_cd INTEGER
 , last_name TEXT /* key*/
-, grant_act_hr INTEGER
+, grant_act_hr REAL
 , region INTEGER
 , grant_act_mm INTEGER
 , grant_act_dd INTEGER
@@ -16641,7 +16641,7 @@ CREATE TABLE inspect_grant_act3 (
 , empl_id INTEGER /* key*/
 , grant_act_cd INTEGER
 , last_name TEXT /* key*/
-, grant_act_hr INTEGER
+, grant_act_hr REAL
 , region INTEGER
 , grant_act_mm INTEGER
 , grant_act_dd INTEGER
@@ -19486,7 +19486,7 @@ CREATE TABLE inspect_obs2019 (
 , facility_typ TEXT
 , last_name TEXT /* key*/
 , obs_time INTEGER
-, mining_exp INTEGER
+, mining_exp REAL
 , age INTEGER
 , ppe_safe INTEGER
 , ppe_risk INTEGER
@@ -19565,7 +19565,7 @@ CREATE TABLE inspect_obs2020 (
 , facility_typ TEXT
 , last_name TEXT /* key*/
 , obs_time INTEGER
-, mining_exp INTEGER
+, mining_exp REAL
 , age INTEGER
 , ppe_safe INTEGER
 , ppe_risk INTEGER
@@ -19644,7 +19644,7 @@ CREATE TABLE inspect_obs2021 (
 , facility_typ TEXT
 , last_name TEXT /* key*/
 , obs_time INTEGER
-, mining_exp INTEGER
+, mining_exp REAL
 , age INTEGER
 , ppe_safe INTEGER
 , ppe_risk INTEGER
@@ -19723,7 +19723,7 @@ CREATE TABLE inspect_obs2022 (
 , facility_typ TEXT
 , last_name TEXT /* key*/
 , obs_time INTEGER
-, mining_exp INTEGER
+, mining_exp REAL
 , age INTEGER
 , ppe_safe INTEGER
 , ppe_risk INTEGER
@@ -19944,7 +19944,7 @@ CREATE INDEX idx_inspect_obs_safety_cont2022_empl_id ON inspect_obs_safety_cont2
 CREATE INDEX idx_inspect_obs_safety_cont2022_last_name ON inspect_obs_safety_cont2022 (last_name);
 CREATE TABLE inspect_points_table (
   total_points INTEGER /* key, no duplicates*/
-, amount INTEGER
+, amount REAL
 );
 CREATE INDEX idx_inspect_points_table_total_points ON inspect_points_table (total_points) /* Should have been UNIQUE. */;
 CREATE TABLE inspect_prev_assess_calc_ipa (
@@ -19967,7 +19967,7 @@ CREATE TABLE inspect_prev_assess_calc_ipa (
 , no_persons INTEGER
 , history_viol INTEGER
 , total_points INTEGER
-, amount_due INTEGER
+, amount_due REAL
 , region INTEGER
 , flag_issued TEXT
 , date_moved TEXT
@@ -20025,7 +20025,7 @@ CREATE TABLE inspect_prev_assess_calc_pa (
 , size INTEGER
 , history_viol INTEGER
 , total_points INTEGER
-, amount_due INTEGER
+, amount_due REAL
 , pos1 TEXT
 , flag_issued TEXT
 , date_moved TEXT
@@ -20095,7 +20095,7 @@ CREATE TABLE inspect_prev_grant_act (
 , empl_id INTEGER /* key*/
 , grant_act_cd INTEGER
 , last_name TEXT /* key*/
-, grant_act_hr INTEGER
+, grant_act_hr REAL
 , region INTEGER
 , grant_act_mm INTEGER
 , grant_act_dd INTEGER
@@ -20133,7 +20133,7 @@ CREATE TABLE inspect_prev_grant_act1 (
 , empl_id INTEGER /* key*/
 , grant_act_cd INTEGER
 , last_name TEXT /* key*/
-, grant_act_hr INTEGER
+, grant_act_hr REAL
 , region INTEGER
 , grant_act_mm INTEGER
 , grant_act_dd INTEGER
@@ -20889,7 +20889,7 @@ CREATE TABLE inspect_spec_to_reg_ipa (
 , no_persons INTEGER
 , history_viol INTEGER
 , total_points INTEGER
-, amount_due INTEGER
+, amount_due REAL
 , region INTEGER
 , flag_issued TEXT
 , date_moved TEXT
@@ -20949,7 +20949,7 @@ CREATE TABLE inspect_spec_to_reg_pa (
 , size INTEGER
 , history_viol INTEGER
 , total_points INTEGER
-, amount_due INTEGER
+, amount_due REAL
 , pos1 TEXT
 , flag_issued TEXT
 , date_moved TEXT
@@ -21465,7 +21465,7 @@ CREATE TABLE ton_dsum1975 (
 , misc_flag TEXT
 , injuries INTEGER
 , fatalities INTEGER
-, frequency INTEGER
+, frequency REAL
 , edit_flag TEXT
 , sum_days_wkd INTEGER
 );
@@ -21482,7 +21482,7 @@ CREATE TABLE ton_dsum1976 (
 , misc_flag TEXT
 , injuries INTEGER
 , fatalities INTEGER
-, frequency INTEGER
+, frequency REAL
 , edit_flag TEXT
 , sum_days_wkd INTEGER
 );
@@ -21499,7 +21499,7 @@ CREATE TABLE ton_dsum1977 (
 , misc_flag TEXT
 , injuries INTEGER
 , fatalities INTEGER
-, frequency INTEGER
+, frequency REAL
 , edit_flag TEXT
 , sum_days_wkd INTEGER
 );
@@ -21516,7 +21516,7 @@ CREATE TABLE ton_dsum1978 (
 , misc_flag TEXT
 , injuries INTEGER
 , fatalities INTEGER
-, frequency INTEGER
+, frequency REAL
 , edit_flag TEXT
 , sum_days_wkd INTEGER
 );
@@ -21533,7 +21533,7 @@ CREATE TABLE ton_dsum1979 (
 , misc_flag TEXT
 , injuries INTEGER
 , fatalities INTEGER
-, frequency INTEGER
+, frequency REAL
 , edit_flag TEXT
 , sum_days_wkd INTEGER
 );
@@ -21550,7 +21550,7 @@ CREATE TABLE ton_dsum1980 (
 , misc_flag TEXT
 , injuries INTEGER
 , fatalities INTEGER
-, frequency INTEGER
+, frequency REAL
 , edit_flag TEXT
 , sum_days_wkd INTEGER
 );
@@ -21567,7 +21567,7 @@ CREATE TABLE ton_dsum1981 (
 , misc_flag TEXT
 , injuries INTEGER
 , fatalities INTEGER
-, frequency INTEGER
+, frequency REAL
 , edit_flag TEXT
 );
 CREATE INDEX idx_ton_dsum1981_wvpermit ON ton_dsum1981 (wvpermit) /* Should have been UNIQUE. */;
@@ -22180,7 +22180,7 @@ CREATE TABLE ton_ssum1975 (
 , msha TEXT /* key*/
 , injuries INTEGER
 , fatalities INTEGER
-, frequency INTEGER
+, frequency REAL
 , edit_flag TEXT
 , sum_days_wkd INTEGER
 );
@@ -22199,7 +22199,7 @@ CREATE TABLE ton_ssum1976 (
 , msha TEXT /* key*/
 , injuries INTEGER
 , fatalities INTEGER
-, frequency INTEGER
+, frequency REAL
 , edit_flag TEXT
 , sum_days_wkd INTEGER
 );
@@ -22218,7 +22218,7 @@ CREATE TABLE ton_ssum1977 (
 , msha TEXT /* key*/
 , injuries INTEGER
 , fatalities INTEGER
-, frequency INTEGER
+, frequency REAL
 , edit_flag TEXT
 , sum_days_wkd INTEGER
 );
@@ -22237,7 +22237,7 @@ CREATE TABLE ton_ssum1978 (
 , msha TEXT /* key*/
 , injuries INTEGER
 , fatalities INTEGER
-, frequency INTEGER
+, frequency REAL
 , edit_flag TEXT
 , sum_days_wkd INTEGER
 );
@@ -22256,7 +22256,7 @@ CREATE TABLE ton_ssum1979 (
 , msha TEXT /* key*/
 , injuries INTEGER
 , fatalities INTEGER
-, frequency INTEGER
+, frequency REAL
 , edit_flag TEXT
 , sum_days_wkd INTEGER
 );
@@ -22275,7 +22275,7 @@ CREATE TABLE ton_ssum1980 (
 , msha TEXT /* key*/
 , injuries INTEGER
 , fatalities INTEGER
-, frequency INTEGER
+, frequency REAL
 , edit_flag TEXT
 , sum_days_wkd INTEGER
 );
@@ -22294,7 +22294,7 @@ CREATE TABLE ton_ssum1981 (
 , msha TEXT /* key*/
 , injuries INTEGER
 , fatalities INTEGER
-, frequency INTEGER
+, frequency REAL
 , edit_flag TEXT
 );
 CREATE INDEX idx_ton_ssum1981_wvpermit ON ton_ssum1981 (wvpermit) /* Should have been UNIQUE. */;
@@ -22589,14 +22589,14 @@ CREATE TABLE assess_assess_ipa (
 , union_ TEXT
 , insp_date TEXT
 , notice_date TEXT
-, orig_amount INTEGER
+, orig_amount REAL
 , filed_date TEXT
 , due_date TEXT
-, amt_paid INTEGER
-, reduced_amt INTEGER
+, amt_paid REAL
+, reduced_amt REAL
 , red_due_date TEXT
 , paid_date TEXT
-, amt_doe_col INTEGER
+, amt_doe_col REAL
 , appeal_type TEXT
 , appeal_date TEXT
 , meeting_date TEXT
@@ -22612,10 +22612,10 @@ CREATE TABLE assess_assess_ipa (
 , date_pp_due TEXT
 , flag_pp_done TEXT
 , col_ag_date TEXT
-, col_ag_amt INTEGER
+, col_ag_amt REAL
 , col_ag_done TEXT
 , uncoll_date TEXT
-, uncoll_amt INTEGER
+, uncoll_amt REAL
 , reasn_uncoll TEXT
 , today_date TEXT
 , edit_flag TEXT
@@ -22626,7 +22626,7 @@ CREATE TABLE assess_assess_ipa (
 , delinq_date TEXT
 , no_show_meet TEXT
 , flag_pp_del TEXT
-, balance_due INTEGER
+, balance_due REAL
 , balance_paid TEXT
 , delinq_let TEXT
 , dellet_date TEXT
@@ -22685,7 +22685,7 @@ CREATE TABLE assess_assess_ipa (
 , insp_permit TEXT /* key*/
 , insp_ov TEXT
 , flag_bkrpt TEXT
-, amt_not_col INTEGER
+, amt_not_col REAL
 , law_chapter TEXT
 , law_article TEXT
 , law_section INTEGER
@@ -22723,7 +22723,7 @@ CREATE TABLE assess_assess_ipa (
 , red_reason1 TEXT
 , red_reason2 TEXT
 , red_date TEXT
-, delinq_amt INTEGER
+, delinq_amt REAL
 , co_id INTEGER
 , flag_special TEXT
 , flag_reduced TEXT
@@ -22762,14 +22762,14 @@ CREATE TABLE assess_assess_pa (
 , insp_date TEXT
 , total_cited INTEGER
 , total_abated INTEGER
-, orig_amount INTEGER
+, orig_amount REAL
 , filed_date TEXT
 , due_date TEXT
-, amt_paid INTEGER
-, reduced_amt INTEGER
+, amt_paid REAL
+, reduced_amt REAL
 , red_due_date TEXT
 , paid_date TEXT
-, amt_doe_col INTEGER
+, amt_doe_col REAL
 , appeal_type TEXT
 , appeal_date TEXT
 , meeting_date TEXT
@@ -22785,10 +22785,10 @@ CREATE TABLE assess_assess_pa (
 , date_pp_due TEXT
 , flag_pp_done TEXT
 , col_ag_date TEXT
-, col_ag_amt INTEGER
+, col_ag_amt REAL
 , col_ag_done TEXT
 , uncoll_date TEXT
-, uncoll_amt INTEGER
+, uncoll_amt REAL
 , reasn_uncoll TEXT
 , today_date TEXT
 , edit_flag TEXT
@@ -22799,7 +22799,7 @@ CREATE TABLE assess_assess_pa (
 , delinq_date TEXT
 , no_show_meet TEXT
 , flag_pp_del TEXT
-, balance_due INTEGER
+, balance_due REAL
 , balance_paid TEXT
 , dummy TEXT
 , delinq_let TEXT
@@ -22888,7 +22888,7 @@ CREATE TABLE assess_assess_pa (
 , ch_red_on_pd TEXT
 , ch_meet_del TEXT
 , ch_week_red TEXT
-, delinq_amt INTEGER
+, delinq_amt REAL
 , flag_special TEXT
 , flag_08coll TEXT
 , flag_reduced TEXT
@@ -22896,7 +22896,7 @@ CREATE TABLE assess_assess_pa (
 , flag_10coll TEXT
 , pos1_company TEXT
 , flag_11coll TEXT
-, disputed_amt INTEGER
+, disputed_amt REAL
 , flag_12coll TEXT
 , filed_fy INTEGER
 , paid_fy INTEGER
@@ -22917,97 +22917,97 @@ CREATE INDEX idx_assess_assess_pa_co_id ON assess_assess_pa (co_id);
 CREATE INDEX idx_assess_assess_pa_insp_permit ON assess_assess_pa (insp_permit);
 CREATE TABLE assess_partpay_ipa (
   case_number TEXT /* key, no duplicates*/
-, amt_paid_1 INTEGER
-, doe_amt_1 INTEGER
-, colag_amt_1 INTEGER
+, amt_paid_1 REAL
+, doe_amt_1 REAL
+, colag_amt_1 REAL
 , dep_date_1 TEXT
 , dep_no_1 INTEGER
 , check_no_1 TEXT
 , paid_date_1 TEXT
 , acc_holdr_1 TEXT
-, amt_paid_2 INTEGER
-, doe_amt_2 INTEGER
-, colag_amt_2 INTEGER
+, amt_paid_2 REAL
+, doe_amt_2 REAL
+, colag_amt_2 REAL
 , dep_date_2 TEXT
 , dep_no_2 INTEGER
 , check_no_2 TEXT
 , paid_date_2 TEXT
 , acc_holdr_2 TEXT
-, amt_paid_3 INTEGER
-, doe_amt_3 INTEGER
-, colag_amt_3 INTEGER
+, amt_paid_3 REAL
+, doe_amt_3 REAL
+, colag_amt_3 REAL
 , dep_date_3 TEXT
 , dep_no_3 INTEGER
 , check_no_3 TEXT
 , paid_date_3 TEXT
 , acc_holdr_3 TEXT
-, amt_paid_4 INTEGER
-, doe_amt_4 INTEGER
-, colag_amt_4 INTEGER
+, amt_paid_4 REAL
+, doe_amt_4 REAL
+, colag_amt_4 REAL
 , dep_date_4 TEXT
 , dep_no_4 INTEGER
 , check_no_4 TEXT
 , paid_date_4 TEXT
 , acc_holdr_4 TEXT
-, amt_paid_5 INTEGER
-, doe_amt_5 INTEGER
-, colag_amt_5 INTEGER
+, amt_paid_5 REAL
+, doe_amt_5 REAL
+, colag_amt_5 REAL
 , dep_date_5 TEXT
 , dep_no_5 INTEGER
 , check_no_5 TEXT
 , paid_date_5 TEXT
 , acc_holdr_5 TEXT
-, amt_paid_6 INTEGER
-, doe_amt_6 INTEGER
-, colag_amt_6 INTEGER
+, amt_paid_6 REAL
+, doe_amt_6 REAL
+, colag_amt_6 REAL
 , dep_date_6 TEXT
 , dep_no_6 INTEGER
 , check_no_6 TEXT
 , paid_date_6 TEXT
 , acc_holdr_6 TEXT
-, amt_paid_7 INTEGER
-, doe_amt_7 INTEGER
-, colag_amt_7 INTEGER
+, amt_paid_7 REAL
+, doe_amt_7 REAL
+, colag_amt_7 REAL
 , dep_date_7 TEXT
 , dep_no_7 INTEGER
 , check_no_7 TEXT
 , paid_date_7 TEXT
 , acc_holdr_7 TEXT
-, amt_paid_8 INTEGER
-, doe_amt_8 INTEGER
-, colag_amt_8 INTEGER
+, amt_paid_8 REAL
+, doe_amt_8 REAL
+, colag_amt_8 REAL
 , dep_date_8 TEXT
 , dep_no_8 INTEGER
 , check_no_8 TEXT
 , paid_date_8 TEXT
 , acc_holdr_8 TEXT
-, amt_paid_9 INTEGER
-, doe_amt_9 INTEGER
-, colag_amt_9 INTEGER
+, amt_paid_9 REAL
+, doe_amt_9 REAL
+, colag_amt_9 REAL
 , dep_date_9 TEXT
 , dep_no_9 INTEGER
 , check_no_9 TEXT
 , paid_date_9 TEXT
 , acc_holdr_9 TEXT
-, amt_paid_10 INTEGER
-, doe_amt_10 INTEGER
-, colag_amt_10 INTEGER
+, amt_paid_10 REAL
+, doe_amt_10 REAL
+, colag_amt_10 REAL
 , dep_date_10 TEXT
 , dep_no_10 INTEGER
 , check_no_10 TEXT
 , paid_date_10 TEXT
 , acc_holdr_10 TEXT
-, amt_paid_11 INTEGER
-, doe_amt_11 INTEGER
-, colag_amt_11 INTEGER
+, amt_paid_11 REAL
+, doe_amt_11 REAL
+, colag_amt_11 REAL
 , dep_date_11 TEXT
 , dep_no_11 INTEGER
 , check_no_11 TEXT
 , paid_date_11 TEXT
 , acc_holdr_11 TEXT
-, amt_paid_12 INTEGER
-, doe_amt_12 INTEGER
-, colag_amt_12 INTEGER
+, amt_paid_12 REAL
+, doe_amt_12 REAL
+, colag_amt_12 REAL
 , paid_date_12 TEXT
 , due_date_1 TEXT
 , due_date_2 TEXT
@@ -23082,9 +23082,9 @@ CREATE TABLE assess_partpay_ipa (
 CREATE INDEX idx_assess_partpay_ipa_case_number ON assess_partpay_ipa (case_number) /* Should have been UNIQUE. */;
 CREATE TABLE assess_partpay_pa (
   case_number TEXT /* key*/
-, amt_paid INTEGER
-, doe_amt INTEGER
-, colag_amt INTEGER
+, amt_paid REAL
+, doe_amt REAL
+, colag_amt REAL
 , dep_date TEXT
 , dep_no INTEGER
 , check_no TEXT
@@ -23116,7 +23116,7 @@ CREATE TABLE assess_special_assess (
 , key_ TEXT /* key, no duplicates*/
 , wvpermit TEXT /* key*/
 , datecloseout TEXT
-, amount_due INTEGER
+, amount_due REAL
 , flag_issued TEXT
 , date_moved TEXT
 , year_assess INTEGER
@@ -24047,8 +24047,8 @@ CREATE TABLE inj_inj1982 (
 , occupation TEXT
 , jobtitle INTEGER
 , jobexp TEXT
-, exp INTEGER
-, totexp INTEGER
+, exp REAL
+, totexp REAL
 , acc_class TEXT
 , degree INTEGER
 , inj_date TEXT
@@ -24143,8 +24143,8 @@ CREATE TABLE inj_inj1983 (
 , occupation TEXT
 , jobtitle INTEGER
 , jobexp TEXT
-, exp INTEGER
-, totexp INTEGER
+, exp REAL
+, totexp REAL
 , acc_class TEXT
 , degree INTEGER
 , inj_date TEXT
@@ -24239,9 +24239,9 @@ CREATE TABLE inj_inj1984 (
 , age INTEGER
 , occupation TEXT
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , acc_class TEXT
 , injclass INTEGER
 , inj_date TEXT
@@ -24319,7 +24319,7 @@ CREATE TABLE inj_inj1984 (
 , flag14 TEXT
 , legit_flag TEXT
 , seam1 INTEGER
-, av_tot_empl INTEGER
+, av_tot_empl REAL
 , flag_lost INTEGER
 , pos1 TEXT
 , pos10 TEXT
@@ -24357,9 +24357,9 @@ CREATE TABLE inj_inj1985 (
 , age INTEGER
 , occupation TEXT
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , acc_class TEXT
 , injclass INTEGER
 , inj_date TEXT
@@ -24437,7 +24437,7 @@ CREATE TABLE inj_inj1985 (
 , flag14 TEXT
 , legit_flag TEXT
 , seam1 INTEGER
-, av_tot_empl INTEGER
+, av_tot_empl REAL
 , flag_lost INTEGER
 , flag_awards TEXT
 , pos1 TEXT
@@ -24477,9 +24477,9 @@ CREATE TABLE inj_inj1986 (
 , age INTEGER
 , occupation TEXT
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , acc_class TEXT
 , injclass INTEGER
 , inj_date TEXT
@@ -24557,7 +24557,7 @@ CREATE TABLE inj_inj1986 (
 , flag16 TEXT
 , excused TEXT
 , seam1 INTEGER
-, av_tot_empl INTEGER
+, av_tot_empl REAL
 , flag_lost INTEGER
 , flag_awards TEXT
 , pos1 TEXT
@@ -24597,9 +24597,9 @@ CREATE TABLE inj_inj1987 (
 , age INTEGER
 , occupation TEXT
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , acc_class TEXT
 , injclass INTEGER
 , inj_date TEXT
@@ -24677,7 +24677,7 @@ CREATE TABLE inj_inj1987 (
 , flag16 TEXT
 , excused TEXT
 , seam1 INTEGER
-, av_tot_empl INTEGER
+, av_tot_empl REAL
 , flag_lost INTEGER
 , flag_awards TEXT
 , pos1 TEXT
@@ -24718,9 +24718,9 @@ CREATE TABLE inj_inj1988 (
 , age INTEGER
 , occupation TEXT
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , acc_class TEXT
 , injclass INTEGER
 , inj_date TEXT
@@ -24798,7 +24798,7 @@ CREATE TABLE inj_inj1988 (
 , flag16 TEXT
 , excused TEXT
 , seam1 INTEGER
-, av_tot_empl INTEGER
+, av_tot_empl REAL
 , flag_lost INTEGER
 , flag_awards TEXT
 , pos1 TEXT
@@ -24845,9 +24845,9 @@ CREATE TABLE inj_inj1989 (
 , age INTEGER
 , occupation TEXT
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , acc_class TEXT
 , injclass INTEGER
 , inj_date TEXT
@@ -24925,7 +24925,7 @@ CREATE TABLE inj_inj1989 (
 , flag16 TEXT
 , excused TEXT
 , seam1 INTEGER
-, av_tot_empl INTEGER
+, av_tot_empl REAL
 , flag_lost INTEGER
 , flag_awards TEXT
 , pos1 TEXT
@@ -24974,9 +24974,9 @@ CREATE TABLE inj_inj1990 (
 , age INTEGER
 , occupation TEXT
 , jobtitle INTEGER
-, jobexp INTEGER
-, exp INTEGER
-, totexp INTEGER
+, jobexp REAL
+, exp REAL
+, totexp REAL
 , acc_class TEXT
 , injclass INTEGER
 , inj_date TEXT
@@ -25054,7 +25054,7 @@ CREATE TABLE inj_inj1990 (
 , flag16 TEXT
 , excused TEXT
 , seam1 INTEGER
-, av_tot_empl INTEGER
+, av_tot_empl REAL
 , flag_lost INTEGER
 , flag_awards TEXT
 , pos1 TEXT
@@ -26172,7 +26172,7 @@ CREATE TABLE inspect_cjsabit1997 (
 , jsa_insp INTEGER
 , bit_insp INTEGER
 , comb_insp INTEGER
-, hours INTEGER
+, hours REAL
 , insp_no_ov INTEGER
 , no_miners INTEGER
 , grant_act_cd INTEGER
@@ -27881,7 +27881,7 @@ CREATE TABLE inspect_djsabit1997 (
 , jsa_insp INTEGER
 , bit_insp INTEGER
 , comb_insp INTEGER
-, hours INTEGER
+, hours REAL
 , insp_no_ov INTEGER
 , no_miners INTEGER
 , grant_act_cd INTEGER
@@ -27968,7 +27968,7 @@ CREATE TABLE inspect_jsabit1995 (
 , jsa_insp INTEGER
 , bit_insp INTEGER
 , comb_insp INTEGER
-, hours INTEGER
+, hours REAL
 , no_miners INTEGER
 , grant_act_cd INTEGER
 , grant_ref_no TEXT
@@ -28060,7 +28060,7 @@ CREATE TABLE inspect_jsabit1996 (
 , jsa_insp INTEGER
 , bit_insp INTEGER
 , comb_insp INTEGER
-, hours INTEGER
+, hours REAL
 , no_miners INTEGER
 , grant_act_cd INTEGER
 , grant_ref_no TEXT
@@ -28152,7 +28152,7 @@ CREATE TABLE inspect_jsabit1997 (
 , jsa_insp INTEGER
 , bit_insp INTEGER
 , comb_insp INTEGER
-, hours INTEGER
+, hours REAL
 , no_miners INTEGER
 , grant_act_cd INTEGER
 , grant_ref_no TEXT
@@ -28249,7 +28249,7 @@ CREATE TABLE inspect_jsabit1998 (
 , jsa_insp INTEGER
 , bit_insp INTEGER
 , comb_insp INTEGER
-, hours INTEGER
+, hours REAL
 , no_miners INTEGER
 , grant_act_cd INTEGER
 , grant_ref_no TEXT
@@ -28348,7 +28348,7 @@ CREATE TABLE inspect_jsabit1999 (
 , jsa_insp INTEGER
 , bit_insp INTEGER
 , comb_insp INTEGER
-, hours INTEGER
+, hours REAL
 , no_miners INTEGER
 , grant_act_cd INTEGER
 , grant_ref_no TEXT
@@ -28447,7 +28447,7 @@ CREATE TABLE inspect_jsabit2000 (
 , jsa_insp INTEGER
 , bit_insp INTEGER
 , comb_insp INTEGER
-, hours INTEGER
+, hours REAL
 , no_miners INTEGER
 , grant_act_cd INTEGER
 , grant_ref_no TEXT
@@ -28546,7 +28546,7 @@ CREATE TABLE inspect_jsabit2001 (
 , jsa_insp INTEGER
 , bit_insp INTEGER
 , comb_insp INTEGER
-, hours INTEGER
+, hours REAL
 , no_miners INTEGER
 , grant_act_cd INTEGER
 , grant_ref_no TEXT
@@ -28943,7 +28943,7 @@ CREATE TABLE inspect_njsabit1997 (
 , jsa_insp INTEGER
 , bit_insp INTEGER
 , comb_insp INTEGER
-, hours INTEGER
+, hours REAL
 , insp_no_ov INTEGER
 , no_miners INTEGER
 , grant_act_cd INTEGER
@@ -31156,7 +31156,7 @@ CREATE TABLE inspect_qjsabit1997 (
 , jsa_insp INTEGER
 , bit_insp INTEGER
 , comb_insp INTEGER
-, hours INTEGER
+, hours REAL
 , insp_no_ov INTEGER
 , no_miners INTEGER
 , grant_act_cd INTEGER
@@ -32515,7 +32515,7 @@ CREATE TABLE inspect_sjsabit1997 (
 , jsa_insp INTEGER
 , bit_insp INTEGER
 , comb_insp INTEGER
-, hours INTEGER
+, hours REAL
 , insp_no_ov INTEGER
 , no_miners INTEGER
 , grant_act_cd INTEGER
@@ -34452,7 +34452,7 @@ CREATE TABLE inspect_tjsabit1997 (
 , jsa_insp INTEGER
 , bit_insp INTEGER
 , comb_insp INTEGER
-, hours INTEGER
+, hours REAL
 , insp_no_ov INTEGER
 , no_miners INTEGER
 , grant_act_cd INTEGER
