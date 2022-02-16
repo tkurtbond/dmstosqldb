@@ -1,0 +1,11 @@
+#! /usr/bin/env bash
+# Count the number of issues that dmssqldb noted in converting a set of files.
+if [[ -n $1 ]]
+then
+    log_file="$1"
+else
+    log_dir=/Volumes/MHSTWork/work/specific
+    log_file=$(ls $log_dir/process_sis_dtas_*.log | sort -r | head -1)
+fi
+
+grep -a '^???>' $log_file | wc -l
