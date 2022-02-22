@@ -109,6 +109,11 @@ available.  Its subsections are separated by commas.
     doesn't exist that can't be determined.
 * ``link_file_data`` — The field in the foreign field from which to
   get the data.
+* ``link_source_exp`` — The field has a "linkage source expression",
+  which is an expression that may have multiple string constants and
+  references to field identifiers.  The presence of a linkage source
+  expression prevents us from creating a foreign key constraint for
+  that virtual field.
 
 Programs Provided
 =================

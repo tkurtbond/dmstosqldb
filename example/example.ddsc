@@ -1,4 +1,4 @@
-22-Feb-22 12:59 PM                                                      Page 1
+22-Feb-22 05:39 PM                                                      Page 1
                   MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                             EXAMPLE DOUBLE DSC LIST
@@ -51,7 +51,7 @@ Fld  Location   Len Explanation                    Field Name      Flags   DP
  15)   62,63      2 Unnamed Field                                 (U IT  )
      <Explanation>     <No mask>                        <No prefix>
 
-22-Feb-22 12:59 PM                                                      Page 2
+22-Feb-22 05:39 PM                                                      Page 2
                   MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                             EXAMPLE DOUBLE DSC LIST
@@ -93,6 +93,9 @@ Fld  Location   Len Explanation                    Field Name      Flags   DP
      "Value by K1"     <No mask>                        <No prefix>
 
  27)   64,68      5 Not a Number                   .NOT_NUM       (U  T  )
+     <Explanation>     <No mask>                        <No prefix>
+
+ 28)  Path 2     20 OCODE Desc via LSE             .OCODE_LSE     (   T  )
      <Explanation>     <No mask>                        <No prefix>
 
 

@@ -326,7 +326,7 @@ for field in dms_file.fields_by_name.values(): #??? Do we need the .values()?
         #     (And should be blank in that case.) It can also be specified as a field identifier or as "K<num>" where "<num>" is a key 
         #     index number.  (K0 represents the primary key.)
         if field.linkage.linkage_source_exp != '' : # Oh, bloody hell it has a LINKAGE SOURCE EXPRESSION!
-            print (f'???> virtual field {field.name} (field #{field.number}) has an LINK SOURCE EXPRESSION!  Abandoning virtual field processing.')
+            print (f'???> virtual field {field.name} (field #{field.number}) has an LINKAGE SOURCE EXPRESSION: \'{field.linkage.linkage_source_exp}\'!  Abandoning virtual field processing.')
             continue
 
         link_key = field.linkage.link_key

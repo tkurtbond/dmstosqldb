@@ -66,6 +66,12 @@ The Fields in EXAMPLE.DSC
   the way.)
 * ``.NOT_NUM`` is an overlay on ``.UNSCALED_NUM`` to make it easy to
   put a non-numeric value into ``.UNSCALED_NUM``.
+* ``.OCODE_LSE`` is a virtual field that uses a “linkage source
+  expression” instead of specifying a field identifier for the field
+  in the current file to use for the key to look up in the foreign
+  file.  It is an expression that may refer to multiple string
+  constants and multiple field identifiers, and we can't do anything
+  with that, so we abandon virtual field processing when one is found.
 
 The Data in EXAMPLE.DTA
 =======================
@@ -105,7 +111,8 @@ and then issue the following SQL select statement.
 .. code:: sql
 
     select example.key_, example.text, codes.description as code_desc,
-           codes.item, codes2.description as desc_by_pk, codes2.value as value_by_k1
+           codes.item, codes2.description as desc_by_pk,
+           codes2.value as value_by_k1
     from example join codes on (example.code = codes.code) 
     join codes as codes2 on (example.code = codes2.vcode);
 
