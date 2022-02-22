@@ -61,7 +61,8 @@ Format of the field definitions file
 The format of the field definition file is pretty simple.
 
 * The first line is the name of the POISE DMS ``.DSC`` file from which
-  it was generated.
+  it was generated, followed by the logical record length, separated
+  by an upright bar.
 * The other lines are definitions for each field in the file.  Each
   contains sections of information, separated by the upright bar
   character.  The lines are of the form::
