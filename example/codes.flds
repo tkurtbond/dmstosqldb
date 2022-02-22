@@ -1,4 +1,4 @@
-$1$DIA5:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES.DSC|41
+DUA300:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES.DSC|41
 1|.CODE|1|2|0|non-updatable,non-numeric,initial entry,non-date,key,no duplicate keys,primary key|
 2|.DESCRIPTION|3|20|0|non-numeric,initial entry,non-date|
 3|.ITEM|23|8|0|non-numeric,initial entry,non-date|

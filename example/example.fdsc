@@ -1,5 +1,5 @@
-15-Feb-22 11:19 AM                                                      Page 1
-                  MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
+22-Feb-22 12:59 PM                                                      Page 1
+                  MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                              EXAMPLE FULL DSC LIST
 
@@ -34,7 +34,7 @@ Field 4:     .CODE_DESC
   Path to actual data:
      Field .CODE in current file
        locates key .CODE in CODES
-         (MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES)
+         (MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES)
        where data comes from field .DESCRIPTION
 
 Field 5:     .DATE_MDY       
@@ -53,8 +53,8 @@ Field 6:     .DATE_YMD
   5) Initial? YES                           10) Numeric? YES/DATE=YMD
                                             11) Decimal: 0
 
-15-Feb-22 11:19 AM                                                      Page 2
-                  MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
+22-Feb-22 12:59 PM                                                      Page 2
+                  MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                              EXAMPLE FULL DSC LIST
 
@@ -108,8 +108,8 @@ Field 13:    .DATE_YMD_DAY
   4) Prompt : <Explanation>                  9) EditMsk: <None>
   5) Initial? NO                            10) Numeric? NO
 
-15-Feb-22 11:19 AM                                                      Page 3
-                  MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
+22-Feb-22 12:59 PM                                                      Page 3
+                  MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                              EXAMPLE FULL DSC LIST
 
@@ -163,8 +163,8 @@ Field 20:    .ALTPREFIX
   4) Prompt : <Explanation>                  9) EditMsk: <None>
   5) Initial? NO                            10) Numeric? NO
 
-15-Feb-22 11:19 AM                                                      Page 4
-                  MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
+22-Feb-22 12:59 PM                                                      Page 4
+                  MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                              EXAMPLE FULL DSC LIST
 
@@ -184,7 +184,7 @@ Field 22:    .ITEM
   Path to actual data:
      Field .CODE in current file
        locates key .CODE in CODES
-         (MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES)
+         (MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES)
        where data comes from field .ITEM
 
 Field 23:    .OCODE          
@@ -203,7 +203,7 @@ Field 24:    .OCODEDESC
   Path to actual data:
      Field .OCODE in current file
        locates key .OCODE in OCODES
-         (MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]OCODES)
+         (MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]OCODES)
        where data comes from field .DESCRIPTION
 
 Field 25:    .DESC_BY_PK     
@@ -215,11 +215,11 @@ Field 25:    .DESC_BY_PK
   Path to actual data:
      Field .CODE in current file
        locates primary key in CODES
-         (MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES)
+         (MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES)
        where data comes from field .DESCRIPTION
 
-15-Feb-22 11:19 AM                                                      Page 5
-                  MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
+22-Feb-22 12:59 PM                                                      Page 5
+                  MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                              EXAMPLE FULL DSC LIST
 
@@ -232,7 +232,7 @@ Field 26:    .VALUE_BY_K1
   Path to actual data:
      Field .CODE in current file
        locates key K1 in CODES
-         (MPL$DATA:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES)
+         (MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES)
        where data comes from field .VALUE
 
 Field 27:    .NOT_NUM        
