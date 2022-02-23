@@ -94,23 +94,23 @@ files that virtual fields link to.  It can be blank if the field is
 not a virtual field, or if information about the linkage files is not
 available.  Its subsections are separated by commas.
 
-* ``link_file_name`` — The complete MS file specification for the
+* ``link_file_name`` - The complete MS file specification for the
   foreign file which is linked.
-* ``link_key`` — The field in the main file that is used to look up
+* ``link_key`` - The field in the main file that is used to look up
   the record in the foreign file.
-* ``link_file_key`` — The key in the foreign file used to look up the
+* ``link_file_key`` - The key in the foreign file used to look up the
   record.
-  - **Note 1:** This can be a field number, since fields do not have
+  - **Note 1:** This can be a field number, since fields do not have
     to have a field name.
-  - **Note 2:** This can be blank, if the foreign file does not
+  - **Note 2:** This can be blank, if the foreign file does not
     actually exist, and the ``link_file_key`` was blank in the main
     file.  If the ``link_file_key`` is blank it indicates it defaults
     to the primary key of the foreign file, but finding out what that
     is requires reading the linkage file, and if the linkage file
     doesn't exist that can't be determined.
-* ``link_file_data`` — The field in the foreign field from which to
+* ``link_file_data`` - The field in the foreign field from which to
   get the data.
-* ``link_source_exp`` — The field has a "linkage source expression",
+* ``link_source_exp`` - The field has a "linkage source expression",
   which is an expression that may have multiple string constants and
   references to field identifiers.  The presence of a linkage source
   expression prevents us from creating a foreign key constraint for
