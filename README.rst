@@ -58,7 +58,8 @@ in :file:`example.dta` link.
 Format of the field definitions file
 ====================================
 
-The format of the field definition file is pretty simple.
+The format of the field definition file produced by Variant 2 of
+:cmd:`DMSFIELDS` is pretty simple:
 
 * The first line is the name of the POISE DMS ``.DSC`` file from which
   it was generated, followed by the logical record length, separated
