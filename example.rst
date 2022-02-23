@@ -66,12 +66,16 @@ The Fields in EXAMPLE.DSC
   the way.)
 * ``.NOT_NUM`` is an overlay on ``.UNSCALED_NUM`` to make it easy to
   put a non-numeric value into ``.UNSCALED_NUM``.
-* ``.OCODE_LSE`` is a virtual field that uses a “linkage source
-  expression” instead of specifying a field identifier for the field
+* ``.OCODE_LSE`` is a virtual field that uses a "linkage source
+  expression" instead of specifying a field identifier for the field
   in the current file to use for the key to look up in the foreign
   file.  It is an expression that may refer to multiple string
   constants and multiple field identifiers, and we can't do anything
   with that, so we abandon virtual field processing when one is found.
+  See "DMS-Plus System Reference Manual Volume 2" (REFV2), "Chapter 8
+  DESCRIBE for Traditional POISE Files", "ADD Option", "Virtual
+  Fields", in the section "Field in current file to key on", in the
+  subsection "Alternate response to prompt", p. 8-18 and 8-19.
 
 The Data in EXAMPLE.DTA
 =======================
@@ -81,7 +85,7 @@ The Data in EXAMPLE.DTA
   - Has a negative number in ``UNSCALED_NUM``.  Notice that in the
     .DTA file the minus sign is separated from the number by blanks.
 * Record 3
-  - Has the letters “``N a N``” in ``.UNSCALED_NUM``, as an example that
+  - Has the letters "``N a N``" in ``.UNSCALED_NUM``, as an example that
     numeric fields can non-numeric data in them.  This sometimes
     happens as a mistake when entering data in overlays.
 * Record 4 is deleted.
