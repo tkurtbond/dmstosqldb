@@ -2,6 +2,30 @@
 
 # You can pass the name of a specific subdirectory to use in $1.
 
+incf () {
+    # Construct a filename from PREFIX, "_YYYY-MM-DD",  optionally _N (where N
+    # is 1 or greater) if the filename already exists, and optionally SUFFIX.
+    # Example: "incf file .tar.gz" results in "file_2021-07-07.tar.gz", or
+    # "file_2021-07-07_N.tar.gz" if "file_2021-07-07.tar.gz" already exists,
+    # where N is 1 or greater.
+    local prefix suffix fileprefix i testname sep1 sep2
+    prefix="$1"
+    suffix="$2"
+    sep1="_"
+    sep2="_"
+    fileprefix="${prefix}${sep1}$(date +%F)"
+    let i=0
+    # The zeroth filename doesn't have the number.
+    testname="${fileprefix}${suffix}"
+    while true
+    do
+      [[ ! -e "$testname" ]] && break
+      ((i++))
+      testname="${fileprefix}${sep2}${i}${suffix}"
+    done
+    echo "$testname"
+}
+
 # Because of hysterial raisons, it is possible for two .DTA files with
 # the same name to exist in directories with the same name on
 # different devices.  So, we need to unzip the zip files with the .DTA
@@ -18,10 +42,13 @@
 
 zips_dir=/Volumes/MHSTWork/transfer/$sub_dir
 data_dir=/Volumes/MHSTWork/data/$sub_dir
+work_dir=/Volumes/MHSTWork/work/$sub_dir
+log_file=$(incf $work_dir/Log.unpack_sis_zips)
+
 
 [[ -d $data_dir ]] || mkdir -p $data_dir
 
-find $zips_dir -name \*-\*.zip |
+(find $zips_dir -name \*-\*.zip |
     while read zipname
     do
         echo zipname: $zipname
@@ -32,4 +59,5 @@ find $zips_dir -name \*-\*.zip |
         [[ -d $unzipping_dir ]] || mkdir $unzipping_dir
         (cd $unzipping_dir && unzip $zipname)
     done
-(cd $data_dir && unzip $zips_dir/field_info.zip)
+ (cd $data_dir && unzip $zips_dir/field_info.zip)) 2>&1 |
+    tee $log_file

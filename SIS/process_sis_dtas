@@ -4,6 +4,18 @@
 # You can pass additional arguments to the process_dtas script as parameters
 # to this script.  They should be be command options.
 
+#!WARNING!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+#
+# Because the SIS data does contain Personally Identifiable
+# Information, such as Social Security Numbers, running dmstosqldb on
+# a file with such data may result in error output that includes PII,
+# if an error occurs processing a field.
+#
+# Because of that this script is very careful to put the log file
+# under the same directory hierarchy as the data itself.  Preferably
+# this should be an encrypted volume or disk image.
+#!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
 # This script runs process_dtas, setting things up to match the
 # specific setup of the files exported from the Safety Information
 # System.  If you are not working with those files this script will
