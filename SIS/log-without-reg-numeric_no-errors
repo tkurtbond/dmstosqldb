@@ -1,0 +1,6 @@
+#! /usr/bin/env bash
+
+grep "^???" process_sis_dtas_2022-02-26.log |
+    grep -v "^???-" |
+    grep -v "field reg" |
+    grep -v "field numeric_no"
