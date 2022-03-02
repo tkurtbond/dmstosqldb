@@ -16580,7 +16580,6 @@ CREATE TABLE inspect_grant_act (
 , grant_act_dd INTEGER
 , grant_act_yy INTEGER
 , week_of_year INTEGER
-, key_ INTEGER /* key, no duplicates*/
 , grant_ref_no TEXT
 , empl_non_num TEXT
 , grcd_non_num TEXT
@@ -16590,7 +16589,6 @@ CREATE TABLE inspect_grant_act (
 , other_persns INTEGER
 , no_c_mnrs INTEGER
 , no_q_mnrs INTEGER
-, date_empl INTEGER
 , edit_flag TEXT
 , flag_incl TEXT
 , initials TEXT
@@ -16606,7 +16604,6 @@ CREATE TABLE inspect_grant_act (
 CREATE INDEX idx_inspect_grant_act_grant_act_dt ON inspect_grant_act (grant_act_dt);
 CREATE INDEX idx_inspect_grant_act_empl_id ON inspect_grant_act (empl_id);
 CREATE INDEX idx_inspect_grant_act_last_name ON inspect_grant_act (last_name);
-CREATE INDEX idx_inspect_grant_act_key_ ON inspect_grant_act (key_) /* Should have been UNIQUE. */;
 CREATE TABLE inspect_grant_act2 (
   grant_act_dt TEXT /* key*/
 , empl_id INTEGER /* key*/
@@ -16618,7 +16615,6 @@ CREATE TABLE inspect_grant_act2 (
 , grant_act_dd INTEGER
 , grant_act_yy INTEGER
 , week_of_year INTEGER
-, key_ INTEGER /* key, no duplicates*/
 , edit_flag TEXT
 , key40 TEXT
 , key24 TEXT
@@ -16635,7 +16631,6 @@ CREATE TABLE inspect_grant_act2 (
 CREATE INDEX idx_inspect_grant_act2_grant_act_dt ON inspect_grant_act2 (grant_act_dt);
 CREATE INDEX idx_inspect_grant_act2_empl_id ON inspect_grant_act2 (empl_id);
 CREATE INDEX idx_inspect_grant_act2_last_name ON inspect_grant_act2 (last_name);
-CREATE INDEX idx_inspect_grant_act2_key_ ON inspect_grant_act2 (key_) /* Should have been UNIQUE. */;
 CREATE TABLE inspect_grant_act3 (
   grant_act_dt TEXT /* key*/
 , empl_id INTEGER /* key*/
@@ -16647,7 +16642,6 @@ CREATE TABLE inspect_grant_act3 (
 , grant_act_dd INTEGER
 , grant_act_yy INTEGER
 , week_of_year INTEGER
-, key_ INTEGER /* key, no duplicates*/
 , beg_date TEXT
 , end_date TEXT
 , no_miners INTEGER
@@ -16689,7 +16683,6 @@ CREATE TABLE inspect_grant_act3 (
 , no_c_mines INTEGER
 , no_q_mines INTEGER
 , no_mines INTEGER
-, date_empl INTEGER
 , edit_flag TEXT
 , flag_incl TEXT
 , initials TEXT
@@ -16701,7 +16694,6 @@ CREATE TABLE inspect_grant_act3 (
 CREATE INDEX idx_inspect_grant_act3_grant_act_dt ON inspect_grant_act3 (grant_act_dt);
 CREATE INDEX idx_inspect_grant_act3_empl_id ON inspect_grant_act3 (empl_id);
 CREATE INDEX idx_inspect_grant_act3_last_name ON inspect_grant_act3 (last_name);
-CREATE INDEX idx_inspect_grant_act3_key_ ON inspect_grant_act3 (key_) /* Should have been UNIQUE. */;
 CREATE TABLE inspect_grantstr (
   grant_ref_no TEXT /* key, no duplicates*/
 , grant_desc TEXT
@@ -20101,7 +20093,6 @@ CREATE TABLE inspect_prev_grant_act (
 , grant_act_dd INTEGER
 , grant_act_yy INTEGER
 , week_of_year INTEGER
-, key_ INTEGER /* key, no duplicates*/
 , grant_ref_no TEXT
 , empl_non_num TEXT
 , grcd_non_num TEXT
@@ -20111,7 +20102,6 @@ CREATE TABLE inspect_prev_grant_act (
 , other_persns INTEGER
 , no_c_mnrs INTEGER
 , no_q_mnrs INTEGER
-, date_empl INTEGER
 , edit_flag TEXT
 , flag_incl TEXT
 , initials TEXT
@@ -20127,7 +20117,6 @@ CREATE TABLE inspect_prev_grant_act (
 CREATE INDEX idx_inspect_prev_grant_act_grant_act_dt ON inspect_prev_grant_act (grant_act_dt);
 CREATE INDEX idx_inspect_prev_grant_act_empl_id ON inspect_prev_grant_act (empl_id);
 CREATE INDEX idx_inspect_prev_grant_act_last_name ON inspect_prev_grant_act (last_name);
-CREATE INDEX idx_inspect_prev_grant_act_key_ ON inspect_prev_grant_act (key_) /* Should have been UNIQUE. */;
 CREATE TABLE inspect_prev_grant_act1 (
   grant_act_dt TEXT /* key*/
 , empl_id INTEGER /* key*/
@@ -20139,7 +20128,6 @@ CREATE TABLE inspect_prev_grant_act1 (
 , grant_act_dd INTEGER
 , grant_act_yy INTEGER
 , week_of_year INTEGER
-, key_ INTEGER /* key, no duplicates*/
 , beg_date TEXT
 , end_date TEXT
 , no_miners INTEGER
@@ -20181,7 +20169,6 @@ CREATE TABLE inspect_prev_grant_act1 (
 , no_c_mines INTEGER
 , no_q_mines INTEGER
 , no_mines INTEGER
-, date_empl INTEGER
 , edit_flag TEXT
 , flag_incl TEXT
 , initials TEXT
@@ -20192,7 +20179,6 @@ CREATE TABLE inspect_prev_grant_act1 (
 CREATE INDEX idx_inspect_prev_grant_act1_grant_act_dt ON inspect_prev_grant_act1 (grant_act_dt);
 CREATE INDEX idx_inspect_prev_grant_act1_empl_id ON inspect_prev_grant_act1 (empl_id);
 CREATE INDEX idx_inspect_prev_grant_act1_last_name ON inspect_prev_grant_act1 (last_name);
-CREATE INDEX idx_inspect_prev_grant_act1_key_ ON inspect_prev_grant_act1 (key_) /* Should have been UNIQUE. */;
 CREATE TABLE inspect_qinspec1994 (
   record_id TEXT /* key, no duplicates*/
 , wvpermit TEXT /* key*/
@@ -23334,7 +23320,7 @@ CREATE TABLE cert_cert_print (
 , issued_yyyy INTEGER
 , expired_yyyy INTEGER
 , control_pre TEXT
-, control_seq INTEGER
+, control_seq TEXT
 , move_profile TEXT
 , date_added TEXT
 , user_added TEXT
@@ -23414,7 +23400,7 @@ CREATE TABLE cert_cert_print_archive (
 , issued_yyyy INTEGER
 , expired_yyyy INTEGER
 , control_pre TEXT
-, control_seq INTEGER
+, control_seq TEXT
 , move_profile TEXT
 , date_added TEXT
 , user_added TEXT
