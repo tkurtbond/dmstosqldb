@@ -14,25 +14,26 @@ program :cmd:`DMSFIELDS` from the POISE DMS ``.DSC`` file associated
 with the ``.DTA`` file, and creates a table and associated indexes in
 an SQLite3_ database using the Python standard library `module
 sqlite3`_ then reads all the data from the ``.DTA`` file and inserts
-it into the table.  It comes with a few other scripts for processing
-``.DTA`` files and their associated field definition files, and a
-small example ``.DTA`` file and ``.flds`` file showing many of
+it into the table.  It comes with a few other :cmd:`bash` scripts for
+processing ``.DTA`` files and their associated field definition files,
+and a small example ``.DTA`` file and ``.flds`` file showing many of
 :cmd:`dmstosqldb`\ 's features along with supporting documentation
 about the example ``.DTA`` file.  Foreign key constraints are created
 to document the relations between files expressed as virtual fields in
 the POISE DMS ``.DTA`` files.  The same information can be used to
 produce diagrams showing the relationships between files, but if you
 have hundreds of files the density of the diagram might make it less
-than useful. 
+than useful.
 
 Requirements
 ============
 
 Make sure you have a recent version of Python_ installed as
 :cmd:`python3`.  :cmd:`dmstosqldb` and associated scripts assume a
-Unix style [#unix]_ environment, with bash_.  It is useful to have the
-`SQLite3 command line shell`_, :cmd:`sqlite3`, which allows you to
-interactively examine the example database.
+Unix style [#unix]_ environment, with bash_, but equivalents could be
+developed for Windows.  It is useful to have the `SQLite3 command line
+shell`_, :cmd:`sqlite3`, which allows you to interactively examine the
+example database.
 
 .. _Python: https://www.python.org/
 .. _bash: https://www.gnu.org/software/bash/
@@ -220,7 +221,7 @@ To do this with a database that does not allow turning off the foreign
 key constraints you have two approaches:
 
 1.  Add all the tables first without the foreign key constraints and
-    then add the foriegn key constraints at the end using SQL ``ALTER
+    then add the foreign key constraints at the end using SQL ``ALTER
     TABLE`` commands.
 2.  Create all the ``CREATE`` statements with the foreign key
     constraints from the ``.flds`` files, saving the dependency
