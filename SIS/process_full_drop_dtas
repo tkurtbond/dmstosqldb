@@ -1,7 +1,0 @@
-#! /usr/bin/env bash
-
-./process_sis_dtas \
-    -D /Volumes/MHSTWork/data/full-drop \
-    -W /Volumes/MHSTWork/work/full-drop \
-    -d full-drop.db \
-    -P ../ 

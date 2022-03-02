@@ -1,7 +1,0 @@
-#! /usr/bin/env bash
-
-./process_sis_dtas \
-    -D /Volumes/MHSTWork/data/specific-few-files \
-    -W /Volumes/MHSTWork/work/specific-few-files \
-    -d specific-few-files.db \
-    -P ../ 

@@ -1,7 +1,0 @@
-#! /usr/bin/env bash
-#!> just_dmines - Run dmstosqldb on dmines.dta for debugging
-../dmstosqldb --use-directories --drop-directories=1 --verbose --debug --debug\
-              /Volumes/MHSTWork/work/specific/dmines.db \
-              /Volumes/MHSTWork/data/specific/dua1/mines/deep/dmines.flds \
-              /Volumes/MHSTWork/data/specific/dua1/mines/deep/dmines.dta \
-              "$@" 2>&1 | tee /Volumes/MHSTWork/work/specific/dmines.log
