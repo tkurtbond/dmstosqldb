@@ -62,6 +62,13 @@ There are also corresponding files for :file:`codes.dta` and
 :file:`ocodes.dta`, which are the files to which the virtual fields
 in :file:`example.dta` link.
 
+The file :file:`example.rst` discusses some of the features of
+:file:`example.dta` relevant to :cmd:`dmstosqldb`.  The file
+:file:`example-graph.pdf` contains a simple graph relations inherent
+in the virtual fields of :file:`example.dta`, :file:`codes.dta`, and
+:file:`ocodes.dta`, generated from data produced by running
+:cmd:`dmstosqldb` on those files.
+
 Format of the field definitions file
 ====================================
 
