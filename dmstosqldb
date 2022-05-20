@@ -30,6 +30,7 @@ parser.add_argument ('--use-device', '-V', dest='use_device', action='store_true
 parser.add_argument ('--use-directories', '-U', dest='use_directories', action='store_true', help='Use the VMS directory names to create the table name.')
 parser.add_argument ('--drop-directories', '-D', dest='drop_directories', default=0, type=int, help='Drop N directories from original VMS data file name to create the table name.')
 parser.add_argument ('--no-drop-table', '-N', dest='drop_table', action='store_false', help='Do not drop existing any existing table before creating the table.')
+parser.add_argument ('--no-code-prefixes', '-c', dest='use_code_prefixes', action='store_false', help='Do not prepend code prefixes to field values.')
 
 args = parser.parse_args ()
 
@@ -184,7 +185,7 @@ class DMS_Linkage:              # Information about linkages in virtual fields.
         return self.__str__ ()
 
 class DMS_Field:                # Information about a POISE DMS field.
-    def __init__ (self, number, name, location, length, scale, flags, linkage):
+    def __init__ (self, number, name, location, length, scale, flags, linkage, code_prefix):
         self.number = number           # Field number
         self.name = name               # Field name (could be the empty string, if it is an unnamed field.)
         self.location = location       # Starting location in the record, counting from 1.
@@ -192,8 +193,9 @@ class DMS_Field:                # Information about a POISE DMS field.
         self.scale = scale             # How many decimal points does it have if it is a number.
         self.flags = set (flags)       # Other information about the field.
         self.linkage = linkage         # Information about linkage in a virtual field.
+        self.code_prefix = code_prefix # Code Prefix for field, or None
     def __str__ (self):
-        return f'DMS_Field(number={self.number},name="{self.name}",location={self.location},length={self.length},scale={self.scale},flags={self.flags},linkage={self.linkage})'
+        return f'DMS_Field(number={self.number},name="{self.name}",location={self.location},length={self.length},scale={self.scale},flags={self.flags},linkage={self.linkage},code_prefix={self.code_prefix})'
     def __repr__ (self):
         return self.__str__ ()
     def is_numeric (self):
@@ -212,6 +214,11 @@ class DMS_Field:                # Information about a POISE DMS field.
         # Unused fields, which are reserved for future use, have
         # location of 1 and a length of 0.
         return self.location == 1 and self.length == 0
+    def has_code_prefix (self):
+        if not self.code_prefix:
+            return False
+        else:
+            return self.code_prefix
 
 # Contains information about foreign keys.
 class Foreign_Key:
@@ -234,7 +241,7 @@ def read_fields_file (fields_file):
         fields = []
         for line in f:
             line = line.rstrip()
-            [number, name, location, length, scale, flags, linkage] = line.split ('|')
+            [number, name, location, length, scale, flags, linkage, code_prefix] = line.split ('|')
             number = int (number)
             # Fields do NOT have to have a name, so field name can be blank.
             if name == '':
@@ -264,7 +271,10 @@ def read_fields_file (fields_file):
                 linkage = None
             else:
                 linkage = DMS_Linkage (*linkage.split (','))
-            field = DMS_Field (number, name, location, length, scale, flags, linkage)
+            if code_prefix.strip () == '':
+                code_prefix = None
+
+            field = DMS_Field (number, name, location, length, scale, flags, linkage, code_prefix)
             if args.debug > 0: print (field)
             fields.append (field)
         # We want the original filename, since that may help us figure out
@@ -289,6 +299,9 @@ else:
     edges = None
 
 dms_file = read_fields_file (args.fields_file)
+
+
+### Create table statements with foreign keys and indexe statements
 tablename = filename_to_tablename (dms_file.filename)
 create = f'CREATE TABLE {tablename} (\n'
 
@@ -483,13 +496,14 @@ except sqlite3.OperationalError as ex:
     
 cur = con.cursor ()
 
+### Actually create the tables and indexes in the SQL database.
 # In SQLite3 dropping a table drops any indexes on it.
 if args.drop_table: execute (f'DROP TABLE IF EXISTS {tablename}\n')
 execute (create)
 for idx in indexes:
     execute (idx)
 
-# Create the INSERT statement to be used.
+### Create the INSERT statement to be used.
 insert_head = f'INSERT INTO {tablename} ('
 insert_tail = 'VALUES ('
 i = 0
@@ -516,6 +530,7 @@ if args.print_inserts: print (insert_stmt)
 
 
 
+### Read the .DTA file and insert the data in the SQL database table.
 if args.verbose > 0:
     print (f'---> Processing .DTA file: {args.data_file}', flush=True)
 with open (args.data_file, 'rb') as f:
@@ -659,6 +674,8 @@ with open (args.data_file, 'rb') as f:
                 # POISE records.
                 v = v.rstrip ()
                 if v == '': v = None
+            if args.use_code_prefixes and field.has_code_prefix ():
+                v = field.code_prefix + v
             # I had "and v and v != ''", but it think it is better to print all the values.
             if args.debug > 2: print (f'{field.name+":":13} final v: {v!r}')
             values[field.name] = v

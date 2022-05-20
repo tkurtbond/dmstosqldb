@@ -60,7 +60,9 @@ The directory :file:`example` contains the example files.
 
 There are also corresponding files for :file:`codes.dta` and
 :file:`ocodes.dta`, which are the files to which the virtual fields
-in :file:`example.dta` link.
+in :file:`example.dta` link, and for :file:`code_trans.dta`, which
+is a code translation file for use with the example fields ``.JOB``
+and ``.DIRECTION`` in :file:`example.dta`, which use code prefixes.
 
 The file :file:`example.rst` discusses some of the features of
 :file:`example.dta` relevant to :cmd:`dmstosqldb`.  The file

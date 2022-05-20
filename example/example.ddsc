@@ -1,4 +1,4 @@
-22-Feb-22 05:39 PM                                                      Page 1
+20-May-22 04:52 PM                                                      Page 1
                   MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                             EXAMPLE DOUBLE DSC LIST
@@ -51,7 +51,7 @@ Fld  Location   Len Explanation                    Field Name      Flags   DP
  15)   62,63      2 Unnamed Field                                 (U IT  )
      <Explanation>     <No mask>                        <No prefix>
 
-22-Feb-22 05:39 PM                                                      Page 2
+20-May-22 04:52 PM                                                      Page 2
                   MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                             EXAMPLE DOUBLE DSC LIST
@@ -98,7 +98,22 @@ Fld  Location   Len Explanation                    Field Name      Flags   DP
  28)  Path 2     20 OCODE Desc via LSE             .OCODE_LSE     (   T  )
      <Explanation>     <No mask>                        <No prefix>
 
+ 29)   76,78      3 Title                          .JOB           (U IT  )
+     <Explanation>     <No mask>                        "JOB"
 
+ 30)   79,81      3 Direction                      .DIRECTION     (U IT  )
+     <Explanation>     <No mask>                        "DIR"
+
+
+  List of virtual field paths is on next page
+20-May-22 04:52 PM                                                      Page 3
+                  MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
+
+                            EXAMPLE DOUBLE DSC LIST
+
+Fld  Location   Len Explanation                    Field Name      Flags   DP
+     Prompt Text       Edit Mask                        Code Prefix
+-----------------------------------------------------------------------------
 The following are paths from virtual fields to actual data fields:
 
  1) CODES

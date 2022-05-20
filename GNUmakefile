@@ -9,13 +9,15 @@ all:	README.pdf README.html example.pdf example.html \
 		-o $@ $<
 
 %.html : %.rst
-	pandoc -r rst -w html --lua-filter=pandoc/general.lua -o $@ $<
+	pandoc -css=pandoc/dmstosqldb.css -s -r rst -w html --lua-filter=pandoc/general.lua -o $@ $<
 
 # Produce a database and partial graph with data from the example .DTA files.
 example.db example-graph.partial: \
-		dmstosqldb example/example.dta example/example.flds \
-		example/codes.dta example/codes.flds example/ocodes.dta \
-		example/ocodes.flds
+		dmstosqldb \
+		example/example.dta example/example.flds \
+		example/codes.dta example/codes.flds \
+		example/ocodes.dta example/ocodes.flds \
+		example/code_trans.dta example/code_trans.flds example/code_trans.lis
 	./test_process_dtas
 
 # Produce a database with data from just example.dta.

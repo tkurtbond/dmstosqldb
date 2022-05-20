@@ -1,0 +1,11 @@
+20-May-22 04:52 PM                                                      Page 1
+                MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]CODE_TRANS
+
+                           CODE_TRANS BRIEF DSC LIST
+
+Fld  Location   Len Explanation                    Field Name      Flags   DP
+---  --------   --- -----------                    ----------      -----   --
+  1)    1,6       6 Code                           .CODE          (  ITK )
+  2)    1,3       3 Code Prefix                    .PREFIX        (   T  )
+  3)    4,6       3 Code Suffix                    .SUFFIX        (   T  )
+  4)    7,46     40 Description                    .DESCRIPTION   (U IT  )

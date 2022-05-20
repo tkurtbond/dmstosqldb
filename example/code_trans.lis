@@ -1,0 +1,11 @@
+Code   PFX SFX Description
+----   --- --- -----------
+JOBPGR JOB PGR Programmer
+JOBDSG JOB DSG Designer
+JOBOPS JOB OPS Operator
+JOBDBA JOB DBA Database Administrator
+JOBNWA JOB NWA Network Administator
+DIRN   DIR N   North
+DIRE   DIR E   East
+DIRS   DIR S   South
+DIRW   DIR W   West

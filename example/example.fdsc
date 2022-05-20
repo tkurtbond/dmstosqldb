@@ -1,4 +1,4 @@
-22-Feb-22 05:39 PM                                                      Page 1
+20-May-22 04:52 PM                                                      Page 1
                   MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                              EXAMPLE FULL DSC LIST
@@ -53,7 +53,7 @@ Field 6:     .DATE_YMD
   5) Initial? YES                           10) Numeric? YES/DATE=YMD
                                             11) Decimal: 0
 
-22-Feb-22 05:39 PM                                                      Page 2
+20-May-22 04:52 PM                                                      Page 2
                   MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                              EXAMPLE FULL DSC LIST
@@ -108,7 +108,7 @@ Field 13:    .DATE_YMD_DAY
   4) Prompt : <Explanation>                  9) EditMsk: <None>
   5) Initial? NO                            10) Numeric? NO
 
-22-Feb-22 05:39 PM                                                      Page 3
+20-May-22 04:52 PM                                                      Page 3
                   MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                              EXAMPLE FULL DSC LIST
@@ -163,7 +163,7 @@ Field 20:    .ALTPREFIX
   4) Prompt : <Explanation>                  9) EditMsk: <None>
   5) Initial? NO                            10) Numeric? NO
 
-22-Feb-22 05:39 PM                                                      Page 4
+20-May-22 04:52 PM                                                      Page 4
                   MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                              EXAMPLE FULL DSC LIST
@@ -218,7 +218,7 @@ Field 25:    .DESC_BY_PK
          (MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES)
        where data comes from field .DESCRIPTION
 
-22-Feb-22 05:39 PM                                                      Page 5
+20-May-22 04:52 PM                                                      Page 5
                   MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                              EXAMPLE FULL DSC LIST
@@ -253,4 +253,18 @@ Field 28:    .OCODE_LSE
        locates key .OCODE in OCODES
          (MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]OCODES)
        where data comes from field .DESCRIPTION
+
+Field 29:    .JOB            
+  1) Fst,Lst:   76,78   (   3)               6) Update ? YES
+  2) Explain: Title                          7) Transf ? YES
+  3) Heading: "TTL"                          8) CPrefix: "JOB"
+  4) Prompt : <Explanation>                  9) EditMsk: <None>
+  5) Initial? YES                           10) Numeric? NO
+
+Field 30:    .DIRECTION      
+  1) Fst,Lst:   79,81   (   3)               6) Update ? YES
+  2) Explain: Direction                      7) Transf ? YES
+  3) Heading: "DIR"                          8) CPrefix: "DIR"
+  4) Prompt : <Explanation>                  9) EditMsk: <None>
+  5) Initial? YES                           10) Numeric? NO
 

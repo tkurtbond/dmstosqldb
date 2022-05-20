@@ -114,17 +114,94 @@ and then issue the following SQL select statement.
 
 .. code:: sql
 
-    select example.key_, example.text, codes.description as code_desc,
-           codes.item, codes2.description as desc_by_pk,
-           codes2.value as value_by_k1
-    from example join codes on (example.code = codes.code) 
-    join codes as codes2 on (example.code = codes2.vcode);
+    SELECT example.key_, example.text, codes.description AS code_desc,
+           codes.item, codes2.description AS desc_by_pk,
+           codes2.value AS value_by_k1
+    FROM example JOIN codes ON (example.code = codes.code) 
+    JOIN codes AS codes2 on (example.code = codes2.vcode);
 
 and get something like this:
 
+.. raw:: ms
+
+   .nr old_PS \n[PS]
+   .nr PS 7.5p
+   .nr old_VS \n[VS]
+   .nr VS 9p
+   .KS
+
 .. code::
 
-    1|Record 1|Description 1|Item 1|Description 4|Value 1
-    2|Record 2|Description 2|Item 2|Description 3|Value 2
-    3|Record 3|Description 3|Item 3|Description 2|Value 3
-    5|Record 5|Description 3|Item 3|Description 2|Value 3   
+   +------+--------------+---------------+--------+---------------+-------------+
+   | key_ |     text     |   code_desc   |  item  |  desc_by_pk   | value_by_k1 |
+   +------+--------------+---------------+--------+---------------+-------------+
+   | 1    | Record 1     | Description 1 | Item 1 | Description 4 | Value 1     |
+   | 2    | Record 2     | Description 2 | Item 2 | Description 3 | Value 2     |
+   | 3    | Record 3     | Description 3 | Item 3 | Description 2 | Value 3     |
+   | 5    |     Record 5 | Description 3 | Item 3 | Description 2 | Value 3     |
+   +------+--------------+---------------+--------+---------------+-------------+
+
+.. raw:: ms
+
+   .KE
+   .nr PS \n[old_PS]u
+   .nr VS \n[old_VS]u
+
+Code Prefixes
+=============
+
+The fields ``.JOB`` and ``.DIRECTION`` in :file:`EXAMPLE.DTA` use
+"code prefixes".  When a field with a code prefix used in a
+"translation" context (which translates in a value from a "code
+translation file" in some of the programs used to manipulate POISE DMS
+files), the code prefix is automatically combined (prefixed) with the
+code value stored in the field and looked up in the code translation
+file.  (This mechanism existed before virtual fields, BTW, and is
+often used instead of virtual fields.)  This allows keeping **many
+different codes types** in one code translation file.  For instance, 
+:file:`CODE_TRANS.DATA` has two different code types: one code for job
+titles, and one code for the cardinal directions.
+
+Unless :cmd:`dmstosqldb` is executed with the command line option
+``--no-code-prefixes`` it prepends the code prefix for a field to the
+data that is inserted into the SQL table for each value for fields
+with code prefixes.  That way you can use the value in the table to
+directly look up the translation in the table that would result from
+the code translation file using an SQL JOIN.
+
+.. code:: sql
+
+   SELECT e.key_, e.text,
+          e.job AS "Job Code", c.description AS "Job Title" ,
+          e.direction AS "DIR" , t.description AS "Direction" 
+   FROM example AS e
+   LEFT JOIN code_trans AS c ON e.job = c.code
+   LEFT JOIN code_trans AS t ON e.direction = t.code;
+
+and get the result:
+
+.. raw:: ms
+
+   .nr old_PS \n[PS]
+   .nr PS 7.5p
+   .nr old_VS \n[VS]
+   .nr VS 9p
+   .KS
+
+.. code::
+
+   +------+--------------+----------+----------------------+------+-----------+
+   | key_ |     text     | Job Code |      Job Title       | DIR  | Direction |
+   +------+--------------+----------+----------------------+------+-----------+
+   | 1    | Record 1     | JOBPGR   | Programmer           | DIRN | North     |
+   | 2    | Record 2     | JOBDSG   | Designer             | DIRE | East      |
+   | 3    | Record 3     | JOBOPS   | Operator             | DIRS | South     |
+   | 5    |     Record 5 | JOBNWA   | Network Administator | DIRN | North     |
+   +------+--------------+----------+----------------------+------+-----------+
+
+.. raw:: ms
+
+   .KE
+   .nr PS \n[old_PS]u
+   .nr VS \n[old_VS]u
+   

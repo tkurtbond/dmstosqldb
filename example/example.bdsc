@@ -1,4 +1,4 @@
-22-Feb-22 05:39 PM                                                      Page 1
+20-May-22 04:52 PM                                                      Page 1
                   MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE
 
                              EXAMPLE BRIEF DSC LIST
@@ -33,6 +33,8 @@ Fld  Location   Len Explanation                    Field Name      Flags   DP
  26)  Path 1      8 Value by K1                    .VALUE_BY_K1   (   T  )
  27)   64,68      5 Not a Number                   .NOT_NUM       (U  T  )
  28)  Path 2     20 OCODE Desc via LSE             .OCODE_LSE     (   T  )
+ 29)   76,78      3 Title                          .JOB           (U IT  )
+ 30)   79,81      3 Direction                      .DIRECTION     (U IT  )
 
 The following are paths from virtual fields to actual data fields:
 

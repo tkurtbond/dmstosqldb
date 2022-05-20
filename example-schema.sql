@@ -33,6 +33,8 @@ CREATE TABLE example (
 , altsuffix TEXT
 , ocode TEXT
 , not_num TEXT
+, job TEXT
+, direction TEXT
 , CONSTRAINT fk_example_code_codes_code
   FOREIGN KEY (code) REFERENCES codes (code) /* for description as code_desc, item */
 , CONSTRAINT fk_example_ocode_ocodes_ocode
@@ -42,3 +44,10 @@ CREATE TABLE example (
 );
 CREATE INDEX idx_example_key_ ON example (key_) /* Should have been UNIQUE. */;
 CREATE INDEX idx_example_altkey ON example (altkey);
+CREATE TABLE code_trans (
+  code TEXT /* key, no duplicates*/
+, prefix TEXT
+, suffix TEXT
+, description TEXT
+);
+CREATE INDEX idx_code_trans_code ON code_trans (code) /* Should have been UNIQUE. */;

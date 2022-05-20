@@ -1,29 +1,31 @@
 DUA300:[MPL.TKB.DMSFIELDS.EXAMPLE]EXAMPLE.DSC|84
-1|.KEY|1|5|0|non-updatable,numeric,initial entry,non-date,key,no duplicate keys,primary key|
-2|.TEXT|6|20|0|non-numeric,initial entry,non-date|
-3|.CODE|36|2|0|non-numeric,initial entry,non-date|
-4|.CODE_DESC|1|0|0|non-updatable,non-numeric,non-date,virtual|DUA300:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES.DSC,.CODE,.CODE,.DESCRIPTION,
-5|.DATE_MDY|38|8|0|numeric,initial entry,MDY date|
-6|.DATE_YMD|46|8|0|numeric,initial entry,YMD date|
-7|.SCALED_NUM|54|8|-2|numeric,initial entry,non-date|
-8|.DATE_MDY_MON|38|2|0|non-updatable,non-numeric,non-date|
-9|.DATE_MDY_DAY|40|2|0|non-updatable,non-numeric,non-date|
-10|.DATE_MDY_YR|42|4|0|non-updatable,non-numeric,non-date|
-11|.DATE_YMD_YR|46|4|0|non-updatable,non-numeric,non-date|
-12|.DATE_YMD_MON|50|2|0|non-updatable,non-numeric,non-date|
-13|.DATE_YMD_DAY|52|2|0|non-updatable,non-numeric,non-date|
-14|.OUT_OF_ORDER|26|5|0|non-numeric,initial entry,non-date|
-15||62|2|0|non-numeric,initial entry,non-date|
-16||1|0|0|non-updatable,non-numeric,non-transferable,non-date|
-17|.UNSCALED_NUM|64|5|0|numeric,initial entry,non-date|
-18|.WHOLE_REC|1|75|0|non-numeric,non-date|
-19|.ALTKEY|69|5|0|non-numeric,initial entry,non-date,key,duplicate keys|
-20|.ALTPREFIX|69|3|0|non-updatable,non-numeric,non-date|
-21|.ALTSUFFIX|72|2|0|non-updatable,non-numeric,non-date|
-22|.ITEM|1|0|0|non-updatable,non-numeric,non-date,virtual|DUA300:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES.DSC,.CODE,.CODE,.ITEM,
-23|.OCODE|74|2|0|non-numeric,initial entry,non-date|
-24|.OCODEDESC|1|0|0|non-updatable,non-numeric,non-date,virtual|DUA300:[MPL.TKB.DMSFIELDS.EXAMPLE]OCODES.DSC,.OCODE,.OCODE,.DESCRIPTION,
-25|.DESC_BY_PK|1|0|0|non-updatable,non-numeric,non-date,virtual|DUA300:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES.DSC,.CODE,.VCODE,.DESCRIPTION,
-26|.VALUE_BY_K1|1|0|0|non-updatable,non-numeric,non-date,virtual|DUA300:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES.DSC,.CODE,.VCODE,.VALUE,
-27|.NOT_NUM|64|5|0|non-numeric,non-date|
-28|.OCODE_LSE|1|0|0|non-updatable,non-numeric,non-date,virtual|DUA300:[MPL.TKB.DMSFIELDS.EXAMPLE]OCODES.DSC,,.OCODE,.DESCRIPTION,"0"+.UNSCALED_NUM+"!"
+1|.KEY|1|5|0|non-updatable,numeric,initial entry,non-date,key,no duplicate keys,primary key||
+2|.TEXT|6|20|0|non-numeric,initial entry,non-date||
+3|.CODE|36|2|0|non-numeric,initial entry,non-date||
+4|.CODE_DESC|1|0|0|non-updatable,non-numeric,non-date,virtual|DUA300:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES.DSC,.CODE,.CODE,.DESCRIPTION,|
+5|.DATE_MDY|38|8|0|numeric,initial entry,MDY date||
+6|.DATE_YMD|46|8|0|numeric,initial entry,YMD date||
+7|.SCALED_NUM|54|8|-2|numeric,initial entry,non-date||
+8|.DATE_MDY_MON|38|2|0|non-updatable,non-numeric,non-date||
+9|.DATE_MDY_DAY|40|2|0|non-updatable,non-numeric,non-date||
+10|.DATE_MDY_YR|42|4|0|non-updatable,non-numeric,non-date||
+11|.DATE_YMD_YR|46|4|0|non-updatable,non-numeric,non-date||
+12|.DATE_YMD_MON|50|2|0|non-updatable,non-numeric,non-date||
+13|.DATE_YMD_DAY|52|2|0|non-updatable,non-numeric,non-date||
+14|.OUT_OF_ORDER|26|5|0|non-numeric,initial entry,non-date||
+15||62|2|0|non-numeric,initial entry,non-date||
+16||1|0|0|non-updatable,non-numeric,non-transferable,non-date||
+17|.UNSCALED_NUM|64|5|0|numeric,initial entry,non-date||
+18|.WHOLE_REC|1|75|0|non-numeric,non-date||
+19|.ALTKEY|69|5|0|non-numeric,initial entry,non-date,key,duplicate keys||
+20|.ALTPREFIX|69|3|0|non-updatable,non-numeric,non-date||
+21|.ALTSUFFIX|72|2|0|non-updatable,non-numeric,non-date||
+22|.ITEM|1|0|0|non-updatable,non-numeric,non-date,virtual|DUA300:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES.DSC,.CODE,.CODE,.ITEM,|
+23|.OCODE|74|2|0|non-numeric,initial entry,non-date||
+24|.OCODEDESC|1|0|0|non-updatable,non-numeric,non-date,virtual|DUA300:[MPL.TKB.DMSFIELDS.EXAMPLE]OCODES.DSC,.OCODE,.OCODE,.DESCRIPTION,|
+25|.DESC_BY_PK|1|0|0|non-updatable,non-numeric,non-date,virtual|DUA300:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES.DSC,.CODE,.VCODE,.DESCRIPTION,|
+26|.VALUE_BY_K1|1|0|0|non-updatable,non-numeric,non-date,virtual|DUA300:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES.DSC,.CODE,.VCODE,.VALUE,|
+27|.NOT_NUM|64|5|0|non-numeric,non-date||
+28|.OCODE_LSE|1|0|0|non-updatable,non-numeric,non-date,virtual|DUA300:[MPL.TKB.DMSFIELDS.EXAMPLE]OCODES.DSC,,.OCODE,.DESCRIPTION,"0"+.UNSCALED_NUM+"!"|
+29|.JOB|76|3|0|non-numeric,initial entry,non-date||JOB
+30|.DIRECTION|79|3|0|non-numeric,initial entry,non-date||DIR

@@ -1,0 +1,33 @@
+20-May-22 04:52 PM                                                      Page 1
+                MPL$DATA3:[MPL.TKB.DMSFIELDS.EXAMPLE]CODE_TRANS
+
+                            CODE_TRANS FULL DSC LIST
+
+Field 1:     .CODE           
+  1) Fst,Lst:    1,6    (   6)  Key 0        6) Update ? NO
+  2) Explain: Code                           7) Transf ? YES
+  3) Heading: "Code"                         8) CPrefix: <None>
+  4) Prompt : <Explanation>                  9) EditMsk: <None>
+  5) Initial? YES                           10) Numeric? NO
+
+Field 2:     .PREFIX         
+  1) Fst,Lst:    1,3    (   3)               6) Update ? NO
+  2) Explain: Code Prefix                    7) Transf ? YES
+  3) Heading: "PFX"                          8) CPrefix: <None>
+  4) Prompt : <Explanation>                  9) EditMsk: <None>
+  5) Initial? NO                            10) Numeric? NO
+
+Field 3:     .SUFFIX         
+  1) Fst,Lst:    4,6    (   3)               6) Update ? NO
+  2) Explain: Code Suffix                    7) Transf ? YES
+  3) Heading: "SFX"                          8) CPrefix: <None>
+  4) Prompt : <Explanation>                  9) EditMsk: <None>
+  5) Initial? NO                            10) Numeric? NO
+
+Field 4:     .DESCRIPTION    
+  1) Fst,Lst:    7,46   (  40)               6) Update ? YES
+  2) Explain: Description                    7) Transf ? YES
+  3) Heading: "Description"                  8) CPrefix: <None>
+  4) Prompt : <Explanation>                  9) EditMsk: <None>
+  5) Initial? YES                           10) Numeric? NO
+
