@@ -76,6 +76,13 @@ The Fields in EXAMPLE.DSC
   DESCRIBE for Traditional POISE Files", "ADD Option", "Virtual
   Fields", in the section "Field in current file to key on", in the
   subsection "Alternate response to prompt", p. 8-18 and 8-19.
+* ``.TITLE`` and ``.DIRECTION`` are fields that are examples of using 
+  code prefixes with fields in POISE DMS files.  ``.TITLE`` has the code 
+  prefix ``TTL`` and ``.DIRECTIONS`` has the code prefix ``DIR``.
+  (See "Codes and Code Prefixes" in "DMS-Plus System Reference Manual 
+  (Volume 1)" for more details on the concepts of code prefixes.)  
+  They are to be used with the file :file:`CODE_TRANS`, which contains
+  the translations for the codes used in both fields.
 
 The Data in EXAMPLE.DTA
 =======================
@@ -91,7 +98,7 @@ The Data in EXAMPLE.DTA
 * Record 3
 
   - Has the letters "``N a N``" in ``.UNSCALED_NUM``, as an example that
-    numeric fields can non-numeric data in them.  This sometimes
+    numeric fields can have non-numeric data in them.  This sometimes
     happens as a mistake when entering data in overlays.
 
 * Record 4 is deleted.
@@ -99,7 +106,7 @@ The Data in EXAMPLE.DTA
 * Record 5
 
   - Has leading spaces in the value for ``.TEXT``.
-  - Has a negative number in ``.SCALED_NUM``.  Notice that in the .DTA
+  - Has a negative number in ``.SCALED_NUM``.  Notice that in the ``.DTA``
     file the minus sign is separated from the number by blanks.
 
 
