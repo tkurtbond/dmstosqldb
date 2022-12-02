@@ -11,26 +11,39 @@ import collections
 import os
 import sqlite3
 import sys
+import csv
 
-parser = argparse.ArgumentParser (description='Read field definitions, create a SQL table to store them, read the data from the .DTA file, and write it to the SQL table.')
+parser = argparse.ArgumentParser (description='Read field definitions, create a SQL table to store them, read the data from the .DTA file, and ' +
+                                  'write it to the SQL table.')
 parser.add_argument ('db_file', help='The SQLite3 database to use. (Created if necessary.)')
 parser.add_argument ('fields_file', help='The file containing the field descriptions for the POISE DMS .DTA file.')
 parser.add_argument ('data_file', help='The POISE DMS .DTA data file.')
 parser.add_argument ('--print-create', '-C', dest='print_create', action='store_true', help='Print the CREATE statements.')
 parser.add_argument ('--print-inserts', '-I', dest='print_inserts', action='store_true', help='Print the INSERT statements.')
-parser.add_argument ('--verbose', '-v', dest='verbose', action='count', default=0, help='Use verbose output.  Specifying more than once increases verbosity.')
+parser.add_argument ('--verbose', '-v', dest='verbose', action='count', default=0, help='Use verbose output.  Specifying more than once increases ' +
+                     'verbosity.')
 parser.add_argument ('--debug', '-d', dest='debug', action='count', default=0, help='Use debug output.  Repeat for more debugging output.')
 parser.add_argument ('--unique', '-u', dest='unique', action='store_true', help='Add uniqueness constraints for "no duplicates" keys.')
 parser.add_argument ('--no-data', dest='no_data', action='store_true', help='Do not process the .DTA file.')
-parser.add_argument ('--whole-rec', '-w', dest='whole_rec', action='store_true', help='Include .WHOLE_REC fields, which by tradition are overlays that conver the entire record and are only used for copying quickly from one file to another file with exactly the same fields, and so are not useful.')
+parser.add_argument ('--whole-rec', '-w', dest='whole_rec', action='store_true', help='Include .WHOLE_REC fields, which by tradition are overlays ' +
+                     'that conver the entire record and are only used for copying quickly from one file to another file with exactly the same ' +
+                     'fields, and so are not useful.')
 parser.add_argument ('--no-indexes', '-i', dest='indexes', action='store_false', help='Do not generate CREATE INDEX statements.')
 parser.add_argument ('--prefix', '-p', dest='prefix', default=None, help='Supply a prefix for the sql table name.')
-parser.add_argument ('--partial-graph', '-G', dest='partial_graph', default=None, help='Append partial graph information for the dot command to the file PARTIAL_GRAPH.')
+parser.add_argument ('--partial-graph', '-G', dest='partial_graph', default=None, help='Append partial graph information for the dot command to ' +
+                     'the file PARTIAL_GRAPH.')
 parser.add_argument ('--use-device', '-V', dest='use_device', action='store_true', help='Use the VMS device name as part of table names.')
-parser.add_argument ('--use-directories', '-U', dest='use_directories', action='store_true', help='Use the VMS directory names to create the table name.')
-parser.add_argument ('--drop-directories', '-D', dest='drop_directories', default=0, type=int, help='Drop N directories from original VMS data file name to create the table name.')
-parser.add_argument ('--no-drop-table', '-N', dest='drop_table', action='store_false', help='Do not drop existing any existing table before creating the table.')
-parser.add_argument ('--no-code-prefixes', '-c', dest='use_code_prefixes', action='store_false', help='Do not prepend code prefixes to field values.')
+parser.add_argument ('--use-directories', '-U', dest='use_directories', action='store_true', help='Use the VMS directory names to create the ' +
+                     'table name.')
+parser.add_argument ('--drop-directories', '-D', dest='drop_directories', default=0, type=int, help='Drop N directories from original VMS data ' +
+                     'file name to create the table name.')
+parser.add_argument ('--no-drop-table', '-N', dest='drop_table', action='store_false', help='Do not drop existing any existing table before ' +
+                     'creating the table.')
+parser.add_argument ('--use-code-prefixes', '-c', dest='use_code_prefixes', default=False, action='store_true', help='Prepend code prefixes to ' +
+                     'field values.  Think carefully about the implications of using this: code prefixes are strings, but they are sometimes used ' +
+                     'on numeric fields, and combining the code prefix and number are probably NOT what you want.')
+parser.add_argument ('--virtual-linkage', '-L', dest='virtual_linkages_filename', default='virtual_linkages.csv', help='Append virtual linkage ' +
+                     'information to this .CSV format file.')
 
 args = parser.parse_args ()
 
@@ -406,6 +419,13 @@ for field in dms_file.fields_by_name.values(): #??? Do we need the .values()?
             edge_key = (link_key, foreign_tablename, link_file_key)
             if edge_key in edges: edges[edge_key].add (link_file_data)
             else: edges[edge_key] = Edge (edge_key, link_file_data)
+
+        # Write the virtual linkage information to the .CSV file.
+        with open(args.virtual_linkages_filename, 'a') as csvfile:
+            filewriter = csv.writer(csvfile, delimiter=',',
+                                    quotechar='|', quoting=csv.QUOTE_MINIMAL)
+            filewriter.writerow([tablename,link_key,foreign_tablename,link_file_data,link_file_key])
+
         # Since the field is virtual we can skip the rest of the normal field processing.
         if args.verbose > 3: print (f'---> Skipping virtual field {field.name} (field #{field.number}), not creating a column in the CREATE statement.')
         continue
@@ -586,6 +606,7 @@ with open (args.data_file, 'rb') as f:
             try:
                 # Do NOT strip leading and trailing whitespace off fields.
                 v = d.decode('ascii')
+                decoded_d = v   # Save it for code prefixes.
             except UnicodeDecodeError as ex:
                 # Everything from the VAX should be ASCII, so if it can't be
                 # converted to a string using the ascii encoding there is
@@ -604,6 +625,7 @@ with open (args.data_file, 'rb') as f:
                 if num_invalid == 1: plural = ''
                 else: plural = 's'
                 v = d.decode('ascii')
+                decoded_d = v   # Save it for code prefixes.
                 print (f'???- Dropped {num_invalid} invalid character{plural}.')
                 print (f'???- Converted data: {v}')
             if args.debug > 4: print (f'{field.name+":":13} initial v: {v!r}')
@@ -675,7 +697,18 @@ with open (args.data_file, 'rb') as f:
                 v = v.rstrip ()
                 if v == '': v = None
             if args.use_code_prefixes and field.has_code_prefix ():
-                v = field.code_prefix + v
+                # Be sure you understand the implications of using code prefixes.  See the help for '--use-code-prefixes'!
+                # If we get this far and the field is numeric, the concatenation will fail because v is a number.
+                try:
+                    if v == None: v = '' # You can't concatenate None and a string!
+                    v = field.code_prefix + v
+                except TypeError:
+                    print (f'???> Warning: combining code prefix and numeric field; data from line {lineno}, record {num_records} dms file {dms_file.filename}, field name {field.name}')
+                    print (f'???- v: {v} type: {type(v)}')
+                    print (f'???- field.code_prefix: {field.code_prefix} type: {type(field.code_prefix)}')
+                    print (f'???- This almost certainly does NOT do what you want!')
+                    # Punt and combine code prefix with original data (well, the decoded version), since SQLite doesn't care about types.
+                    v = field.code_prefix + decoded_d
             # I had "and v and v != ''", but it think it is better to print all the values.
             if args.debug > 2: print (f'{field.name+":":13} final v: {v!r}')
             values[field.name] = v
