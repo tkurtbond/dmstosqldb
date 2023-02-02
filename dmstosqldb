@@ -685,11 +685,11 @@ with open (args.data_file, 'rb') as f:
                         # If we have gotten to here, we can save the number as the value.
                         v = n
                     except ValueError as ex:
-                        field1_name = dms_file.fields_by_number[1].name
+                        field1 = dms_file.fields_by_number[1]
                         field1_info = ''
-                        if field1_name in values:
-                            field1_info = f', field #1 is {field1_name} value "{values[field1_name]}"'
-                        print (f'???> Invalid value "{v}" (data was {orig_d}) for numeric field {field.name} in file {dms_file.filename} on line {lineno}, record {num_records}{field1_info} (table name {tablename})')
+                        if field1.name in values:
+                            field1_info = f', field #1 is {field1.name} value "{values[field1.name]}", location {field1.location}, length {field1.length}'
+                        print (f'???> Invalid value "{v}" (data was {orig_d}) for numeric field {field.name}, location {field.location}, length {field.length} in file {dms_file.filename} on line {lineno}, record {num_records}{field1_info} (table name {tablename})')
                         print ( '???- ', ex)
             elif not field.is_numeric () and not (field.name == 'latitude' or field.name == 'longitude'):
                 # It is a non-numeric field.  Strip blanks off the end of field, since those were just padding for the fixed width fields in
