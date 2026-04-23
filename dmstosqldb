@@ -17,7 +17,7 @@ parser = argparse.ArgumentParser (description='Read field definitions, create a 
                                   'write it to the SQL table.')
 parser.add_argument ('db_file', help='The SQLite3 database to use. (Created if necessary.)')
 parser.add_argument ('fields_file', help='The file containing the field descriptions for the POISE DMS .DTA file.')
-parser.add_argument ('data_file', help='The POISE DMS .DTA data file.')
+parser.add_argument ('data_file', help='The POISE DMS .DTA data file. (Specify a dummy argument if you just want --print-create.)')
 parser.add_argument ('--print-create', '-C', dest='print_create', action='store_true', help='Print the CREATE statements.')
 parser.add_argument ('--print-inserts', '-I', dest='print_inserts', action='store_true', help='Print the INSERT statements.')
 parser.add_argument ('--verbose', '-v', dest='verbose', action='count', default=0, help='Use verbose output.  Specifying more than once increases ' +
