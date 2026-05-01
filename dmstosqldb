@@ -44,6 +44,7 @@ parser.add_argument ('--use-code-prefixes', '-c', dest='use_code_prefixes', defa
                      'on numeric fields, and combining the code prefix and number are probably NOT what you want.')
 parser.add_argument ('--virtual-linkage', '-L', dest='virtual_linkages_filename', default='virtual_linkages.csv', help='Append virtual linkage ' +
                      'information to this .CSV format file.')
+parser.add_argument ('--stop-with', '-S', dest='stop_with_fieldname', default=None, help='Stop with specified fieldname.')
 
 args = parser.parse_args ()
 
@@ -265,6 +266,8 @@ def read_fields_file (fields_file):
                 # SQL keywords in upper case, table and field names in
                 # lower case.
                 name = name[1:].lower ()
+            if args.stop_with_fieldname and name == args.stop_with_fieldname:
+                break
             # Skip fields named ".WHOLE_REC", because those traditionally
             # include the whole record and are used only for copying from one
             # file to another file with exactly the same fields.
