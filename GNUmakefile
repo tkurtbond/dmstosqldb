@@ -1,15 +1,17 @@
+PANDOC ?= pandoc
+
 all:	README.pdf README.html example.pdf example.html \
 	example-schema.sql example-graph.partial example-graph.gv \
 	example-graph.pdf
 
 %.pdf : %.rst
-	pandoc -r rst -w ms --template=pandoc/tkb -V verywidemargins \
+	$(PANDOC) -r rst -w ms --template=pandoc/tkb -V verywidemargins \
 		-V interpara=0v -V indent=2m \
 		--lua-filter=pandoc/general.lua \
 		-o $@ $<
 
 %.html : %.rst
-	pandoc -css=pandoc/dmstosqldb.css -s -r rst -w html --lua-filter=pandoc/general.lua -o $@ $<
+	$(PANDOC) -css=pandoc/dmstosqldb.css -s -r rst -w html --lua-filter=pandoc/general.lua -o $@ $<
 
 # Produce a database and partial graph with data from the example .DTA files.
 example.db example-graph.partial: \
