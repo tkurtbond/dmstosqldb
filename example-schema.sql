@@ -1,8 +1,10 @@
-CREATE TABLE ocodes (
-  ocode TEXT /* key, no duplicates*/
+CREATE TABLE code_trans (
+  code TEXT /* key, no duplicates*/
+, prefix TEXT
+, suffix TEXT
 , description TEXT
 );
-CREATE INDEX idx_ocodes_ocode ON ocodes (ocode) /* Should have been UNIQUE. */;
+CREATE INDEX idx_code_trans_code ON code_trans (code) /* Should have been UNIQUE. */;
 CREATE TABLE codes (
   code TEXT /* key, no duplicates*/
 , description TEXT
@@ -44,10 +46,8 @@ CREATE TABLE example (
 );
 CREATE INDEX idx_example_key_ ON example (key_) /* Should have been UNIQUE. */;
 CREATE INDEX idx_example_altkey ON example (altkey);
-CREATE TABLE code_trans (
-  code TEXT /* key, no duplicates*/
-, prefix TEXT
-, suffix TEXT
+CREATE TABLE ocodes (
+  ocode TEXT /* key, no duplicates*/
 , description TEXT
 );
-CREATE INDEX idx_code_trans_code ON code_trans (code) /* Should have been UNIQUE. */;
+CREATE INDEX idx_ocodes_ocode ON ocodes (ocode) /* Should have been UNIQUE. */;

@@ -4,3 +4,9 @@ source|ocodes|ocode
 edge|example|code|codes|code|item|description
 edge|example|ocode|ocodes|ocode|description
 edge|example|code|codes|vcode|value|description
+source|example|code|ocode
+source|codes|vcode|code
+source|ocodes|ocode
+edge|example|code|codes|code|item|description
+edge|example|ocode|ocodes|ocode|description
+edge|example|code|codes|vcode|value|description
