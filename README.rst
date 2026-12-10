@@ -317,8 +317,14 @@ The differences from SQLite3_ are:
   :cmd:`psql` after all the tables are loaded.  PostgreSQL also
   requires the referenced columns to have a unique constraint, so load
   with ``--unique``.  Even then, virtual fields that look up data
-  through a key that allows duplicates can't become foreign keys; those
-  ``ALTER TABLE`` statements will fail.
+  through a key that allows duplicates can't become foreign keys (POISE
+  just uses the first matching record).  To catch these, the program
+  looks for the foreign file's ``.flds`` file in the same directory as
+  the ``.flds`` file being processed.  If the foreign field allows
+  duplicates or isn't a key, the ``ALTER TABLE`` statement is written
+  commented out, with a note saying why.  If the foreign ``.flds`` file
+  isn't there, the statement is written normally (``-v`` reports
+  this).
 * Tables are dropped with ``DROP TABLE IF EXISTS ... CASCADE``, so a
   table can be reloaded after the ``--foreign-keys-file`` statements
   have been run.  This drops the foreign key constraints that refer to

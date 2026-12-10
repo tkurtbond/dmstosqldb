@@ -450,6 +450,8 @@ class Foreign_Key:
         self.foreign_table = foreign_table
         self.foreign_column = foreign_column
         self.destinations = [destination]
+        # Why the constraint can't be added, or None if it can.
+        self.problem = None
     def constraint (self):
         return f'CONSTRAINT {self.name}\n  FOREIGN KEY ({self.column}) REFERENCES {self.foreign_table} ({self.foreign_column})'
     def comment (self):
@@ -509,7 +511,66 @@ def read_fields_file (fields_file, opts, dialect):
             fields.append (field)
         # We want the original filename, since that may help us figure out
         # what the table name should be.
-        return DMS_File (filename, record_length, fields)
+        dms_file = DMS_File (filename, record_length, fields)
+        # Remember where it came from, so we can find the .flds files of
+        # the files its virtual fields refer to.
+        dms_file.fields_file = fields_file
+        return dms_file
+
+# Foreign .flds files that have already been read, by local path.
+foreign_fields_files = {}
+
+def find_foreign_dms_file (dms_file, link_file_name, opts, dialect):
+    """Find and read the .flds file for LINK_FILE_NAME, the VMS name of the
+    file a virtual field of DMS_FILE refers to.  It is looked for in the
+    same directory as the .flds file of DMS_FILE, by the file name part of
+    LINK_FILE_NAME, ignoring case.  Returns None if it can't be found."""
+    name = link_file_name.lower ()
+    pos = name.find (';')
+    if pos >= 0: name = name[:pos]
+    name = name[max (name.rfind (':'), name.rfind (']'), name.rfind ('>')) + 1:]
+    name = os.path.splitext (name)[0]
+    local_file = getattr (dms_file, 'fields_file', None)
+    if not name or not local_file:
+        return None
+    directory = os.path.dirname (local_file) or '.'
+    try:
+        candidates = [entry for entry in os.listdir (directory) if entry.lower () == name + '.flds']
+    except OSError:
+        return None
+    if not candidates:
+        return None
+    path = os.path.join (directory, sorted (candidates)[0])
+    if os.path.abspath (path) == os.path.abspath (local_file):
+        return dms_file
+    if path not in foreign_fields_files:
+        try:
+            foreign_fields_files[path] = read_fields_file (path, opts, dialect)
+        except (OSError, ValueError) as e:
+            msg (f'???> could not read {path} to check foreign key targets: {e}')
+            foreign_fields_files[path] = None
+    return foreign_fields_files[path]
+
+def foreign_key_problem (dms_file, field, foreign_tablename, link_file_key, opts, dialect):
+    """Return why the foreign key for virtual FIELD can't be added, or None.
+    PostgreSQL requires the referenced column to have a unique constraint,
+    which a key that allows duplicates never has.  (POISE just uses the
+    first matching record when it looks up a virtual field through such a
+    key.)"""
+    foreign = find_foreign_dms_file (dms_file, field.linkage.link_file_name, opts, dialect)
+    if foreign is None:
+        if opts.verbose > 0:
+            msg (f'???> could not find the .flds file for {field.linkage.link_file_name} to check the foreign key for virtual field {field.name} (field #{field.number})')
+        return None
+    target = foreign.fields_by_name.get (link_file_key)
+    if target is None:
+        return f'{foreign_tablename}.{link_file_key} is not a field.'
+    if not target.is_key ():
+        return f'{foreign_tablename}.{link_file_key} is not a key.'
+    if not target.is_unique ():
+        return (f'{foreign_tablename}.{link_file_key} is a key that allows duplicates, so it can\'t have\n' +
+                '-- the unique constraint PostgreSQL requires.  (POISE uses the first matching record.)')
+    return None
 
 ################################################################################
 ### Generating SQL
@@ -617,7 +678,10 @@ def process_virtual_field (schema, field, opts, dialect):
     if constraint_name in schema.foreign_keys:
         schema.foreign_keys[constraint_name].destinations.append (field_message)
     else:
-        schema.foreign_keys[constraint_name] = Foreign_Key (constraint_name, link_key, foreign_tablename, link_file_key, field_message)
+        fk = Foreign_Key (constraint_name, link_key, foreign_tablename, link_file_key, field_message)
+        if not dialect.inline_foreign_keys:
+            fk.problem = foreign_key_problem (schema.dms_file, field, foreign_tablename, link_file_key, opts, dialect)
+        schema.foreign_keys[constraint_name] = fk
 
     # Generate partial graph information.
     # We need the link_key values for nodes, as ports.
@@ -689,10 +753,16 @@ def create_table_sql (schema, dialect):
 def alter_table_foreign_keys_sql (schema):
     """Return ALTER TABLE statements that add the foreign keys, for databases
     that must add them after all the tables exist.  NOT VALID means existing
-    rows are not checked."""
-    return [f'ALTER TABLE {schema.tablename} ADD CONSTRAINT {fk.name} FOREIGN KEY ({fk.column}) REFERENCES {fk.foreign_table} ' +
-            f'({fk.foreign_column}) NOT VALID; {fk.comment ()}'
-            for fk in schema.foreign_keys.values ()]
+    rows are not checked.  Constraints that can't be added are written
+    commented out, after a comment saying why."""
+    statements = []
+    for fk in schema.foreign_keys.values ():
+        statement = (f'ALTER TABLE {schema.tablename} ADD CONSTRAINT {fk.name} FOREIGN KEY ({fk.column}) REFERENCES {fk.foreign_table} ' +
+                     f'({fk.foreign_column}) NOT VALID; {fk.comment ()}')
+        if fk.problem:
+            statement = f'-- Not added: {fk.problem}\n-- {statement}'
+        statements.append (statement)
+    return statements
 
 def drop_table_sql (schema, dialect):
     sql = f'DROP TABLE IF EXISTS {schema.tablename}'
