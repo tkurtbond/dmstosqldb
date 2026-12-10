@@ -232,6 +232,183 @@ and shorten it to 63 characters for PostgreSQL as index names are.
 - Document the generated columns in `README.rst`, including that
   `SELECT *` now returns them.
 
+### Enhancement E2: Choosing which fields become columns
+
+Lets the user leave some of a file's fields out of its table, both
+from the SQL `fldstosql` generates and from the data `dmstosqldb`
+loads. It offers command line options for quick runs on one file or a
+few, and a selection file so that large runs leave out the same
+fields every time.
+
+#### E2 Background
+
+Some files have fields that shouldn't become columns, and there are
+four ways the user needs to say which:
+
+- **Stop after**: keep the fields up to and including a given field,
+  and leave out the rest.
+- **Stop before**: leave out a given field and every field after it.
+- **Omit**: leave out the fields listed.
+- **Only**: keep only the fields listed.
+
+"After" and "before" are in the order the fields appear in the
+`.flds` file, which is field number order.
+
+`--stop-with`/`-S` already does "stop before": `read_fields_file`
+stops reading when it reaches the field. It applies to every file in
+the run, and it has three faults:
+
+- It compares the name after dropping the leading `.` and converting
+  it to lowercase, but leaves the user's value as it is. `-S .FILLER`
+  and `-S FILLER` never match.
+- A name that matches no field is ignored, so the whole file is kept.
+- Its help text, "Stop with specified fieldname", doesn't say whether
+  the field itself is kept.
+
+`process_dtas` passes the same options to the converter for every
+`.DTA` file, so command line options can't give different files
+different rules in a large run. That is what the selection file is
+for.
+
+Both programs build the table from the fields `read_fields_file`
+returns, and the loader takes each column's value from the field's
+location in the record. So when the selection is applied in
+`read_fields_file`, the `CREATE TABLE` statements and the loaded data
+agree, as they must.
+
+#### E2 Order
+
+Do Phases E2.1 and E2.2 together, since leaving out a field can break
+the virtual fields and keys that depend on it. Then do Phase E2.3.
+
+#### Phase E2.1: The selection rules and the command line options
+
+##### E2.1a. The rules
+
+Add a class in `dmssql.py` holding one file's rules: an optional stop
+after or stop before field, a set of fields to omit, or a list of the
+only fields to keep. Apply it in `read_fields_file`, before the
+`.WHOLE_REC` check and `to_sql`.
+
+- A field is named with or without its leading `.`, in either case,
+  or by its field number, written as bare digits. Field numbers are
+  how unnamed fields are named, as link keys already do.
+- Only can't be combined with any other rule. Stop after or stop
+  before can be combined with omit. Stop after and stop before can't
+  be combined.
+- A field named in a rule that isn't in the `.flds` file is an error
+  that stops the run, so a misspelled name can't keep a field the
+  user meant to leave out.
+- `-v` reports each field left out and the rule that left it out.
+
+##### E2.1b. The options
+
+- `--stop-after FIELD`
+- `--stop-before FIELD`, with `--stop-with`/`-S` kept as another name
+  for it. Fix its help text.
+- `--omit FIELD,FIELD,...`, which can also be given more than once.
+- `--only FIELD,FIELD,...`, which can also be given more than once.
+
+They apply to every file named on the command line, like `-S` now.
+
+#### Phase E2.2: Fields that other things depend on
+
+Leaving out a field must not leave SQL that refers to a missing
+column. Each case below writes its SQL commented out, with a
+`-- Not added:` note giving the reason, as the duplicate-key foreign
+keys are now, and prints a `???>` warning.
+
+- **A virtual field's `link_key`**: its foreign key and its virtual
+  linkage are left out, and it gets no edge in the graph.
+- **A virtual field**: leaving it out just leaves out its foreign key,
+  its linkage and its edge. No note is needed, since the user asked
+  for it.
+- **A key field**: its indexes are left out, including Phase E1.1's
+  `_poise` index. If its flags make it the primary key, the table has
+  none, which deserves a warning.
+- **Another file's `link_file_key`**: when a virtual field looks up
+  data through a field that the other file's rules leave out, the
+  foreign key can't be added. `find_foreign_dms_file` reads the other
+  file's `.flds` file, so it must apply that file's rules too, and
+  `foreign_key_problem` reports a left-out field as a new problem.
+  Only the selection file's rules can be applied this way. Command
+  line options apply only to the files named on the command line.
+- **`link_file_data`** is only recorded in the virtual linkages file,
+  so a left-out one just gets a note there.
+
+Test each case with an `example/` `.flds` file and rules that leave
+out the field, as the conventions require.
+
+#### Phase E2.3: The selection file
+
+`--field-selection FILE` (`-f` is free) names a file of rules for the
+whole data set. A single file is better than one file next to each
+`.flds` file:
+
+- The `.flds` directories hold files generated on VMS. Hand-made files
+  among them are easy to lose when the `.flds` files are made again.
+- Most files need no rules, and one file shows every exception in one
+  place, where it can be kept under version control and reviewed.
+
+##### E2.3a. The format
+
+One rule per line, giving the file, the rule, and its fields:
+
+```
+# VMS file                       rule         fields
+DUA2:[MINES.INJ]INJ2017.DSC      stop-after   .WVPERMIT
+DUA2:[MINES]MINES.DSC            omit         .COMMENTS, .OLD_CODE, 17
+DUA2:[MINES]MINES.DSC            stop-before  .FILLER1
+DUA2:[MINES]OWNERS.DSC           only         .ID, .NAME, .DATE
+```
+
+- `#` starts a comment and blank lines are ignored.
+- Several lines may name the same file, and their rules combine as in
+  E2.1a.
+- A line with an unknown rule, or an impossible combination, is an
+  error reported with the file name and line number.
+
+##### E2.3b. Naming the file
+
+Rules name the file by the VMS file name in the first line of the
+`.flds` file, not by table name, since `-p`, `-V`, `-U` and `-D`
+change the table name. Decided on 2026-12-10:
+
+- A rule may give the name with or without the device and directory:
+  `DUA2:[MINES]MINES.DSC` or `MINES.DSC`. The same file may have been
+  on a different device when its `.flds` file was made. A rule
+  without them applies to every file of that name in the run, and
+  `-v` reports it when it matches more than one. With
+  `--strict-short-names`, a rule without them that matches more than
+  one file is an error that stops the run, naming the rule's line and
+  the files it matched.
+- `dmstosqldb` loads one file per run, so "the run" can't show it a
+  second file. For both programs, a short name is checked against
+  the first line of every `.flds` file in the directories of the
+  files being processed, as `find_foreign_dms_file` looks there.
+- The `;version` is ignored, in the rule and in the `.flds` file's
+  name, as `find_foreign_dms_file` does.
+- Names are compared without regard to case.
+
+##### E2.3c. Rules for files not in the run
+
+A rule for a file that isn't in the run is normal in a large run done
+in parts, so it isn't an error. `-v` lists the rules that were never
+used, to catch a misspelled file name.
+
+##### E2.3d. The command line and the file together
+
+When a file has rules in the selection file and on the command line,
+the command line replaces that file's rules from the selection file,
+rather than adding to them. That lets the user try a change on one
+file without editing the selection file.
+
+##### E2.3e. Large runs
+
+`process_dtas` passes its extra arguments to the converter, so a
+large run adds `--field-selection sis.sel` to them. Document this,
+and the selection file, in `README.rst`.
+
 ## Bug Fixes
 
 None yet.
