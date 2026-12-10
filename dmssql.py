@@ -255,11 +255,51 @@ def add_common_arguments (parser, virtual_linkage_default=None):
                          'virtual linkage information to this .CSV format file.' + default_msg)
     parser.add_argument ('--foreign-keys-file', '-F', dest='foreign_keys_file', default=None, help='PostgreSQL only: append ALTER TABLE ' +
                          'statements that add the foreign key constraints to this file, to be run after all the tables are created and loaded.')
-    parser.add_argument ('--stop-with', '-S', dest='stop_with_fieldname', default=None, help='Stop with specified fieldname.')
+    # Choosing which fields become columns.  See "Leaving Fields Out" in README.rst.
+    field_help = '  A field is named with or without its leading ".", in either case, or by its field number.'
+    parser.add_argument ('--stop-after', dest='stop_after', default=None, metavar='FIELD', help='Leave out the fields after FIELD.' +
+                         field_help)
+    parser.add_argument ('--stop-before', '--stop-with', '-S', dest='stop_before', default=None, metavar='FIELD', help='Leave out FIELD ' +
+                         'and the fields after it.' + field_help)
+    parser.add_argument ('--omit', dest='omit', action='append', default=[], metavar='FIELD,...', help='Leave out the fields listed.  ' +
+                         'May be given more than once.' + field_help)
+    parser.add_argument ('--only', dest='only', action='append', default=[], metavar='FIELD,...', help='Leave out every field except the ' +
+                         'fields listed.  May be given more than once.' + field_help)
+    parser.add_argument ('--field-selection', '-f', dest='field_selection', default=None, metavar='FILE', help='Read rules for which ' +
+                         'fields to leave out of which files from FILE.  --stop-after, --stop-before, --omit, and --only replace its rules ' +
+                         'for the files named on the command line.')
+    parser.add_argument ('--strict-short-names', dest='strict_short_names', default=None, metavar='DIR', help='Make a --field-selection ' +
+                         'rule that names a file without its device and directory an error if that name matches more than one of the ' +
+                         '.flds files in DIR and its subdirectories.')
 
 def check_common_arguments (parser, opts, dialect):
     if opts.foreign_keys_file and dialect.inline_foreign_keys:
         parser.error ('--foreign-keys-file is only useful with --dbms=postgresql; other databases get the constraints in CREATE TABLE.')
+    # The field selection rules given on the command line.
+    if opts.only and (opts.omit or opts.stop_after or opts.stop_before):
+        parser.error ('--only can\'t be combined with --omit, --stop-after, or --stop-before.')
+    if opts.stop_after and opts.stop_before:
+        parser.error ('--stop-after and --stop-before can\'t be combined.')
+    rules = []
+    try:
+        if opts.stop_after:
+            rules.append (Field_Rule ('stop-after', parse_field_refs (opts.stop_after, single=True), 'command line'))
+        if opts.stop_before:
+            rules.append (Field_Rule ('stop-before', parse_field_refs (opts.stop_before, single=True), 'command line'))
+        for value in opts.omit:
+            rules.append (Field_Rule ('omit', parse_field_refs (value), 'command line'))
+        for value in opts.only:
+            rules.append (Field_Rule ('only', parse_field_refs (value), 'command line'))
+    except ValueError as e:
+        parser.error (str (e))
+    opts.command_line_selection = Field_Selection (rules) if rules else None
+    fields_files = getattr (opts, 'fields_files', None) or [opts.fields_file]
+    opts.command_line_fields_files = {os.path.abspath (f) for f in fields_files}
+    if opts.strict_short_names and not opts.field_selection:
+        parser.error ('--strict-short-names is only useful with --field-selection.')
+    if opts.strict_short_names and not os.path.isdir (opts.strict_short_names):
+        parser.error (f'--strict-short-names: {opts.strict_short_names} is not a directory.')
+    opts.selection_file = Selection_File (opts.field_selection) if opts.field_selection else None
 
 ################################################################################
 ### Names
@@ -482,18 +522,229 @@ class Edge ():
         self.link_file_datas[link_file_data] = True
 
 ################################################################################
+### Choosing which fields become columns.  See "Leaving Fields Out" in
+### README.rst and Enhancement E2 in PLAN.md.
+################################################################################
+
+def fatal (message):
+    """Report an error that stops the run."""
+    message_stream.flush ()
+    sys.exit (f'???> {message}')
+
+def parse_field_refs (text, single=False):
+    """Parse a comma separated list of field references: names, with or
+    without the leading ".", or field numbers.  Returns a list of
+    (kind, value, text) tuples, where kind is 'number' or 'name', and
+    names are lowercase without the dot.  Raises ValueError if it isn't
+    understood."""
+    refs = []
+    for item in text.split (','):
+        item = item.strip ()
+        if item == '':
+            continue
+        if item.isdigit ():
+            refs.append (('number', int (item), item))
+        else:
+            name = item[1:] if item.startswith ('.') else item
+            if name == '':
+                raise ValueError (f'"{item}" is not a field name.')
+            refs.append (('name', name.lower (), item))
+    if not refs:
+        raise ValueError (f'no fields given in "{text}".')
+    if single and len (refs) > 1:
+        raise ValueError (f'only one field can be given, not "{text}".')
+    return refs
+
+class Field_Rule:
+    """One rule: KIND is stop-after, stop-before, omit, or only; REFS are
+    from parse_field_refs; SOURCE says where it came from, for messages."""
+    kinds = ('stop-after', 'stop-before', 'omit', 'only')
+    def __init__ (self, kind, refs, source):
+        self.kind = kind
+        self.refs = refs
+        self.source = source
+    def describe (self, ref=None):
+        if ref is None:
+            return f'{self.kind} ({self.source})'
+        return f'{self.kind} {ref[2]} ({self.source})'
+
+class Field_Selection:
+    """The rules for one file."""
+    def __init__ (self, rules):
+        self.rules = rules
+        kinds = [rule.kind for rule in rules]
+        sources = ', '.join (dict.fromkeys (rule.source for rule in rules))
+        if 'only' in kinds and any (kind != 'only' for kind in kinds):
+            fatal (f'only can\'t be combined with other rules ({sources}).')
+        if sum (kind in ('stop-after', 'stop-before') for kind in kinds) > 1:
+            fatal (f'only one stop-after or stop-before rule can apply to a file ({sources}).')
+
+    def apply (self, fields_file, vms_name, fields):
+        """FIELDS is a list of (number, name) in file order, with names
+        lowercase and without the dot.  Returns a dict of field number ->
+        the reason it is left out."""
+        by_number = {}
+        by_name = {}
+        for (i, (number, name)) in enumerate (fields):
+            by_number.setdefault (number, i)
+            by_name.setdefault (name, i)
+        def index (rule, ref):
+            (kind, value, text) = ref
+            i = (by_number if kind == 'number' else by_name).get (value)
+            if i is None:
+                fatal (f'{rule.source}: {text} is not a field of {vms_name.upper ()} ({fields_file}).')
+            return i
+        reasons = {}
+        only = None
+        for rule in self.rules:
+            if rule.kind == 'stop-after':
+                i = index (rule, rule.refs[0])
+                for (number, name) in fields[i+1:]:
+                    reasons.setdefault (number, rule.describe (rule.refs[0]))
+            elif rule.kind == 'stop-before':
+                i = index (rule, rule.refs[0])
+                for (number, name) in fields[i:]:
+                    reasons.setdefault (number, rule.describe (rule.refs[0]))
+            elif rule.kind == 'omit':
+                for ref in rule.refs:
+                    reasons.setdefault (fields[index (rule, ref)][0], rule.describe ())
+            elif rule.kind == 'only':
+                only = only or set ()
+                for ref in rule.refs:
+                    only.add (index (rule, ref))
+        if only is not None:
+            description = 'only (' + ', '.join (dict.fromkeys (rule.source for rule in self.rules)) + ')'
+            for (i, (number, name)) in enumerate (fields):
+                if i not in only:
+                    reasons.setdefault (number, description)
+        return reasons
+
+def vms_names (vms_name):
+    """Return the VMS file name VMS_NAME, lowercase and without its
+    ;version, with and without its device and directory."""
+    full = vms_name.lower ()
+    pos = full.find (';')
+    if pos >= 0: full = full[:pos]
+    short = full[max (full.rfind (':'), full.rfind (']'), full.rfind ('>')) + 1:]
+    return (full, short)
+
+class Selection_Entry:
+    def __init__ (self, name, rule, lineno):
+        (full, short) = vms_names (name)
+        self.is_short = full == short
+        self.name = full
+        self.text = name
+        self.rule = rule
+        self.lineno = lineno
+        self.matched = {}       # VMS names of the files it matched, in order.
+
+class Selection_File:
+    """A --field-selection file: one rule per line, giving a VMS file name,
+    a rule, and a comma separated list of fields.  # starts a comment."""
+    def __init__ (self, path):
+        self.path = path
+        self.entries = []
+        self.short_names = None  # For --strict-short-names: short name -> [(path, VMS name)]
+        try:
+            f = open (path, 'r')
+        except OSError as e:
+            fatal (f'can\'t read the field selection file: {e}')
+        with f:
+            for (lineno, line) in enumerate (f, 1):
+                line = line.split ('#', 1)[0].strip ()
+                if line == '':
+                    continue
+                parts = line.split (None, 2)
+                where = f'{path} line {lineno}'
+                if len (parts) < 3:
+                    fatal (f'{where}: expected a file name, a rule, and fields.')
+                (name, kind, fields) = parts
+                kind = kind.lower ()
+                if kind not in Field_Rule.kinds:
+                    fatal (f'{where}: unknown rule "{parts[1]}"; expected one of {", ".join (Field_Rule.kinds)}.')
+                try:
+                    refs = parse_field_refs (fields, single=kind in ('stop-after', 'stop-before'))
+                except ValueError as e:
+                    fatal (f'{where}: {e}')
+                self.entries.append (Selection_Entry (name, Field_Rule (kind, refs, where), lineno))
+
+    def rules_for (self, vms_name, opts):
+        """Return the rules for the file VMS_NAME."""
+        (full, short) = vms_names (vms_name)
+        rules = []
+        for entry in self.entries:
+            if entry.name != (short if entry.is_short else full):
+                continue
+            if entry.is_short and opts.strict_short_names:
+                matches = self.short_name_matches (short, opts.strict_short_names)
+                if len (matches) > 1:
+                    fatal (f'{entry.rule.source}: the name {entry.text} matches more than one file in {opts.strict_short_names}:\n' +
+                           ''.join (f'???-   {vms.upper ()} ({path})\n' for (path, vms) in matches).rstrip ())
+            entry.matched[full] = True
+            rules.append (entry.rule)
+        return rules
+
+    def short_name_matches (self, short, directory):
+        if self.short_names is None:
+            self.short_names = {}
+            for (dirpath, dirnames, filenames) in os.walk (directory):
+                dirnames.sort ()
+                for filename in sorted (filenames):
+                    if not filename.lower ().endswith ('.flds'):
+                        continue
+                    path = os.path.join (dirpath, filename)
+                    try:
+                        with open (path, 'r', encoding='ascii') as f:
+                            vms = f.readline ().split ('|')[0].strip ()
+                    except (OSError, UnicodeDecodeError):
+                        continue
+                    self.short_names.setdefault (vms_names (vms)[1], []).append ((path, vms.lower ()))
+        return self.short_names.get (short, [])
+
+    def report (self):
+        """Report the rules that weren't used, and the rules without a
+        device and directory that matched more than one file."""
+        for entry in self.entries:
+            if not entry.matched:
+                msg (f'???> {entry.rule.source}: the rule for {entry.text} was not used.')
+            elif entry.is_short and len (entry.matched) > 1:
+                msg (f'???> {entry.rule.source}: the rule for {entry.text} matched more than one file:')
+                for name in entry.matched:
+                    msg (f'???-   {name.upper ()}')
+
+def selection_for_file (fields_file, vms_name, opts):
+    """Return the Field_Selection for a .flds file, or None.  Rules from
+    the command line apply to the files named on the command line, and
+    replace the selection file's rules for them."""
+    if opts.command_line_selection and os.path.abspath (fields_file) in opts.command_line_fields_files:
+        if opts.selection_file and opts.verbose > 0 and opts.selection_file.rules_for (vms_name, opts):
+            msg (f'---> The command line rules replace the --field-selection rules for {fields_file}')
+        return opts.command_line_selection
+    if opts.selection_file:
+        rules = opts.selection_file.rules_for (vms_name, opts)
+        if rules:
+            return Field_Selection (rules)
+    return None
+
+def report_selection (opts):
+    if opts.selection_file and opts.verbose > 0:
+        opts.selection_file.report ()
+
+################################################################################
 ### Reading .flds files
 ################################################################################
 
-def read_fields_file (fields_file, opts, dialect):
+def read_fields_file (fields_file, opts, dialect, foreign=False):
+    """Read a .flds file.  FOREIGN is true when it is read only to check
+    the target of a virtual field, so field selection is not reported."""
     with open (fields_file, 'r', encoding='ascii') as f:
         [filename, record_length] = f.readline ().rstrip ().lower ().split ('|')
         record_length = int (record_length)
-        fields = []
+        lines = []
         for line in f:
-            line = line.rstrip()
-            [number, name, location, length, scale, flags, linkage, code_prefix] = line.split ('|')
-            number = int (number)
+            parts = line.rstrip ().split ('|')
+            number = int (parts[0])
+            name = parts[1]
             # Fields do NOT have to have a name, so field name can be blank.
             if name == '':
                 # So use the number
@@ -501,36 +752,47 @@ def read_fields_file (fields_file, opts, dialect):
             else:
                 # Drop the leading ".".
                 name = name[1:].lower ()
-            if opts.stop_with_fieldname and name == opts.stop_with_fieldname:
-                break
-            # Skip fields named ".WHOLE_REC", because those traditionally
-            # include the whole record and are used only for copying from one
-            # file to another file with exactly the same fields.
-            if name == "whole_rec" and not opts.whole_rec: continue
-            # Make sure we don't use an SQL keyword, or start with a digit.
-            # SQL keywords in upper case, table and field names in lower case.
-            name = to_sql (name, dialect)
-            location = int (location)
-            length = int (length)
-            scale = int (scale)
-            flags = flags.split (',')
-            if linkage == '':
-                linkage = None
-            else:
-                linkage = DMS_Linkage (*linkage.split (','))
-            if code_prefix.strip () == '':
-                code_prefix = None
+            lines.append ((number, name, parts))
+    selection = selection_for_file (fields_file, filename, opts)
+    reasons = selection.apply (fields_file, filename, [(number, name) for (number, name, parts) in lines]) if selection else {}
+    fields = []
+    left_out = collections.OrderedDict ()   # column name -> (DMS_Field, reason)
+    for (number, name, parts) in lines:
+        [_, _, location, length, scale, flags, linkage, code_prefix] = parts
+        # Skip fields named ".WHOLE_REC", because those traditionally
+        # include the whole record and are used only for copying from one
+        # file to another file with exactly the same fields.
+        if name == "whole_rec" and not opts.whole_rec: continue
+        # Make sure we don't use an SQL keyword, or start with a digit.
+        # SQL keywords in upper case, table and field names in lower case.
+        name = to_sql (name, dialect)
+        location = int (location)
+        length = int (length)
+        scale = int (scale)
+        flags = flags.split (',')
+        if linkage == '':
+            linkage = None
+        else:
+            linkage = DMS_Linkage (*linkage.split (','))
+        if code_prefix.strip () == '':
+            code_prefix = None
 
-            field = DMS_Field (number, name, location, length, scale, flags, linkage, code_prefix)
-            if opts.debug > 0: msg (field)
-            fields.append (field)
-        # We want the original filename, since that may help us figure out
-        # what the table name should be.
-        dms_file = DMS_File (filename, record_length, fields)
-        # Remember where it came from, so we can find the .flds files of
-        # the files its virtual fields refer to.
-        dms_file.fields_file = fields_file
-        return dms_file
+        field = DMS_Field (number, name, location, length, scale, flags, linkage, code_prefix)
+        if opts.debug > 0: msg (field)
+        if number in reasons:
+            left_out[name] = (field, reasons[number])
+            if not foreign and opts.verbose > 0:
+                msg (f'---> Leaving out {name} (field #{number}): {reasons[number]}')
+            continue
+        fields.append (field)
+    # We want the original filename, since that may help us figure out
+    # what the table name should be.
+    dms_file = DMS_File (filename, record_length, fields)
+    # Remember where it came from, so we can find the .flds files of
+    # the files its virtual fields refer to.
+    dms_file.fields_file = fields_file
+    dms_file.left_out = left_out
+    return dms_file
 
 # Foreign .flds files that have already been read, by local path.
 foreign_fields_files = {}
@@ -560,13 +822,13 @@ def find_foreign_dms_file (dms_file, link_file_name, opts, dialect):
         return dms_file
     if path not in foreign_fields_files:
         try:
-            foreign_fields_files[path] = read_fields_file (path, opts, dialect)
+            foreign_fields_files[path] = read_fields_file (path, opts, dialect, foreign=True)
         except (OSError, ValueError) as e:
             msg (f'???> could not read {path} to check foreign key targets: {e}')
             foreign_fields_files[path] = None
     return foreign_fields_files[path]
 
-def foreign_key_problem (dms_file, field, foreign_tablename, link_file_key, opts, dialect):
+def foreign_key_problem (foreign, field, foreign_tablename, link_file_key, opts):
     """Return why the foreign key for virtual FIELD can't be added, or None.
     SQL requires the referenced column to have a unique constraint, which a
     key that allows duplicates never has.  (PostgreSQL refuses to add such
@@ -574,12 +836,13 @@ def foreign_key_problem (dms_file, field, foreign_tablename, link_file_key, opts
     every statement that has to check it fails with "foreign key mismatch".)  (POISE just uses the
     first matching record when it looks up a virtual field through such a
     key.)"""
-    foreign = find_foreign_dms_file (dms_file, field.linkage.link_file_name, opts, dialect)
     if foreign is None:
         if opts.verbose > 0:
             msg (f'???> could not find the .flds file for {field.linkage.link_file_name} to check the foreign key for virtual field {field.name} (field #{field.number})')
         return None
     target = foreign.fields_by_name.get (link_file_key)
+    if target is None and link_file_key in foreign.left_out:
+        return f'{foreign_tablename}.{link_file_key} is left out by {foreign.left_out[link_file_key][1]}.'
     if target is None:
         return f'{foreign_tablename}.{link_file_key} is not a field.'
     if not target.is_key ():
@@ -599,6 +862,7 @@ class Schema:
         self.dms_file = dms_file
         self.tablename = tablename
         self.columns = []                                # (DMS_Field, data type, comment)
+        self.left_out = []                               # (DMS_Field, data type, comment, reason)
         self.indexes = []                                # CREATE INDEX statements
         self.foreign_keys = collections.OrderedDict ()   # constraint name -> Foreign_Key
         self.virtual_linkages = []                       # rows for the virtual linkages .CSV file
@@ -692,12 +956,32 @@ def process_virtual_field (schema, field, opts, dialect):
         field_message = link_file_data
     else:
         field_message = link_file_data + ' as ' + field.name
+    foreign = find_foreign_dms_file (schema.dms_file, field.linkage.link_file_name, opts, dialect)
     if constraint_name in schema.foreign_keys:
         schema.foreign_keys[constraint_name].destinations.append (field_message)
     else:
         fk = Foreign_Key (constraint_name, link_key, foreign_tablename, link_file_key, field_message)
-        fk.problem = foreign_key_problem (schema.dms_file, field, foreign_tablename, link_file_key, opts, dialect)
+        if link_key in schema.dms_file.left_out:
+            fk.problem = f'{tablename}.{link_key} is left out by {schema.dms_file.left_out[link_key][1]}.'
+        else:
+            fk.problem = foreign_key_problem (foreign, field, foreign_tablename, link_file_key, opts)
         schema.foreign_keys[constraint_name] = fk
+
+    # A field the linkage needs may have been left out by the field
+    # selection rules, here or in the foreign file.  Then the linkage can't
+    # be followed in SQL, so it isn't recorded.
+    missing = []
+    if link_key in schema.dms_file.left_out:
+        missing.append (f'{tablename}.{link_key} is left out by {schema.dms_file.left_out[link_key][1]}.')
+    if foreign is not None:
+        for column in dict.fromkeys ((link_file_key, link_file_data)):
+            if column in foreign.left_out:
+                missing.append (f'{foreign_tablename}.{column} is left out by {foreign.left_out[column][1]}.')
+    if missing:
+        msg (f'???> virtual field {field.name} (field #{field.number}) of {tablename} is not recorded in the virtual linkages or the graph:')
+        for reason in missing:
+            msg (f'???-   {reason}')
+        return
 
     # Generate partial graph information.
     # We need the link_key values for nodes, as ports.
@@ -754,6 +1038,19 @@ def generate_schema (dms_file, opts, dialect):
                                            ' /* POISE key matching */')
             comment += '*/'
         schema.columns.append ((field, data_type, comment))
+    # The fields the field selection rules left out that would have been
+    # columns, so they can be listed in CREATE TABLE as comments.
+    for (field, reason) in dms_file.left_out.values ():
+        if not is_column (field, opts):
+            continue
+        comment = ''
+        if field.is_key ():
+            comment = ' /* key' + (', no duplicates' if field.is_unique () else '') + '*/'
+            primary = ', the primary key in POISE,' if 'primary key' in field.flags else ''
+            msg (f'???> key field {field.name} (field #{field.number}) of {tablename}{primary} is left out by {reason}, so it has no index.')
+        schema.left_out.append ((field, dialect.column_type (field, opts), comment, reason))
+    if not schema.columns:
+        fatal (f'every field of {dms_file.filename.upper ()} ({dms_file.fields_file}) is left out, so table {tablename} would have no columns.')
     return schema
 
 def create_table_sql (schema, dialect):
@@ -764,6 +1061,8 @@ def create_table_sql (schema, dialect):
         create += '  ' if first else ', '
         first = False
         create += f'{field.name} {data_type}{comment}\n'
+    for (field, data_type, comment, reason) in schema.left_out:
+        create += f'-- Left out by {reason}: {field.name} {data_type}{comment}\n'
     for fk in schema.foreign_keys.values ():
         item = ('  ' if first else ', ') + fk.constraint () + ' ' + fk.comment ()
         if dialect.inline_foreign_keys and not fk.problem:

@@ -50,3 +50,6 @@ for fields_file in args.fields_files:
 
 if out is not sys.stdout:
     out.close ()
+
+# With -v, report the --field-selection rules that weren't used.
+dmssql.report_selection (args)

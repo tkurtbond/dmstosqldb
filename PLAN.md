@@ -281,6 +281,31 @@ agree, as they must.
 Do Phases E2.1 and E2.2 together, since leaving out a field can break
 the virtual fields and keys that depend on it. Then do Phase E2.3.
 
+All three phases were done on 2026-12-10, and `README.rst`'s "Leaving
+Fields Out" describes them for users. The work differs from the plan
+below in these ways:
+
+- `--strict-short-names` takes a directory, and checks short names
+  against the `.flds` files in it and its subdirectories. The plan's
+  "directories of the files being processed" would not have worked:
+  the `.flds` files of two VMS files with the same name, from
+  different VMS directories, must be in different local directories,
+  so one directory never holds both. See E2.3b.
+- Only `fldstosql` reports unused rules and short names that matched
+  more than one file, with `-v`. `dmstosqldb` reads one `.flds` file
+  per run, so every other file's rules would be reported as unused on
+  every run.
+- A left-out `link_file_data` doesn't get a note in the virtual
+  linkages file, whose rows have a fixed set of columns. The virtual
+  field is left out of the file and the graph instead, with a
+  warning, as when its `link_key` or `link_file_key` is left out.
+- No primary key is ever generated, so a left-out key field that is
+  POISE's primary key only gets a warning that says so.
+- The left-out fields that would have been columns are listed as
+  comments in `CREATE TABLE`, with the rule that left each one out.
+- Leaving out every field of a file is an error, since a table needs a
+  column.
+
 #### Phase E2.1: The selection rules and the command line options
 
 ##### E2.1a. The rules
@@ -383,9 +408,9 @@ change the table name. Decided on 2026-12-10:
   one file is an error that stops the run, naming the rule's line and
   the files it matched.
 - `dmstosqldb` loads one file per run, so "the run" can't show it a
-  second file. For both programs, a short name is checked against
-  the first line of every `.flds` file in the directories of the
-  files being processed, as `find_foreign_dms_file` looks there.
+  second file. So `--strict-short-names DIR` checks a short name
+  against the first line of every `.flds` file in `DIR` and its
+  subdirectories, usually the directory given to `process_dtas`.
 - The `;version` is ignored, in the rule and in the `.flds` file's
   name, as `find_foreign_dms_file` does.
 - Names are compared without regard to case.
@@ -393,8 +418,8 @@ change the table name. Decided on 2026-12-10:
 ##### E2.3c. Rules for files not in the run
 
 A rule for a file that isn't in the run is normal in a large run done
-in parts, so it isn't an error. `-v` lists the rules that were never
-used, to catch a misspelled file name.
+in parts, so it isn't an error. With `-v`, `fldstosql` lists the rules
+that were never used, to catch a misspelled file name.
 
 ##### E2.3d. The command line and the file together
 

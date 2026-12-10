@@ -169,12 +169,118 @@ already) or updates the SQLite3_ database :file:`example/example.db`.
 Execute ``./test_process_dtas`` to use :cmd:`process_dtas` to run
 :cmd:`dmstosqldb` on the example data.
 
+Leaving Fields Out
+==================
+
+By default every field of a file becomes a column of its table.  Both
+programs can leave fields out, so the ``CREATE TABLE`` statements
+:cmd:`fldstosql` writes and the data :cmd:`dmstosqldb` loads always
+agree.  There are four rules:
+
+``--stop-after FIELD``
+    Keep the fields up to and including *FIELD*, and leave out the
+    rest.
+
+``--stop-before FIELD``
+    Leave out *FIELD* and every field after it.  ``--stop-with`` and
+    ``-S`` are other names for it.
+
+``--omit FIELD,FIELD,...``
+    Leave out the fields listed.  It can be given more than once.
+
+``--only FIELD,FIELD,...``
+    Keep only the fields listed.  It can be given more than once.
+
+"After" and "before" are in the order of the ``.flds`` file, which is
+field number order.  A field is named with or without its leading
+``.``, in either case (``.CODE``, ``code``), or by its field number
+(``15``), which is how to name an unnamed field.  ``--only`` can't be
+combined with the other rules, and ``--stop-after`` can't be combined
+with ``--stop-before``.  A field that isn't in the file is an error
+that stops the run, so a misspelled name can't keep a field you meant
+to leave out.
+
+The fields left out are listed as comments at the end of the column
+list in ``CREATE TABLE``, with the rule that left each one out::
+
+  -- Left out by omit (command line): altkey TEXT /* key*/
+
+With ``-v``, each field left out is also reported as it is read.
+
+The Selection File
+------------------
+
+The command line rules apply to every file named on the command line,
+so they suit a run on one file or a few.  For large runs, put the
+rules in a file and give it with ``--field-selection FILE`` (``-f
+FILE``).  Each line gives a VMS file name, a rule, and a comma
+separated list of fields.  ``#`` starts a comment::
+
+  # VMS file                       rule         fields
+  DUA2:[MINES.INJ]INJ2017.DSC      stop-after   .WVPERMIT
+  DUA2:[MINES]MINES.DSC            omit         .COMMENTS, .OLD_CODE, 17
+  DUA2:[MINES]MINES.DSC            stop-before  .FILLER1
+  OWNERS.DSC                       only         .ID, .NAME, .DATE
+
+* The file name is matched against the VMS file name on the first
+  line of the ``.flds`` file, ignoring case and any ``;version``.  The
+  table name isn't used, since ``-p``, ``-V``, ``-U``, and ``-D``
+  change it.
+* A name without a device and directory, like ``OWNERS.DSC``, applies
+  to every file of that name.  With ``--strict-short-names DIR``, such
+  a name is an error if it matches more than one of the ``.flds`` files
+  in *DIR* and its subdirectories, which is usually the directory
+  given to :cmd:`process_dtas`.  (Each run of :cmd:`dmstosqldb` reads
+  just one ``.flds`` file, so it can't tell by itself.)
+* Several lines can name the same file, and their rules combine as on
+  the command line.
+* A file with no rules keeps all its fields.
+* When the command line also has rules, they replace the selection
+  file's rules for the files named on the command line.  That lets you
+  try a change on one file without editing the selection file.
+* With ``-v``, :cmd:`fldstosql` reports the rules that weren't used,
+  to catch misspelled file names, and the names without a device and
+  directory that matched more than one file.
+
+:cmd:`process_dtas` passes its extra arguments on to the converter,
+so a large run uses the same rules every time with::
+
+  ./process_dtas ./dmstosqldb sis.db sis-data --field-selection sis.sel
+
+Fields Other Things Depend On
+-----------------------------
+
+Leaving out a field can leave nothing for other SQL to refer to.  The
+programs handle that, and print a ``???>`` warning for each case:
+
+* **A key field** gets no index, including its ``_poise`` index (see
+  `How POISE Matches Key Values`_).
+* **A virtual field's link_key**, or **the link_file_key** it looks up
+  through in the other file: the foreign key is written commented out,
+  after a ``-- Not added:`` line giving the reason, as for `Virtual
+  Fields That Look Up Through Keys That Allow Duplicates`_.  The
+  virtual field is left out of the virtual linkages file and the
+  graph, since SQL can't follow it.
+* **The link_file_data** in the other file: the virtual field is left
+  out of the virtual linkages file and the graph.  Its foreign key is
+  still added, since it doesn't involve that field.
+* **A virtual field itself**: its foreign key, linkage, and graph edge
+  are just left out.
+
+The rules for the other file are the ones the selection file gives it.
+The command line rules only apply to it if it is also named on the
+command line.
+
+Leaving out every field of a file is an error, since a table needs at
+least one column.
+
 Limitations
 ===========
 
 Because it is impossible to know which will be needed, overlay fields,
 the fields they overlay, or both, :cmd:`dmstosqldb` creates them all.
-This does tend to expand the amount of data stored.
+This does tend to expand the amount of data stored.  See `Leaving
+Fields Out`_ for how to leave the ones you don't need out.
 
 When processing virtual fields, :cmd:`dmstosqldb` depends on having
 field names for the fields involved in linking to the foreign file.
