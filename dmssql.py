@@ -1,0 +1,900 @@
+#> dmssql.py -- shared code for reading POISE DMS field descriptions and
+#> generating SQL for them, for SQLite3 and PostgreSQL.
+#
+# This module is used by:
+#
+# * dmstosqldb -- creates tables and loads the data from .DTA files.
+# * fldstosql  -- just writes the SQL for one or more .flds files.
+#
+# The .flds files are produced on VMS by DMSFIELDS.  The first line is
+#
+#     VMS-FILENAME|RECORD-LENGTH
+#
+# and each following line describes one field:
+#
+#     NUMBER|NAME|LOCATION|LENGTH|SCALE|FLAGS|LINKAGE|CODE-PREFIX
+#
+# Everything that differs between SQL databases is collected in the
+# Dialect classes, so adding another database should mostly be a matter
+# of adding another Dialect subclass.
+
+import collections
+import csv
+import hashlib
+import os
+import re
+import sys
+from decimal import Decimal
+
+# Where diagnostic messages go.  fldstosql changes this to sys.stderr when
+# it writes SQL to stdout, so the messages don't end up mixed into the SQL.
+message_stream = sys.stdout
+
+def msg (*args, **kwargs):
+    print (*args, file=message_stream, **kwargs)
+
+CAPITAL_D = ord ('D')
+digits_set = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'}
+def is_digit (c):
+    return c in digits_set
+
+################################################################################
+### SQL Dialects
+################################################################################
+
+# See https://www.sqlite.org/lang_keywords.html.  Lowercase because
+# we'll be comparing them to table and column names, which will be in
+# lower case.
+sqlite_keywords = {'abort','action','add','after','all','alter','always','analyze','and','as','asc','attach','autoincrement','before','begin','between','by','cascade','case','cast','check','collate','column','commit','conflict','constraint','create','cross','current','current_date','current_time','current_timestamp','database','default','deferrable','deferred','delete','desc','detach','distinct','do','drop','each','else','end','escape','except','exclude','exclusive','exists','explain','fail','filter','first','following','for','foreign','from','full','generated','glob','group','groups','having','if','ignore','immediate','in','index','indexed','initially','inner','insert','instead','intersect','into','is','isnull','join','key','last','left','like','limit','match','materialized','natural','no','not','nothing','notnull','null','nulls','of','offset','on','or','order','others','outer','over','partition','plan','pragma','preceding','primary','query','raise','range','recursive','references','regexp','reindex','release','rename','replace','restrict','returning','right','rollback','row','rows','savepoint','select','set','table','temp','temporary','then','ties','to','transaction','trigger','unbounded','union','unique','update','using','vacuum','values','view','virtual','when','where','window','with','without'}
+
+# PostgreSQL keywords that can't be used as unquoted table or column
+# names: the ones marked "reserved" and "reserved (can be function or
+# type)" in https://www.postgresql.org/docs/current/sql-keywords-appendix.html
+postgresql_reserved = {'all','analyse','analyze','and','any','array','as','asc','asymmetric','authorization','binary','both','case','cast','check','collate','collation','column','concurrently','constraint','create','cross','current_catalog','current_date','current_role','current_schema','current_time','current_timestamp','current_user','default','deferrable','desc','distinct','do','else','end','except','false','fetch','for','foreign','freeze','from','full','grant','group','having','ilike','in','initially','inner','intersect','into','is','isnull','join','lateral','leading','left','like','limit','localtime','localtimestamp','natural','not','notnull','null','offset','on','only','or','order','outer','overlaps','placing','primary','references','returning','right','select','session_user','similar','some','symmetric','system_user','table','tablesample','then','to','trailing','true','union','unique','user','using','variadic','verbose','when','where','window','with'}
+
+class Dialect:
+    name = None
+    keywords = set ()
+    max_identifier_length = None  # None means no limit we need to worry about.
+    inline_foreign_keys = True    # Can FOREIGN KEY constraints go in CREATE TABLE?
+    drop_cascade = False          # Does DROP TABLE need CASCADE?
+
+    def placeholder (self, name):
+        raise NotImplementedError
+
+    def column_type (self, field, opts):
+        raise NotImplementedError
+
+    def scale_number (self, n, scale):
+        return n * 10 ** scale
+
+    def bad_number_value (self, v):
+        """What to store when a numeric field doesn't contain a number."""
+        raise NotImplementedError
+
+    def clean_text (self, v):
+        return v
+
+    def shorten (self, identifier):
+        """Make sure a generated identifier (index or constraint name) fits."""
+        limit = self.max_identifier_length
+        if limit is None or len (identifier) <= limit:
+            return identifier
+        digest = hashlib.md5 (identifier.encode ('ascii')).hexdigest ()[:8]
+        return identifier[:limit - 9] + '_' + digest
+
+    def connect (self, target):
+        raise NotImplementedError
+
+    def integrity_error_field (self, ex):
+        """Try to find the name of the column that caused an integrity error."""
+        return None
+
+
+class SQLiteDialect (Dialect):
+    name = 'sqlite'
+    keywords = sqlite_keywords
+
+    def placeholder (self, name):
+        return f':{name}'
+
+    def column_type (self, field, opts):
+        # SQLite wants dates to be stored as datatype TEXT.
+        if field.is_numeric () and not (field.is_mdy () or field.is_ymd () or field.is_lat_long ()):
+            if field.scale < 0:
+                return 'REAL'
+            else:
+                return 'INTEGER'
+        return 'TEXT'
+
+    def bad_number_value (self, v):
+        # SQLite3 has dynamic typing: types are associated with values, and
+        # the type declared for a column is only an affinity, so we can store
+        # the original value.  See: https://www.sqlite.org/datatype3.html
+        return v
+
+    def connect (self, target):
+        import sqlite3
+        self.driver = sqlite3
+        return sqlite3.connect (target)
+
+    def integrity_error_field (self, ex):
+        # "UNIQUE constraint failed: table.column"
+        try:
+            return str (ex).split ()[3].split ('.')[1]
+        except IndexError:
+            return None
+
+
+class PostgreSQLDialect (Dialect):
+    name = 'postgresql'
+    keywords = postgresql_reserved
+    max_identifier_length = 63
+    # PostgreSQL always enforces foreign keys, so the referenced table has
+    # to exist already and the referenced columns have to have a unique
+    # constraint.  Neither is true when processing one file at a time, so
+    # foreign keys are only written as comments in the CREATE TABLE, and,
+    # if asked, as ALTER TABLE statements to be run after everything is
+    # loaded.
+    inline_foreign_keys = False
+    # Once the ALTER TABLE statements from --foreign-keys-file have been
+    # run, PostgreSQL refuses to drop a table that foreign keys refer to.
+    # CASCADE drops those foreign key constraints (not the tables they are
+    # on), so rerun the ALTER TABLE statements after reloading.
+    drop_cascade = True
+
+    def placeholder (self, name):
+        return f'%({name})s'
+
+    def column_type (self, field, opts):
+        if field.is_numeric () and not (field.is_mdy () or field.is_ymd () or field.is_lat_long ()):
+            if opts.use_code_prefixes and field.has_code_prefix ():
+                return 'TEXT'   # The code prefix makes the value a string.
+            if field.scale < 0:
+                # Exact decimal, unlike REAL.
+                return f'NUMERIC({max (field.length, -field.scale)},{-field.scale})'
+            elif field.length <= 9:
+                return 'INTEGER'
+            elif field.length <= 18:
+                return 'BIGINT'
+            else:
+                return f'NUMERIC({field.length},0)'
+        return 'TEXT'
+
+    def scale_number (self, n, scale):
+        return Decimal (n).scaleb (scale)
+
+    def bad_number_value (self, v):
+        # PostgreSQL won't store a string in a numeric column.
+        return None
+
+    def clean_text (self, v):
+        # PostgreSQL TEXT can't contain NUL characters.
+        if '\0' in v:
+            v = v.replace ('\0', '')
+        return v
+
+    def connect (self, target):
+        try:
+            import psycopg as driver
+        except ImportError:
+            try:
+                import psycopg2 as driver
+            except ImportError:
+                sys.exit ('fatal error: PostgreSQL support needs the psycopg (version 3) or psycopg2 Python module.')
+        self.driver = driver
+        # Allow a bare database name as well as a full connection string.
+        if not (target.startswith (('postgresql://', 'postgres://')) or '=' in target):
+            target = 'dbname=' + target
+        return driver.connect (target)
+
+    def integrity_error_field (self, ex):
+        # 'duplicate key value violates unique constraint "..."
+        #  DETAIL:  Key (column)=(value) already exists.'
+        m = re.search (r'Key \(([^)]*)\)=', str (ex))
+        return m.group (1) if m else None
+
+
+DIALECTS = {'sqlite': SQLiteDialect, 'postgresql': PostgreSQLDialect}
+
+def get_dialect (dbms, target=None):
+    """Return a Dialect for DBMS.  If DBMS is None, guess from TARGET."""
+    if dbms is None:
+        if target and target.startswith (('postgresql://', 'postgres://')):
+            dbms = 'postgresql'
+        else:
+            dbms = 'sqlite'
+    return DIALECTS[dbms] ()
+
+################################################################################
+### Command line options shared by the programs.
+################################################################################
+
+def add_common_arguments (parser, virtual_linkage_default=None):
+    parser.add_argument ('--dbms', '-b', dest='dbms', choices=sorted (DIALECTS), default=None, help='The kind of SQL database to ' +
+                         'generate SQL for.  Defaults to sqlite, unless the database is a postgresql:// URI.')
+    parser.add_argument ('--verbose', '-v', dest='verbose', action='count', default=0, help='Use verbose output.  Specifying more than once ' +
+                         'increases verbosity.')
+    parser.add_argument ('--debug', '-d', dest='debug', action='count', default=0, help='Use debug output.  Repeat for more debugging output.')
+    parser.add_argument ('--unique', '-u', dest='unique', action='store_true', help='Add uniqueness constraints for "no duplicates" keys.')
+    parser.add_argument ('--whole-rec', '-w', dest='whole_rec', action='store_true', help='Include .WHOLE_REC fields, which by tradition are ' +
+                         'overlays that cover the entire record and are only used for copying quickly from one file to another file with ' +
+                         'exactly the same fields, and so are not useful.')
+    parser.add_argument ('--no-indexes', '-i', dest='indexes', action='store_false', help='Do not generate CREATE INDEX statements.')
+    parser.add_argument ('--prefix', '-p', dest='prefix', default=None, help='Supply a prefix for the sql table name.')
+    parser.add_argument ('--partial-graph', '-G', dest='partial_graph', default=None, help='Append partial graph information for the dot ' +
+                         'command to the file PARTIAL_GRAPH.')
+    parser.add_argument ('--use-device', '-V', dest='use_device', action='store_true', help='Use the VMS device name as part of table names.')
+    parser.add_argument ('--use-directories', '-U', dest='use_directories', action='store_true', help='Use the VMS directory names to create ' +
+                         'the table name.')
+    parser.add_argument ('--drop-directories', '-D', dest='drop_directories', default=0, type=int, help='Drop N directories from original VMS ' +
+                         'data file name to create the table name.')
+    parser.add_argument ('--use-code-prefixes', '-c', dest='use_code_prefixes', default=False, action='store_true', help='Prepend code ' +
+                         'prefixes to field values.  Think carefully about the implications of using this: code prefixes are strings, but ' +
+                         'they are sometimes used on numeric fields, and combining the code prefix and number are probably NOT what you want.')
+    if virtual_linkage_default:
+        default_msg = f'  (Default: {virtual_linkage_default})'
+    else:
+        default_msg = '  (Default: do not write it.)'
+    parser.add_argument ('--virtual-linkage', '-L', dest='virtual_linkages_filename', default=virtual_linkage_default, help='Append ' +
+                         'virtual linkage information to this .CSV format file.' + default_msg)
+    parser.add_argument ('--foreign-keys-file', '-F', dest='foreign_keys_file', default=None, help='PostgreSQL only: append ALTER TABLE ' +
+                         'statements that add the foreign key constraints to this file, to be run after all the tables are created and loaded.')
+    parser.add_argument ('--stop-with', '-S', dest='stop_with_fieldname', default=None, help='Stop with specified fieldname.')
+
+def check_common_arguments (parser, opts, dialect):
+    if opts.foreign_keys_file and dialect.inline_foreign_keys:
+        parser.error ('--foreign-keys-file is only useful with --dbms=postgresql; other databases get the constraints in CREATE TABLE.')
+
+################################################################################
+### Names
+################################################################################
+
+def to_sql (name, dialect):
+    """Make NAME usable as an unquoted SQL identifier."""
+    name = name.lower ()
+    if name in dialect.keywords:
+        name = name + '_'
+    # POISE field names, despite what page 4-2 of the DMS-Plus System
+    # Reference Manual (Volume 1) says, do not have to start with a letter.
+    # Sigh.
+    if name and name[0] in digits_set:
+        name = '_' + name
+    return name
+
+def field_ref_to_sql (ref, dialect):
+    """Convert a field reference from a linkage (".NAME" or a field number) to
+    a column name, or return None if it isn't understood."""
+    if ref == '':
+        return None
+    if ref[0] == '.':               # Get rid of the dot at the front of the name.
+        return to_sql (ref[1:], dialect)
+    if is_digit (ref[0]):           # A field number.  Better hope it is from an unnamed field.
+        return 'field_' + ref
+    return None
+
+# Convert a VMS filename into an SQL tablename, with entirely too many
+# options.
+def filename_to_tablename (filename, opts, dialect):
+    def add (tablename, element):
+        if tablename == '':
+            tablename = element
+        else:
+            tablename = tablename + '_' + element
+        return tablename
+
+    orig_filename = filename    # Save it for error messages
+    # The filename may look like any of the following, depending on how
+    # the filename was specified to the program that produced the field
+    # listing:
+    #
+    # * TEST
+    # * TEST.DSC
+    # * MPL$DATA:[MPL.TKB.FIELDS]TEST
+    # * MPL$DATA:[MPL.TKB.FIELDS]TEST.DSC
+    #
+    # A full VMS filename is DEVICE:[DIRECTORIES]FILENAME.EXTENSION;VERSION
+    # (We're ignoring the existance of node names entirely.)
+
+    # We may need the directory names part to create the name of the
+    # table SQL, since there may be DMS files in multiple directories
+    # with the same name.  Moreover, we may need the device name,
+    # since they can be on separate devices.  Oh, the horror!
+    # Well, ok, it's not THAT bad.
+
+    # Always get rid of the version portion of the name.
+    pos = filename.find (';')
+    if pos >= 0: filename = filename[:pos]
+
+    device = ''
+    pos = filename.find (':')
+    if pos >= 0:
+        device = filename[0:pos]
+        filename = filename[pos+1:]
+
+    # Cleanup device name.
+    device = device.removeprefix ('$1$').replace ('$', '_')
+
+    dirnames = ''
+    pos = filename.find ('[')
+    if pos >= 0:
+        pos2 = filename.find (']')
+        dirnames = filename[pos+1:pos2]
+        filename = filename[pos2+1:]
+    if dirnames == '':
+        dirnames = []
+    else:
+        dirnames = dirnames.split ('.')
+
+    # By the time we get here, filename should be FILENAME.TYPE,
+    # possibly without the .TYPE.  Get rid of it, if it is there.
+    filename = os.path.splitext (filename)[0]
+
+    tablename = ''
+    if opts.prefix:
+        tablename = add (tablename, opts.prefix)
+
+    if opts.use_device:
+        if device == '':
+            sys.exit ('fatal error: No device found, but user specified to use the device in the tablename.  Filename: %s' % (orig_filename,))
+        tablename = add (tablename, device)
+
+    if opts.use_directories:
+        if opts.drop_directories:
+            if opts.drop_directories <= 0:
+                sys.exit ('fatal error: Can only drop a positive number of directories, not %d.  Filename: %s' % (opts.drop_directories, orig_filename))
+            if len (dirnames) < opts.drop_directories + 1:
+                sys.exit ('Not enough directories in original VMS filename; expected %d or more, to drop %d.  Found %d.  Filename: %s.' %
+                          (opts.drop_directories + 1, opts.drop_directories, len (dirnames), orig_filename))
+            dirnames = dirnames[opts.drop_directories:]
+        tablename = add (tablename, '_'.join (dirnames))
+
+    tablename = add (tablename, filename)
+    return to_sql (tablename, dialect)
+
+################################################################################
+### The DMS_File, DMS_Linkage, and DMS_Field objects hold information about
+### POISE DMS files, fields, and virtual files.
+################################################################################
+class DMS_File:                 # Information about a Poise DMS file.
+    def __init__ (self, filename, record_length, fields):
+        # Note that this is the original VMS filename, in all it's possibly
+        # baroque VMS file specification glory, except for node names.
+        self.filename = filename
+        self.record_length = record_length
+        self.fields_by_name = dict ()
+        self.fields_by_number = dict ()
+        for field in fields:
+            self.fields_by_name[field.name] = field
+            self.fields_by_number[field.number] = field
+    def __str__ (self):
+        return f'DMS_File(filename="{self.filename}",fields={self.fields_by_name})'
+    def __repr__ (self):
+        return self.__str__ ()
+    def fields (self):
+        return self.fields_by_name.values ()
+    def field1_info (self, values, details=False):
+        """Describe field #1's value, to help identify a record in messages."""
+        field1 = self.fields_by_number.get (1)
+        if field1 is None or field1.name not in values:
+            return ''
+        info = f', field #1 is {field1.name} value "{values[field1.name]}"'
+        if details:
+            info += f', location {field1.location}, length {field1.length}'
+        return info
+
+class DMS_Linkage:              # Information about linkages in virtual fields.
+    def __init__ (self, link_file_name, link_key, link_file_key, link_file_data, linkage_source_exp):
+        self.link_file_name = link_file_name
+        self.link_key = link_key
+        self.link_file_key = link_file_key
+        self.link_file_data = link_file_data
+        self.linkage_source_exp = linkage_source_exp
+    def __str__ (self):
+        return f'DMS_Linkage(link_file_name="{self.link_file_name}",link_key="{self.link_key}",link_file_key="{self.link_file_key}",link_file_data="{self.link_file_data}")'
+    def __repr__ (self):
+        return self.__str__ ()
+
+class DMS_Field:                # Information about a POISE DMS field.
+    def __init__ (self, number, name, location, length, scale, flags, linkage, code_prefix):
+        self.number = number           # Field number
+        self.name = name               # Field name (could be the empty string, if it is an unnamed field.)
+        self.location = location       # Starting location in the record, counting from 1.
+        self.length = length           # Length of field.
+        self.scale = scale             # How many decimal points does it have if it is a number.
+        self.flags = set (flags)       # Other information about the field.
+        self.linkage = linkage         # Information about linkage in a virtual field.
+        self.code_prefix = code_prefix # Code Prefix for field, or None
+    def __str__ (self):
+        return f'DMS_Field(number={self.number},name="{self.name}",location={self.location},length={self.length},scale={self.scale},flags={self.flags},linkage={self.linkage},code_prefix={self.code_prefix})'
+    def __repr__ (self):
+        return self.__str__ ()
+    def is_numeric (self):
+        return not 'non-numeric' in self.flags
+    def is_key (self):
+        return 'key' in self.flags
+    def is_unique (self):
+        return self.is_key () and 'no duplicate keys' in self.flags
+    def is_virtual (self):
+        return 'virtual' in self.flags
+    def is_mdy (self):
+        return 'MDY date' in self.flags
+    def is_ymd (self):
+        return 'YMD date' in self.flags
+    def is_lat_long (self):
+        # Ad hocery: the latitude and longitude fields, while described as
+        # numeric, are actually entered by the users in separate overlay
+        # fields for the degrees, minutes, and seconds of each, and the
+        # clerks rarely enter leading zeros, or any missing fields, so there
+        # are often spaces in the middle of the conglomerate latitude and
+        # longitude fields.  Also, if you convert them to numbers, a value
+        # entered and degrees and minutes only is indistinguishable from a
+        # value that was erroneously entered as minutes and seconds only.
+        # So don't declare them as numbers or convert them, use TEXT instead.
+        return self.name == 'latitude' or self.name == 'longitude'
+    def is_unused (self):
+        # Unused fields, which are reserved for future use, have
+        # location of 1 and a length of 0.
+        return self.location == 1 and self.length == 0
+    def has_code_prefix (self):
+        if not self.code_prefix:
+            return False
+        else:
+            return self.code_prefix
+
+# Contains information about foreign keys.
+class Foreign_Key:
+    def __init__ (self, name, column, foreign_table, foreign_column, destination):
+        self.name = name
+        self.column = column
+        self.foreign_table = foreign_table
+        self.foreign_column = foreign_column
+        self.destinations = [destination]
+    def constraint (self):
+        return f'CONSTRAINT {self.name}\n  FOREIGN KEY ({self.column}) REFERENCES {self.foreign_table} ({self.foreign_column})'
+    def comment (self):
+        return '/* for ' + ', '.join (self.destinations) + ' */'
+
+# Contains information about edges.
+class Edge ():
+    def __init__ (self, edge_key, link_file_data):
+        (self.link_key, self.foreign_table, self.link_file_key) = edge_key
+        # A dict rather than a set, so the order is stable from run to run.
+        self.link_file_datas = {link_file_data: True}
+    def add (self, link_file_data):
+        self.link_file_datas[link_file_data] = True
+
+################################################################################
+### Reading .flds files
+################################################################################
+
+def read_fields_file (fields_file, opts, dialect):
+    with open (fields_file, 'r', encoding='ascii') as f:
+        [filename, record_length] = f.readline ().rstrip ().lower ().split ('|')
+        record_length = int (record_length)
+        fields = []
+        for line in f:
+            line = line.rstrip()
+            [number, name, location, length, scale, flags, linkage, code_prefix] = line.split ('|')
+            number = int (number)
+            # Fields do NOT have to have a name, so field name can be blank.
+            if name == '':
+                # So use the number
+                name = f'field_{number}'
+            else:
+                # Drop the leading ".".
+                name = name[1:].lower ()
+            if opts.stop_with_fieldname and name == opts.stop_with_fieldname:
+                break
+            # Skip fields named ".WHOLE_REC", because those traditionally
+            # include the whole record and are used only for copying from one
+            # file to another file with exactly the same fields.
+            if name == "whole_rec" and not opts.whole_rec: continue
+            # Make sure we don't use an SQL keyword, or start with a digit.
+            # SQL keywords in upper case, table and field names in lower case.
+            name = to_sql (name, dialect)
+            location = int (location)
+            length = int (length)
+            scale = int (scale)
+            flags = flags.split (',')
+            if linkage == '':
+                linkage = None
+            else:
+                linkage = DMS_Linkage (*linkage.split (','))
+            if code_prefix.strip () == '':
+                code_prefix = None
+
+            field = DMS_Field (number, name, location, length, scale, flags, linkage, code_prefix)
+            if opts.debug > 0: msg (field)
+            fields.append (field)
+        # We want the original filename, since that may help us figure out
+        # what the table name should be.
+        return DMS_File (filename, record_length, fields)
+
+################################################################################
+### Generating SQL
+################################################################################
+
+class Schema:
+    """Everything generated from one DMS_File."""
+    def __init__ (self, dms_file, tablename):
+        self.dms_file = dms_file
+        self.tablename = tablename
+        self.columns = []                                # (DMS_Field, data type, comment)
+        self.indexes = []                                # CREATE INDEX statements
+        self.foreign_keys = collections.OrderedDict ()   # constraint name -> Foreign_Key
+        self.virtual_linkages = []                       # rows for the virtual linkages .CSV file
+        # Partial graph information.
+        self.link_keys = collections.OrderedDict ()
+        self.foreign_sources = collections.OrderedDict ()
+        self.edges = collections.OrderedDict ()
+
+    def column_fields (self):
+        return [column[0] for column in self.columns]
+
+def is_column (field, opts):
+    """Does FIELD become a column in the table?"""
+    if field.is_virtual ():
+        return False
+    if field.name == "whole_rec" and not opts.whole_rec:
+        return False
+    if field.is_unused ():
+        return False
+    return True
+
+def process_virtual_field (schema, field, opts, dialect):
+    """Collect foreign key, virtual linkage, and graph information for a virtual field."""
+    tablename = schema.tablename
+    if not field.linkage:
+        # It shouldn't be possible to have a virtual field without accompanying linkage.
+        msg (f'@@@> Internal error: linkage missing for virtual field {field.name} (field #{field.number}); abandoning virtual field processing')
+        return
+    if field.linkage.link_file_name == '':
+        # There was an error in the source .DSC files, and the link_file_name was not specified.
+        msg (f'???> missing link_file_name for virtual field {field.name} (field #{field.number}); abandoning virtual field processing')
+        return
+
+    foreign_tablename = filename_to_tablename (field.linkage.link_file_name.lower (), opts, dialect)
+    # Ok, this is more complicated than I thought.  Looking at DMS-Plus® System Reference Manual
+    # Volume 2 (hereafter REFV2), pp. 8.17, DMS:DESCRIBE ADD /VIRTUAL has the following prompts:
+    #
+    # 1.  "Field in current file to key on".
+    #     This is called the **link_key** in the "Support Procedure Library Reference Manual" (hearafter SPLREF), Appendix A,
+    #     "Description Files".  It can be a field identifier.  Though not mentioned **at all** in the SPLREF, it can *also* be
+    #     an *expression* containing "+"s and or "&"s combining field identifiers and/or constants!  (See REFV2, the section
+    #     "Alternate response to prompt" on p. 8-18., and the definition of DREC in [DMS.SOURCE]DSC_DEFS.BAS.
+    # 2.  "Foreign field identifier".
+    #     This is called the **link_file_data** in SPLREF, Appendix A, "Description Files".
+    #     The field identifier in the foreign data file that contains the data you want to use for the virtual field in question.
+    # 3.  "Look-up key identifier".
+    #     This is called the **link_file_key** in SPLREF, Appendix A, "Description Files".
+    #     It indicates which key field of the foreign data file to use to look up the data.  By default, it is the primary key.
+    #     (And should be blank in that case.) It can also be specified as a field identifier or as "K<num>" where "<num>" is a key
+    #     index number.  (K0 represents the primary key.)
+    if field.linkage.linkage_source_exp != '' : # Oh, bloody hell it has a LINKAGE SOURCE EXPRESSION!
+        msg (f'???> virtual field {field.name} (field #{field.number}) has an LINKAGE SOURCE EXPRESSION: \'{field.linkage.linkage_source_exp}\'!  Abandoning virtual field processing.')
+        return
+
+    raw = field.linkage.link_key
+    if raw and is_digit (raw[0]):
+        msg (f'???> found a link key specified as a field number; hoping it was from an unnamed field.')
+    link_key = field_ref_to_sql (raw, dialect)
+    if link_key is None:
+        msg (f'???> do not understand link key {raw} for virtual field {field.name} (field #{field.number}); abandoning virtual field processing')
+        return
+
+    raw = field.linkage.link_file_key
+    if raw == '':      # Missing link_file_key, which means it was supposed to default to the primary key.
+        msg (f'???> missing link_file_key for virtual field {field.name} (field #{field.number}); DMSFIELDS should have resolved this; abandoning virtual field processing')
+        return
+    elif (len (raw) >= 2) and (raw[0] == 'K') and (is_digit (raw[1])):
+        msg (f'???> link_file_key specified as key identifier {raw} for virtual field {field.name} (field #{field.number}); this should have been caught by DMSFIELDS; abandoning virtual field processing')
+        return
+    elif is_digit (raw[0]):
+        msg (f'???> link_file_key {raw} for virtual field {field.name} (field #{field.number}) specified as a field number; hope it is from an unnamed field.')
+        link_file_key = 'field_' + raw
+    elif raw[0] == '.':
+        link_file_key = to_sql (raw[1:], dialect)
+    else:
+        link_file_key = to_sql (raw, dialect)
+
+    raw = field.linkage.link_file_data
+    if raw and is_digit (raw[0]):
+        msg (f'???> found a link_file_data specified as a field number for virtual field {field.name} (field #{field.number}).  Better hope it is from an unnamed field.')
+    link_file_data = field_ref_to_sql (raw, dialect)
+    if link_file_data is None:
+        msg (f'???> do not understand link_file_data for virtual field {field.name} (field #{field.number}).  Abandoning virtual field processing.')
+        return
+
+    if opts.verbose > 3: msg (f'---> Adding foreign key constraints for virtual field {field.name} (field #{field.number})')
+
+    # fk_ChildTable_ChildColumn_ParentTable_ParentColumn
+    constraint_name = dialect.shorten ('fk_' + tablename + '_' + link_key + '_' + foreign_tablename + '_' + link_file_key)
+    if link_file_data == field.name: # They have the same name, don't use as.
+        field_message = link_file_data
+    else:
+        field_message = link_file_data + ' as ' + field.name
+    if constraint_name in schema.foreign_keys:
+        schema.foreign_keys[constraint_name].destinations.append (field_message)
+    else:
+        schema.foreign_keys[constraint_name] = Foreign_Key (constraint_name, link_key, foreign_tablename, link_file_key, field_message)
+
+    # Generate partial graph information.
+    # We need the link_key values for nodes, as ports.
+    if not link_key in schema.link_keys: schema.link_keys[link_key] = True
+    # Dicts rather than sets, so the order is stable from run to run.
+    schema.foreign_sources.setdefault (foreign_tablename, {})[link_file_key] = True
+    # We can't write the edge until all the link_file_data has been collected, to use for the edge label.
+    edge_key = (link_key, foreign_tablename, link_file_key)
+    if edge_key in schema.edges: schema.edges[edge_key].add (link_file_data)
+    else: schema.edges[edge_key] = Edge (edge_key, link_file_data)
+
+    schema.virtual_linkages.append ([tablename, link_key, foreign_tablename, link_file_data, link_file_key])
+
+def generate_schema (dms_file, opts, dialect):
+    """Work out the columns, indexes, and foreign keys for DMS_FILE."""
+    schema = Schema (dms_file, filename_to_tablename (dms_file.filename, opts, dialect))
+    tablename = schema.tablename
+    for field in dms_file.fields ():
+        if field.is_virtual ():
+            process_virtual_field (schema, field, opts, dialect)
+            # Since the field is virtual we can skip the rest of the normal field processing.
+            if opts.verbose > 3: msg (f'---> Skipping virtual field {field.name} (field #{field.number}), not creating a column in the CREATE statement.')
+            continue
+        if field.name == "whole_rec" and not opts.whole_rec:
+            if opts.verbose > 3: msg (f'---> Skipping .WHOLE_REC (field #{field.number}) in CREATE statements.')
+            continue
+        if field.is_unused ():
+            if opts.verbose > 3: msg (f'---> Skipping unused field #{field.number} in CREATE statements.')
+            continue
+        data_type = dialect.column_type (field, opts)
+        comment = ''
+        if field.is_key ():
+            comment = ' /* key'
+            indexname = dialect.shorten ('idx_' + tablename + '_' + field.name)
+            create_index = 'CREATE '
+            if field.is_unique():
+                comment += ', no duplicates'
+                if opts.unique:
+                    create_index += 'UNIQUE '
+            create_index += 'INDEX ' + indexname
+            create_index += ' ON ' + tablename + ' (' + field.name + ')'
+            if not opts.unique and field.is_unique ():
+                create_index += ' /* Should have been UNIQUE. */'
+            if opts.indexes:
+                schema.indexes.append (create_index)
+            comment += '*/'
+        schema.columns.append ((field, data_type, comment))
+    return schema
+
+def create_table_sql (schema, dialect):
+    """Return the CREATE TABLE statement, without a terminating semicolon."""
+    create = f'CREATE TABLE {schema.tablename} (\n'
+    first = True
+    for (field, data_type, comment) in schema.columns:
+        create += '  ' if first else ', '
+        first = False
+        create += f'{field.name} {data_type}{comment}\n'
+    for fk in schema.foreign_keys.values ():
+        item = ('  ' if first else ', ') + fk.constraint () + ' ' + fk.comment ()
+        if dialect.inline_foreign_keys:
+            first = False
+            create += item + '\n'
+        else:
+            # Can't add them here, so just record them as comments.
+            create += ''.join ('-- ' + line + '\n' for line in item.split ('\n'))
+    create += ')'
+    return create
+
+def alter_table_foreign_keys_sql (schema):
+    """Return ALTER TABLE statements that add the foreign keys, for databases
+    that must add them after all the tables exist.  NOT VALID means existing
+    rows are not checked."""
+    return [f'ALTER TABLE {schema.tablename} ADD CONSTRAINT {fk.name} FOREIGN KEY ({fk.column}) REFERENCES {fk.foreign_table} ' +
+            f'({fk.foreign_column}) NOT VALID; {fk.comment ()}'
+            for fk in schema.foreign_keys.values ()]
+
+def drop_table_sql (schema, dialect):
+    sql = f'DROP TABLE IF EXISTS {schema.tablename}'
+    if dialect.drop_cascade:
+        sql += ' CASCADE'
+    return sql
+
+def insert_sql (schema, dialect):
+    names = [field.name for field in schema.column_fields ()]
+    return (f'INSERT INTO {schema.tablename} (' + ','.join (names) + ') ' +
+            'VALUES (' + ','.join (dialect.placeholder (name) for name in names) + ')')
+
+def append_virtual_linkages (schema, filename):
+    """Write the virtual linkage information to the .CSV file."""
+    if not schema.virtual_linkages:
+        return
+    with open (filename, 'a') as csvfile:
+        filewriter = csv.writer (csvfile, delimiter=',', quotechar='|', quoting=csv.QUOTE_MINIMAL)
+        for row in schema.virtual_linkages:
+            filewriter.writerow (row)
+
+def append_partial_graph (schema, filename):
+    with open (filename, 'a') as partial_graph:
+        if len (schema.link_keys) > 0:
+            # We don't need to write a source line unless it is actually a source; i.e., has link_keys.
+            partial_graph.write (f'source|{schema.tablename}')
+            for column in schema.link_keys:
+                partial_graph.write (f'|{column}')
+            partial_graph.write ('\n')
+        # We need to write sources for the foreign tables, too.
+        for foreign_table in schema.foreign_sources:
+            partial_graph.write (f'source|{foreign_table}')
+            for link_file_key in schema.foreign_sources[foreign_table]:
+                partial_graph.write (f'|{link_file_key}')
+            partial_graph.write ('\n')
+        # We need to write edges, too.
+        for edge_key in schema.edges:
+            (link_key, foreign_table, link_file_key) = edge_key
+            partial_graph.write (f'edge|{schema.tablename}|{link_key}|{foreign_table}|{link_file_key}')
+            for link_file_data in schema.edges[edge_key].link_file_datas:
+                partial_graph.write (f'|{link_file_data}')
+            partial_graph.write ('\n')
+
+def append_foreign_keys (schema, filename):
+    statements = alter_table_foreign_keys_sql (schema)
+    if statements:
+        with open (filename, 'a') as f:
+            for statement in statements:
+                f.write (statement + '\n')
+
+def write_side_files (schema, opts):
+    """Write the optional files that accumulate information across runs."""
+    if opts.virtual_linkages_filename:
+        append_virtual_linkages (schema, opts.virtual_linkages_filename)
+    if opts.partial_graph:
+        if opts.verbose > 3: msg (f'---> Accumulating partial graph information in {opts.partial_graph}')
+        append_partial_graph (schema, opts.partial_graph)
+    if getattr (opts, 'foreign_keys_file', None):
+        append_foreign_keys (schema, opts.foreign_keys_file)
+
+################################################################################
+### Reading .DTA files
+################################################################################
+
+def dta_records (data_file, dms_file):
+    """Yield the raw records, including deleted ones, from a .DTA file."""
+    with open (data_file, 'rb') as f:
+        # Don't be seduced by the fact that POISE .DTA files look like text
+        # files, and have “Record attributes: Carriage return carriage
+        # control” on VMS.  Zip puts a newline at the end of the record
+        # when you extract them on Unix, so they act like text files.
+        # However, they really aren’t, and if a byte in the first header
+        # record looks like a newline, it gets split across two lines if
+        # you use .readline().  So only use .read(record_length + 1) to
+        # read a .DTA file.  (The newline is there, so the record is 1 byte
+        # longer on Unix than it was on VMS.
+        f.read (dms_file.record_length + 1)                # get rid of the header line
+        while True:
+            data = f.read (dms_file.record_length + 1)
+            if not data: break      # No more data to read.
+            yield data
+
+def is_deleted_record (data):
+    # Deleted records (including records which have been allocated
+    # but not yet used) start with NUL and D.
+    return len (data) >= 2 and data[0] == 0 and data[1] == CAPITAL_D
+
+def extract_values (data, schema, opts, dialect, lineno, num_records):
+    """Convert one .DTA record into a dict of column name -> value."""
+    dms_file = schema.dms_file
+    values = {}
+    for field in schema.column_fields ():
+        if opts.debug > 4: msg (field)
+        # POISE field locations start at 1, but Python string indexes
+        # start at 0
+        start = field.location - 1
+        end = start + field.length
+        orig_d = data[start:end]
+        d = orig_d
+        v = ''
+        try:
+            # Do NOT strip leading and trailing whitespace off fields.
+            v = d.decode('ascii')
+        except UnicodeDecodeError as ex:
+            # Everything from the VAX should be ASCII, so if it can't be
+            # converted to a string using the ascii encoding there is
+            # some sort of bad data.
+            msg (f'???> Invalid data {orig_d} for field {field.name} in file {dms_file.filename} on line {lineno}, record {num_records}{dms_file.field1_info (values)}')
+            msg ( '???- ', ex)
+            # So, we'll just drop any non-ASCII characters.
+            d_len = len (d)
+            d = bytes ([c for c in d if c <= 127])
+            new_d_len = len (d)
+            num_invalid = d_len - new_d_len
+            if num_invalid == 1: plural = ''
+            else: plural = 's'
+            v = d.decode('ascii')
+            msg (f'???- Dropped {num_invalid} invalid character{plural}.')
+            msg (f'???- Converted data: {v}')
+        cleaned = dialect.clean_text (v)
+        if cleaned != v:
+            msg (f'???> Dropped NUL characters from data {orig_d} for field {field.name} in file {dms_file.filename} on line {lineno}, record {num_records}{dms_file.field1_info (values)}')
+            v = cleaned
+        decoded_d = v   # Save it for code prefixes.
+        if opts.debug > 4: msg (f'{field.name+":":13} initial v: {v!r}')
+        if field.is_mdy () or field.is_ymd ():
+            # It is a date field.
+            s = v.strip ()
+            if s == '':
+                v = None
+            # POISE stores dates as numeric, with leading spaces, which means that they need zero padded, if they are MDY.  If
+            # not, the year is first so the date won't need to be zero padded.
+            elif field.is_mdy ():
+                if field.length == 6 or field.length == 8:
+                    v = s.zfill (field.length)
+                else:
+                    sys.stderr.write (f'???> Unexpected date length {field.length} in field {field.name} on line number {lineno}\n')
+        # SQL dates are stored as datatype TEXT, so we don't try to convert to numeric those that we know are MDY or
+        # YMD.  There may be fields that weren't entered as /DATE so POISE doesn't know those are dates.  You'll have to look
+        # at the POISE description listings to figure that out from the description of the field.
+        #
+        # See DMS_Field.is_lat_long() for why latitude and longitude aren't converted.
+        if field.is_numeric () and not (field.is_mdy () or field.is_ymd () or field.is_lat_long ()):
+            # Only change v if the conversion to a number succeeds.  If it
+            # does not, what we store depends on the database; see
+            # Dialect.bad_number_value().
+            n_string = v.strip ()
+            # Numeric fields without data just have blanks (because these
+            # are fixed width fields, so they have to have something),
+            # By the time we get here blanks have been discarded.
+            if n_string == '':
+                v = None
+            else:
+                try:
+                    # The number "-12.23" in an 8 character numeric field
+                    # is stored as "-   12.23".  So, if the first character
+                    # of the value is "-", drop it, trim the spaces, and
+                    # use that.  Remember to multiply by -1!
+                    if n_string[0] == '-':
+                        n_is_neg = True
+                        n_string = n_string[1:].strip ()
+                    else:
+                        n_is_neg = False
+                    n = int (n_string)
+                    if n_is_neg:
+                        n = n * -1
+                    # Only adjust for decimal point if the actual data was
+                    # an integer.
+
+                    # Numbers are stored without the decimal point, so if
+                    # the scale is negative, we need to multiply it the
+                    # scale factor.
+                    if field.scale < 0:
+                        n = dialect.scale_number (n, field.scale)
+                    # If we have gotten to here, we can save the number as the value.
+                    v = n
+                except ValueError as ex:
+                    msg (f'???> Invalid value "{v}" (data was {orig_d}) for numeric field {field.name}, location {field.location}, length {field.length} in file {dms_file.filename} on line {lineno}, record {num_records}{dms_file.field1_info (values, details=True)} (table name {schema.tablename})')
+                    msg ( '???- ', ex)
+                    v = dialect.bad_number_value (v)
+                    if v is None:
+                        msg ( '???- Storing NULL instead.')
+        elif not field.is_numeric () and not field.is_lat_long ():
+            # It is a non-numeric field.  Strip blanks off the end of field, since those were just padding for the fixed width fields in
+            # POISE records.
+            v = v.rstrip ()
+            if v == '': v = None
+        if opts.use_code_prefixes and field.has_code_prefix ():
+            # Be sure you understand the implications of using code prefixes.  See the help for '--use-code-prefixes'!
+            # If we get this far and the field is numeric, the concatenation will fail because v is a number.
+            try:
+                if v == None: v = '' # You can't concatenate None and a string!
+                v = field.code_prefix + v
+            except TypeError:
+                msg (f'???> Warning: combining code prefix and numeric field; data from line {lineno}, record {num_records} dms file {dms_file.filename}, field name {field.name}')
+                msg (f'???- v: {v} type: {type(v)}')
+                msg (f'???- field.code_prefix: {field.code_prefix} type: {type(field.code_prefix)}')
+                msg (f'???- This almost certainly does NOT do what you want!')
+                # Punt and combine code prefix with original data (well, the decoded version), since the column is TEXT
+                # (PostgreSQL) or the database doesn't care about types (SQLite).
+                v = field.code_prefix + decoded_d
+        # I had "and v and v != ''", but it think it is better to print all the values.
+        if opts.debug > 2: msg (f'{field.name+":":13} final v: {v!r}')
+        values[field.name] = v
+    return values

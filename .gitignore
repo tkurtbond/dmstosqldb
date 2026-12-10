@@ -4,3 +4,4 @@
 *.db
 *.pdf
 *.html
+__pycache__/
