@@ -111,14 +111,16 @@ files that virtual fields link to.  It can be blank if the field is
 not a virtual field, or if information about the linkage files is not
 available.  Its subsections are separated by commas.
 
-* ``link_file_name`` - The complete MS file specification for the
+* ``link_file_name`` - The complete VMS file specification for the
   foreign file which is linked.
 * ``link_key`` - The field in the main file that is used to look up
   the record in the foreign file.
 * ``link_file_key`` - The key in the foreign file used to look up the
   record.
+
   - **Note 1:** This can be a field number, since fields do not have
     to have a field name.
+
   - **Note 2:** This can be blank, if the foreign file does not
     actually exist, and the ``link_file_key`` was blank in the main
     file.  If the ``link_file_key`` is blank it indicates it defaults
