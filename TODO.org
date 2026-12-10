@@ -34,7 +34,9 @@
 * TODO Check what happens when you run dmstosqldb in the C locale, or one of the ISO 8859-1.
   Looks like macOS and Linux default to en_US.UTF-8.
 * TODO Move the SIS directory to its on repo?
-* TODO Make a version that uses postgresql or mysql.
+* DONE Make a version that uses postgresql or mysql.
+  PostgreSQL: dmstosqldb and fldstosql take --dbms=postgresql (branch
+  postgresql, 2026-12-10).  No MySQL.
 * DONE Change '???>' continuation lines to have '???-' at the beginning?
   "-" is the DCL continuation symbol.
 
