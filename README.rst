@@ -326,9 +326,57 @@ enforced either: SQLite3_ also reports “foreign key mismatch” for them
 with ``PRAGMA foreign_keys = ON``, and PostgreSQL refuses to add them.
 Use ``--unique`` if you want the foreign keys to work.
 
-Note also that POISE ignores leading spaces and alphabetic case when
-it looks up a key, but SQL comparisons, including foreign key checks,
-are exact, so a join in SQL can miss a match that POISE would find.
+How POISE Matches Key Values
+----------------------------
+
+POISE does not compare key values exactly.  ``FIO_FIND_KEY``, which
+looks up a key (including for virtual fields), changes the key it is
+given before searching for it (see :file:`FIOFNDKEY.BAS` in the SPL
+sources):
+
+1. ``EDIT$(key, 8%+32%)`` removes leading spaces and tabs and converts
+   lowercase letters to uppercase.
+2. ``TRM$`` removes trailing spaces.
+3. The result is padded with spaces to the length of the key.
+
+``FIO_ADD_KEY`` stores keys in the ``.KEY`` file the same way
+(``EDIT$(key, 8%+32%+128%)``, then padded; see :file:`FIOADDKEY.BAS`),
+so the key file only ever holds uppercased, trimmed values, even
+though the field in the ``.DTA`` record keeps whatever case and leading
+spaces were entered.  In effect, POISE matches keys on::
+
+    upper(trim(value))
+
+(If abbreviated look-up has been turned on for a key, and the key
+given has no trailing spaces, step 3 is skipped and the look-up finds
+the first key that *starts with* the value given.  This is a per-key
+setting that applications turn on; virtual field look-ups don't appear
+to use it.)
+
+The programs load the fields as they appear in the ``.DTA`` file:
+trailing spaces are removed from text fields, but leading spaces and
+case are kept.  Numeric key fields are converted to numbers, so
+spacing doesn't matter for them.  For text key fields, this means:
+
+* An SQL join or a foreign key check compares the values exactly, so
+  it can miss matches that POISE would find, such as ``ab`` against
+  ``AB``, or ``AB`` with a leading space against ``AB``.  To match the
+  way POISE does, join
+  on ``upper(ltrim(a.code)) = upper(ltrim(b.code))``.
+* PostgreSQL doesn't check existing rows when the
+  ``--foreign-keys-file`` statements add a constraint (``NOT VALID``),
+  so such rows don't cause an error there, but ``ALTER TABLE ...
+  VALIDATE CONSTRAINT`` and SQLite3's ``PRAGMA foreign_key_check``
+  will report them, and updating them will fail.
+* The ``--unique`` indexes are on the values as loaded, which is a
+  weaker rule than POISE's: POISE would not allow both ``ab`` and
+  ``AB`` in a key that doesn't allow duplicates, but the index would.
+  Since the data came from POISE, this never makes loading fail.
+
+To find out whether this matters for a particular key field, look for
+values that POISE would have changed::
+
+    SELECT code FROM example WHERE code <> upper(ltrim(code));
 
 PostgreSQL
 ==========
