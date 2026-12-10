@@ -86,9 +86,10 @@ class Dialect:
     def connect (self, target):
         raise NotImplementedError
 
-    def integrity_error_field (self, ex):
-        """Try to find the name of the column that caused an integrity error."""
-        return None
+    def integrity_error_fields (self, ex):
+        """Try to find the names of the columns that caused an integrity
+        error.  Returns a list, empty if they can't be found."""
+        return []
 
     def poise_key_sql (self, column):
         """An SQL expression for COLUMN as POISE compares it when it looks
@@ -126,12 +127,14 @@ class SQLiteDialect (Dialect):
         self.driver = sqlite3
         return sqlite3.connect (target)
 
-    def integrity_error_field (self, ex):
-        # "UNIQUE constraint failed: table.column"
-        try:
-            return str (ex).split ()[3].split ('.')[1]
-        except IndexError:
-            return None
+    def integrity_error_fields (self, ex):
+        # "UNIQUE constraint failed: table.column, table.column", or
+        # "UNIQUE constraint failed: index 'name'" for an index on an
+        # expression.
+        m = re.match (r'UNIQUE constraint failed: (.*)$', str (ex))
+        if not m or m.group (1).startswith ('index '):
+            return []
+        return [column.split ('.')[-1] for column in m.group (1).split (', ')]
 
     def poise_key_sql (self, column):
         return f"upper(ltrim({column}, ' ' || char(9)))"
@@ -199,11 +202,11 @@ class PostgreSQLDialect (Dialect):
             target = 'dbname=' + target
         return driver.connect (target)
 
-    def integrity_error_field (self, ex):
+    def integrity_error_fields (self, ex):
         # 'duplicate key value violates unique constraint "..."
-        #  DETAIL:  Key (column)=(value) already exists.'
+        #  DETAIL:  Key (column, column)=(value, value) already exists.'
         m = re.search (r'Key \(([^)]*)\)=', str (ex))
-        return m.group (1) if m else None
+        return m.group (1).split (', ') if m else []
 
     def poise_key_sql (self, column):
         return f"upper(ltrim({column}, E' \\t'))"
@@ -269,8 +272,11 @@ def add_common_arguments (parser, virtual_linkage_default=None):
                          'fields to leave out of which files from FILE.  --stop-after, --stop-before, --omit, and --only replace its rules ' +
                          'for the files named on the command line.')
     parser.add_argument ('--strict-short-names', dest='strict_short_names', default=None, metavar='DIR', help='Make a --field-selection ' +
-                         'rule that names a file without its device and directory an error if that name matches more than one of the ' +
-                         '.flds files in DIR and its subdirectories.')
+                         'or --keys line that names a file without its device and directory an error if that name matches more than one of ' +
+                         'the .flds files in DIR and its subdirectories.')
+    # Declaring unique keys.  See "Declaring Unique Keys" in README.rst.
+    parser.add_argument ('--keys', '-k', dest='keys_file', default=None, metavar='FILE', help='Read unique keys that POISE doesn\'t ' +
+                         'know about, including keys made of several fields, from FILE.  Each gets a unique index.')
 
 def check_common_arguments (parser, opts, dialect):
     if opts.foreign_keys_file and dialect.inline_foreign_keys:
@@ -295,11 +301,12 @@ def check_common_arguments (parser, opts, dialect):
     opts.command_line_selection = Field_Selection (rules) if rules else None
     fields_files = getattr (opts, 'fields_files', None) or [opts.fields_file]
     opts.command_line_fields_files = {os.path.abspath (f) for f in fields_files}
-    if opts.strict_short_names and not opts.field_selection:
-        parser.error ('--strict-short-names is only useful with --field-selection.')
+    if opts.strict_short_names and not (opts.field_selection or opts.keys_file):
+        parser.error ('--strict-short-names is only useful with --field-selection or --keys.')
     if opts.strict_short_names and not os.path.isdir (opts.strict_short_names):
         parser.error (f'--strict-short-names: {opts.strict_short_names} is not a directory.')
     opts.selection_file = Selection_File (opts.field_selection) if opts.field_selection else None
+    opts.keys = Keys_File (opts.keys_file) if opts.keys_file else None
 
 ################################################################################
 ### Names
@@ -568,6 +575,25 @@ class Field_Rule:
             return f'{self.kind} ({self.source})'
         return f'{self.kind} {ref[2]} ({self.source})'
 
+def field_finder (fields_file, vms_name, fields):
+    """FIELDS is a list of (number, name) in file order, with names
+    lowercase and without the dot.  Returns a function that takes a
+    reference from parse_field_refs and the SOURCE of the reference, for
+    messages, and returns the index of the field in FIELDS, or stops the
+    run if there is no such field."""
+    by_number = {}
+    by_name = {}
+    for (i, (number, name)) in enumerate (fields):
+        by_number.setdefault (number, i)
+        by_name.setdefault (name, i)
+    def index (ref, source):
+        (kind, value, text) = ref
+        i = (by_number if kind == 'number' else by_name).get (value)
+        if i is None:
+            fatal (f'{source}: {text} is not a field of {vms_name.upper ()} ({fields_file}).')
+        return i
+    return index
+
 class Field_Selection:
     """The rules for one file."""
     def __init__ (self, rules):
@@ -583,17 +609,9 @@ class Field_Selection:
         """FIELDS is a list of (number, name) in file order, with names
         lowercase and without the dot.  Returns a dict of field number ->
         the reason it is left out."""
-        by_number = {}
-        by_name = {}
-        for (i, (number, name)) in enumerate (fields):
-            by_number.setdefault (number, i)
-            by_name.setdefault (name, i)
+        find = field_finder (fields_file, vms_name, fields)
         def index (rule, ref):
-            (kind, value, text) = ref
-            i = (by_number if kind == 'number' else by_name).get (value)
-            if i is None:
-                fatal (f'{rule.source}: {text} is not a field of {vms_name.upper ()} ({fields_file}).')
-            return i
+            return find (ref, rule.source)
         reasons = {}
         only = None
         for rule in self.rules:
@@ -628,19 +646,27 @@ def vms_names (vms_name):
     short = full[max (full.rfind (':'), full.rfind (']'), full.rfind ('>')) + 1:]
     return (full, short)
 
-class Selection_Entry:
-    def __init__ (self, name, rule, lineno):
+class File_Entry:
+    """One line of a Per_File_Lines file: the VMS file NAME it is for, the
+    VALUE parsed from the rest of the line, and its SOURCE, for messages."""
+    def __init__ (self, name, value, source):
         (full, short) = vms_names (name)
         self.is_short = full == short
         self.name = full
         self.text = name
-        self.rule = rule
-        self.lineno = lineno
+        self.value = value
+        self.source = source
         self.matched = {}       # VMS names of the files it matched, in order.
 
-class Selection_File:
-    """A --field-selection file: one rule per line, giving a VMS file name,
-    a rule, and a comma separated list of fields.  # starts a comment."""
+class Per_File_Lines:
+    """A file of lines that each start with the VMS name of the file they
+    are for, with or without its device and directory, and ignoring its
+    ;version and case.  # starts a comment.  Subclasses parse the rest of
+    each line."""
+    description = None          # What the file is, for messages.
+    expected = None             # What a line holds, for messages.
+    unused = None               # Format for an unused line, given its file name.
+
     def __init__ (self, path):
         self.path = path
         self.entries = []
@@ -648,41 +674,37 @@ class Selection_File:
         try:
             f = open (path, 'r')
         except OSError as e:
-            fatal (f'can\'t read the field selection file: {e}')
+            fatal (f'can\'t read the {self.description}: {e}')
         with f:
             for (lineno, line) in enumerate (f, 1):
                 line = line.split ('#', 1)[0].strip ()
                 if line == '':
                     continue
-                parts = line.split (None, 2)
+                parts = line.split (None, 1)
                 where = f'{path} line {lineno}'
-                if len (parts) < 3:
-                    fatal (f'{where}: expected a file name, a rule, and fields.')
-                (name, kind, fields) = parts
-                kind = kind.lower ()
-                if kind not in Field_Rule.kinds:
-                    fatal (f'{where}: unknown rule "{parts[1]}"; expected one of {", ".join (Field_Rule.kinds)}.')
-                try:
-                    refs = parse_field_refs (fields, single=kind in ('stop-after', 'stop-before'))
-                except ValueError as e:
-                    fatal (f'{where}: {e}')
-                self.entries.append (Selection_Entry (name, Field_Rule (kind, refs, where), lineno))
+                if len (parts) < 2:
+                    fatal (f'{where}: expected {self.expected}.')
+                self.entries.append (File_Entry (parts[0], self.parse (parts[1], where), where))
 
-    def rules_for (self, vms_name, opts):
-        """Return the rules for the file VMS_NAME."""
+    def parse (self, rest, where):
+        """Parse REST, the line after the file name."""
+        raise NotImplementedError
+
+    def entries_for (self, vms_name, opts):
+        """Return the entries for the file VMS_NAME."""
         (full, short) = vms_names (vms_name)
-        rules = []
+        entries = []
         for entry in self.entries:
             if entry.name != (short if entry.is_short else full):
                 continue
             if entry.is_short and opts.strict_short_names:
                 matches = self.short_name_matches (short, opts.strict_short_names)
                 if len (matches) > 1:
-                    fatal (f'{entry.rule.source}: the name {entry.text} matches more than one file in {opts.strict_short_names}:\n' +
+                    fatal (f'{entry.source}: the name {entry.text} matches more than one file in {opts.strict_short_names}:\n' +
                            ''.join (f'???-   {vms.upper ()} ({path})\n' for (path, vms) in matches).rstrip ())
             entry.matched[full] = True
-            rules.append (entry.rule)
-        return rules
+            entries.append (entry)
+        return entries
 
     def short_name_matches (self, short, directory):
         if self.short_names is None:
@@ -702,15 +724,40 @@ class Selection_File:
         return self.short_names.get (short, [])
 
     def report (self):
-        """Report the rules that weren't used, and the rules without a
+        """Report the lines that weren't used, and the lines without a
         device and directory that matched more than one file."""
         for entry in self.entries:
             if not entry.matched:
-                msg (f'???> {entry.rule.source}: the rule for {entry.text} was not used.')
+                msg (f'???> {entry.source}: {self.unused.format (entry.text)}')
             elif entry.is_short and len (entry.matched) > 1:
-                msg (f'???> {entry.rule.source}: the rule for {entry.text} matched more than one file:')
+                msg (f'???> {entry.source}: the {self.description} line for {entry.text} matched more than one file:')
                 for name in entry.matched:
                     msg (f'???-   {name.upper ()}')
+
+class Selection_File (Per_File_Lines):
+    """A --field-selection file: one rule per line, giving a VMS file name,
+    a rule, and a comma separated list of fields."""
+    description = 'field selection file'
+    expected = 'a file name, a rule, and fields'
+    unused = 'the rule for {} was not used.'
+
+    def parse (self, rest, where):
+        parts = rest.split (None, 1)
+        if len (parts) < 2:
+            fatal (f'{where}: expected {self.expected}.')
+        (kind, fields) = parts
+        kind = kind.lower ()
+        if kind not in Field_Rule.kinds:
+            fatal (f'{where}: unknown rule "{parts[0]}"; expected one of {", ".join (Field_Rule.kinds)}.')
+        try:
+            refs = parse_field_refs (fields, single=kind in ('stop-after', 'stop-before'))
+        except ValueError as e:
+            fatal (f'{where}: {e}')
+        return Field_Rule (kind, refs, where)
+
+    def rules_for (self, vms_name, opts):
+        """Return the rules for the file VMS_NAME."""
+        return [entry.value for entry in self.entries_for (vms_name, opts)]
 
 def selection_for_file (fields_file, vms_name, opts):
     """Return the Field_Selection for a .flds file, or None.  Rules from
@@ -726,9 +773,93 @@ def selection_for_file (fields_file, vms_name, opts):
             return Field_Selection (rules)
     return None
 
+################################################################################
+### Declaring unique keys.  See "Declaring Unique Keys" in README.rst and
+### Enhancement E4 in PLAN.md.
+################################################################################
+
+class Keys_File (Per_File_Lines):
+    """A --keys file: a VMS file name, then one or more unique keys
+    separated by spaces.  The fields of a key are separated by commas,
+    with no spaces."""
+    description = 'keys file'
+    expected = 'a file name and at least one key'
+    unused = 'the keys for {} were not used.'
+
+    def parse (self, rest, where):
+        """Return a list of keys, each (refs, text)."""
+        keys = []
+        for text in rest.split ():
+            if text.startswith (',') or text.endswith (',') or ',,' in text:
+                fatal (f'{where}: "{text}" is not a key; separate the fields of a key with commas and no spaces, and keys with spaces.')
+            try:
+                keys.append ((parse_field_refs (text), text))
+            except ValueError as e:
+                fatal (f'{where}: {e}')
+        return keys
+
+    def keys_for (self, vms_name, opts):
+        """Return the keys for the file VMS_NAME, each (refs, text, source)."""
+        return [(refs, text, entry.source) for entry in self.entries_for (vms_name, opts) for (refs, text) in entry.value]
+
+class Declared_Key:
+    """A unique key from a --keys file: FIELDS are its DMS_Fields, in
+    order, TEXT is how the keys file wrote it, and SOURCE is where."""
+    def __init__ (self, fields, text, source):
+        self.fields = fields
+        self.text = text
+        self.source = source
+    def columns (self):
+        return [field.name for field in self.fields]
+
+def not_a_column (field, opts):
+    """Return why FIELD (None for a .WHOLE_REC field that was skipped)
+    isn't a column, or None if it is."""
+    if field is None or (field.name == 'whole_rec' and not opts.whole_rec):
+        return 'it is a .WHOLE_REC field, which is left out without --whole-rec'
+    if field.is_virtual ():
+        return 'it is a virtual field'
+    if field.is_unused ():
+        return 'it is an unused field'
+    return None
+
+def declared_keys_for_file (fields_file, vms_name, lines, fields, reasons, opts):
+    """Return the Declared_Keys for a .flds file.  LINES are (number, name,
+    parts) for every line of the file, FIELDS the DMS_Fields that were
+    kept, and REASONS why the others were left out."""
+    if not getattr (opts, 'keys', None):
+        return []
+    find = field_finder (fields_file, vms_name, [(number, name) for (number, name, parts) in lines])
+    by_number = {field.number: field for field in fields}
+    declared = []
+    seen = {}                   # frozenset of field numbers -> source
+    for (refs, text, source) in opts.keys.keys_for (vms_name, opts):
+        key_fields = []
+        for ref in refs:
+            number = lines[find (ref, source)][0]
+            if number in reasons:
+                fatal (f'{source}: key field {ref[2]} of {vms_name.upper ()} ({fields_file}) is left out by {reasons[number]}.')
+            field = by_number.get (number)
+            problem = not_a_column (field, opts)
+            if problem:
+                fatal (f'{source}: key field {ref[2]} of {vms_name.upper ()} ({fields_file}) can\'t be in a key: {problem}.')
+            if field in key_fields:
+                fatal (f'{source}: the key {text} names field {field.name} (field #{number}) more than once.')
+            key_fields.append (field)
+        numbers = frozenset (field.number for field in key_fields)
+        if numbers in seen:
+            fatal (f'{source}: the key {text} of {vms_name.upper ()} is the same as the key declared at {seen[numbers]}.')
+        seen[numbers] = source
+        declared.append (Declared_Key (key_fields, text, source))
+    return declared
+
 def report_selection (opts):
-    if opts.selection_file and opts.verbose > 0:
-        opts.selection_file.report ()
+    """With -v, report the lines of the --field-selection and --keys files
+    that weren't used."""
+    if opts.verbose > 0:
+        for lines_file in (opts.selection_file, opts.keys):
+            if lines_file:
+                lines_file.report ()
 
 ################################################################################
 ### Reading .flds files
@@ -792,6 +923,9 @@ def read_fields_file (fields_file, opts, dialect, foreign=False):
     # the files its virtual fields refer to.
     dms_file.fields_file = fields_file
     dms_file.left_out = left_out
+    # The --keys file's keys aren't needed for the files virtual fields
+    # refer to.
+    dms_file.declared_keys = [] if foreign else declared_keys_for_file (fields_file, filename, lines, fields, reasons, opts)
     return dms_file
 
 # Foreign .flds files that have already been read, by local path.
@@ -864,6 +998,7 @@ class Schema:
         self.columns = []                                # (DMS_Field, data type, comment)
         self.left_out = []                               # (DMS_Field, data type, comment, reason)
         self.indexes = []                                # CREATE INDEX statements
+        self.index_names = {}                            # index name -> what it is for, to catch clashes
         self.foreign_keys = collections.OrderedDict ()   # constraint name -> Foreign_Key
         self.virtual_linkages = []                       # rows for the virtual linkages .CSV file
         # Partial graph information.
@@ -999,6 +1134,15 @@ def generate_schema (dms_file, opts, dialect):
     """Work out the columns, indexes, and foreign keys for DMS_FILE."""
     schema = Schema (dms_file, filename_to_tablename (dms_file.filename, opts, dialect))
     tablename = schema.tablename
+    declared_keys = getattr (dms_file, 'declared_keys', [])
+    # A declared key of one field that is a POISE key just makes that
+    # field's index unique.
+    declared_single = {key.fields[0].number: key for key in declared_keys if len (key.fields) == 1}
+    def add_index (indexname, statement, what):
+        if indexname in schema.index_names:
+            fatal (f'the index name {indexname} for {what} of {tablename} is also the name for {schema.index_names[indexname]}.')
+        schema.index_names[indexname] = what
+        schema.indexes.append (statement)
     for field in dms_file.fields ():
         if field.is_virtual ():
             process_virtual_field (schema, field, opts, dialect)
@@ -1016,17 +1160,21 @@ def generate_schema (dms_file, opts, dialect):
         if field.is_key ():
             comment = ' /* key'
             indexname = dialect.shorten ('idx_' + tablename + '_' + field.name)
+            declared_key = declared_single.get (field.number)
+            unique_index = (opts.unique and field.is_unique ()) or declared_key is not None
             create_index = 'CREATE '
             if field.is_unique():
                 comment += ', no duplicates'
-                if opts.unique:
-                    create_index += 'UNIQUE '
+            if unique_index:
+                create_index += 'UNIQUE '
             create_index += 'INDEX ' + indexname
             create_index += ' ON ' + tablename + ' (' + field.name + ')'
-            if not opts.unique and field.is_unique ():
+            if not unique_index and field.is_unique ():
                 create_index += ' /* Should have been UNIQUE. */'
+            if declared_key:
+                create_index += f' /* declared key, {declared_key.source} */'
             if opts.indexes:
-                schema.indexes.append (create_index)
+                add_index (indexname, create_index, f'key {field.name}')
                 if opts.unique and field.is_unique () and data_type == 'TEXT':
                     # POISE trims and uppercases keys before comparing
                     # them, so it wouldn't allow both "ab" and "AB" in a
@@ -1034,10 +1182,20 @@ def generate_schema (dms_file, opts, dialect):
                     # above would.  This one has POISE's rule, and makes
                     # joins on the same expression fast.
                     indexname = dialect.shorten ('idx_' + tablename + '_' + field.name + '_poise')
-                    schema.indexes.append (f'CREATE UNIQUE INDEX {indexname} ON {tablename} ({dialect.poise_key_sql (field.name)})' +
-                                           ' /* POISE key matching */')
+                    add_index (indexname, f'CREATE UNIQUE INDEX {indexname} ON {tablename} ({dialect.poise_key_sql (field.name)})' +
+                               ' /* POISE key matching */', f'POISE key matching on {field.name}')
             comment += '*/'
         schema.columns.append ((field, data_type, comment))
+    # The declared keys that aren't a single POISE key, which got its
+    # unique index above.
+    for key in declared_keys:
+        if len (key.fields) == 1 and key.fields[0].is_key ():
+            continue
+        columns = key.columns ()
+        indexname = dialect.shorten ('idx_' + tablename + '_' + '_'.join (columns))
+        if opts.indexes:
+            add_index (indexname, f'CREATE UNIQUE INDEX {indexname} ON {tablename} ({", ".join (columns)}) /* declared key, {key.source} */',
+                       f'the declared key {key.text} ({key.source})')
     # The fields the field selection rules left out that would have been
     # columns, so they can be listed in CREATE TABLE as comments.
     for (field, reason) in dms_file.left_out.values ():

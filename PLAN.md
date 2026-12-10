@@ -824,6 +824,37 @@ DUA2:[MINES]OWNERS.DSC         .ID .NAME,.DATE
 Do Phase E4.1, then E4.2. Both come before Phase E3.2, which uses
 them.
 
+Both phases were done on 2026-12-10, for `fldstosql` and
+`dmstosqldb`. `fldstoloader` doesn't exist yet. `README.rst`'s
+"Declaring Unique Keys" describes the keys file for users. The work
+differs from the plan below in these ways:
+
+- When `dmstosqldb` loads a record that breaks a declared key, it
+  reports the error and skips the record, as `--unique` does for
+  POISE keys. The load doesn't stop. On PostgreSQL each `INSERT` gets
+  a savepoint when the file has declared keys, as it does with
+  `--unique`. For a key of several fields, the error message names all
+  of them and gives the record's value for each.
+- A single-field declared key on a POISE key that allows duplicates
+  also makes that field's index unique. It works without `--unique`
+  too.
+- `--no-indexes` leaves out the declared-key indexes along with the
+  others.
+- Two index names that clash (for example, keys `.A,.B` and `.A_B`
+  both give `idx_T_a_b`) stop the run. `shorten` only makes long names
+  unique; it doesn't help names that are the same from the start.
+- The same key with its fields in a different order counts as
+  declared twice.
+- A key field can't be a virtual field, `.WHOLE_REC` without
+  `--whole-rec`, or an unused field.
+- `Selection_File` and the new `Keys_File` share a `Per_File_Lines`
+  base class for reading lines, matching file names, the
+  `--strict-short-names` check, and the `-v` report.
+- Declared keys only apply to the file being loaded. A foreign file
+  is read only to check foreign key targets, and its declared keys
+  aren't, so a declared key doesn't allow a foreign key to point at
+  it. See the open questions.
+
 #### Phase E4.1: Reading the keys file
 
 - Add `--keys FILE` to `add_common_arguments` and a class like
@@ -859,6 +890,9 @@ the user wants.
 
 - Should declared keys also get `_poise` indexes (E1) when `--unique`
   is given?
+- Should a declared single-field key let a virtual field's foreign key
+  point at it? Today `foreign_key_problem` refuses keys that allow
+  duplicates, even if they are declared unique.
 
 ## Bug Fixes
 

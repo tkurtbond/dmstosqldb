@@ -274,6 +274,69 @@ command line.
 Leaving out every field of a file is an error, since a table needs at
 least one column.
 
+Declaring Unique Keys
+=====================
+
+A POISE key is a single field, and either allows duplicates or
+doesn't.  Some files have fields that are unique together, though
+none of them is unique alone.  For example, in
+``PERPROC_SUMMARY.DTA`` each ``.APPL_STATUS`` and ``.UPDATE_DATE``
+pair is unique.  To get a unique index for keys like that, declare
+them in a keys file and give it to either program with ``--keys
+FILE`` (``-k FILE``)::
+
+  # VMS file                     unique keys
+  PERPROC_SUMMARY.DSC            .APPL_STATUS,.UPDATE_DATE
+  DUA2:[MINES]OWNERS.DSC         .ID .NAME,.DATE
+
+Each line gives a VMS file name and then one or more keys, separated
+by spaces.  The fields of a key are separated by commas, with no
+spaces, so the second line declares two keys: ``.ID``, and ``.NAME``
+with ``.DATE``.  A key can be a single field, for a field POISE
+doesn't know is unique.  ``#`` starts a comment.
+
+* Files are matched the same way as in `The Selection File`_.  A name
+  without a device and directory applies to every file of that name,
+  and ``--strict-short-names DIR`` checks those names.  Several lines
+  can name the same file.
+* Fields are named the same way as in `Leaving Fields Out`_.
+* With ``-v``, :cmd:`fldstosql` reports the lines that weren't used.
+
+Each declared key gets a unique index, named after its columns, which
+says where the key was declared::
+
+  CREATE UNIQUE INDEX idx_example_text_code ON example (text, code) /* declared key, perproc.keys line 2 */;
+
+If the key is a single field that is also a POISE key, that field's
+index is made unique.  No second index is created.  This works even
+for a POISE key that allows duplicates, and even without
+``--unique``.  Declared keys don't get the ``_poise`` index described
+in `How POISE Matches Key Values`_.  ``--no-indexes`` leaves out
+declared-key indexes along with the others.
+
+A declared key is never dropped silently.  Each of these is an error
+that stops the run:
+
+* a field that isn't in the file;
+* a field that the field selection leaves out;
+* a field that can't be a column: a virtual field, ``.WHOLE_REC``
+  without ``--whole-rec``, or an unused field;
+* a field named twice in one key;
+* the same key declared twice, even with its fields in a different
+  order;
+* two keys whose index names are the same (for example, a key
+  ``.A,.B`` and a key ``.A_B``).
+
+When :cmd:`dmstosqldb` loads a record that breaks a declared key, it
+reports the error and skips the record, the same as a duplicate key
+with ``--unique``.  The message names all of the key's fields::
+
+  ???> IntegrityError on data from line 3, record 2 dms file ..., field names item, value, key field data "Item 1", "Value 4", ...
+
+A declared key doesn't make it possible to add a foreign key that
+points at that field (see `Virtual Fields That Look Up Through Keys
+That Allow Duplicates`_).
+
 Limitations
 ===========
 
@@ -553,9 +616,9 @@ The differences from SQLite3_ are:
   have been run.  This drops the foreign key constraints that refer to
   the table (not the tables they are on), so rerun the
   ``--foreign-keys-file`` statements after reloading.
-* With ``--unique``, each ``INSERT`` is protected by a savepoint, so a
-  duplicate key only rejects that record instead of aborting the whole
-  load.
+* With ``--unique``, or when the file has declared keys, each
+  ``INSERT`` is protected by a savepoint.  A duplicate key then rejects
+  only that record instead of aborting the whole load.
 
 .. _PostgreSQL: https://www.postgresql.org/
 .. _psycopg: https://www.psycopg.org/

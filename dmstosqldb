@@ -83,8 +83,9 @@ insert_stmt = dmssql.insert_sql (schema, dialect)
 if args.print_inserts: print (insert_stmt)
 
 # In PostgreSQL an error aborts the whole transaction, so if we expect
-# errors (from uniqueness constraints) protect each INSERT with a savepoint.
-use_savepoints = args.unique and dialect.name == 'postgresql'
+# errors (from uniqueness constraints, from --unique or --keys) protect
+# each INSERT with a savepoint.
+use_savepoints = (args.unique or bool (dms_file.declared_keys)) and dialect.name == 'postgresql'
 
 ### Read the .DTA file and insert the data in the SQL database table.
 if args.verbose > 0:
@@ -110,10 +111,13 @@ for data in dmssql.dta_records (args.data_file, dms_file):
         if use_savepoints: cur.execute ('RELEASE SAVEPOINT dta_record')
     except dialect.driver.IntegrityError as ex:
         if use_savepoints: cur.execute ('ROLLBACK TO SAVEPOINT dta_record')
-        key_field = dialect.integrity_error_field (ex)
+        key_fields = dialect.integrity_error_fields (ex)
         key_info = ''
-        if key_field:
-            key_info = f', field name {key_field}, key field data "{values.get (key_field)}"'
+        if len (key_fields) == 1:
+            key_info = f', field name {key_fields[0]}, key field data "{values.get (key_fields[0])}"'
+        elif key_fields:
+            key_info = (f', field names {", ".join (key_fields)}, key field data ' +
+                        ', '.join (f'"{values.get (key_field)}"' for key_field in key_fields))
         print (f'???> IntegrityError on data from line {lineno}, record {num_records} dms file {dms_file.filename}{key_info}{dms_file.field1_info (values)}')
         print (f'???- values: {values}')
         print ( '???- ', ex)
