@@ -1,7 +1,8 @@
 # PLAN.md
 
-Planned work on `dmstosqldb`, `fldstosql` and their shared module
-`dmssql.py`, in two sections:
+Planned work on `dmstosqldb`, `fldstosql`, their shared module
+`dmssql.py`, and the loaders for POISE listings (E3), in two
+sections:
 
 - **Enhancements**: new functionality. Each effort is its own
   subsection, numbered E1, E2, E3, ...
@@ -433,6 +434,431 @@ file without editing the selection file.
 `process_dtas` passes its extra arguments to the converter, so a
 large run adds `--field-selection sis.sel` to them. Document this,
 and the selection file, in `README.rst`.
+
+### Enhancement E3: Generated loaders for POISE listings
+
+The `onestop` account on mhstlinux loads `~/perproc.lis`, a listing
+of `PERPROC.DTA`, into the `onestop` or `dev_onestop` PostgreSQL
+database with `~/src/new_load_perproc`. Everything that program knows
+about the record layout is written out by hand. `PERPROC_SUMMARY.DTA`
+must be loaded the same way, and more `.DTA` files may follow.
+
+This enhancement adds `fldstoloader`, which writes each file's layout
+from its `.flds` file into a generated Python module. It also adds
+one shared loader that loads any listing given its layout, so adding
+a file means generating a layout and not writing a program.
+
+#### E3 Background
+
+`perproc.lis` holds the first 426 bytes of each `PERPROC.DTA` record,
+one record per line. Its positions are the locations in
+`~/lis/perproc.flds`. 426 is the end of `.UPLOAD_DATE` (field 23,
+location 419, length 8), so the listing is the record with
+`--stop-after .UPLOAD_DATE` applied (E2).
+
+`new_load_perproc` repeats the layout in five places:
+
+- `EXPECTED_LINE_LENGTH = 426`.
+- A slice for each field, like `line[1:18+1]`, after a space is put
+  in front of the line so the slices match the 1-based locations.
+- A debug print for each field, `'%15s: |%s|'`.
+- An `update perproc set …` query and an `insert into perproc …`
+  query, each listing the 23 columns.
+- The code that packs the values into the parameters for those
+  queries, in the order each query wants.
+
+It converts the values this way:
+
+- Text is stripped at both ends, and a blank field is stored as `''`.
+- The MDY date fields (7, 8, 11, 15, 16, 20 and 23) are zero padded
+  and converted to ISO (`yyyy-mm-dd`). A blank date is NULL.
+- `.AMT_DUE` and `.PROCESS_DAYS` are converted with `int()`, and a
+  blank one is NULL. A field that isn't a number stops the program.
+
+For each line it checks whether the `appl_no` is in the table, and
+runs the update if it is and the insert if it isn't. It never deletes
+rows.
+
+The layout has changed before: the old `load_perproc` expected 382
+bytes. Each change means editing all five places by hand, keeping the
+two queries and their parameters in the same order. Copying the
+program for each new file would copy that work too.
+
+Field 42 of `perproc.flds`, `.TRANSFER` ("portion of record to
+transfer"), covers locations 1 to 426. It is what the listing holds, so
+`stop-after .UPLOAD_DATE` is right only as long as `.TRANSFER` is
+426 bytes long. Fields 24 to 39 (`.CO_ID` to `.FLAG_SUMMARY`) are in
+the record but not in the listing.
+
+The state of the databases, checked on 2026-12-10:
+
+- **`dev_onestop`**: `perproc` matches fields 1 to 23 of the current
+  `perproc.flds` exactly, in names, `VARCHAR` lengths, `date` columns
+  for the MDY dates and `integer` for `amt_due` and `process_days`,
+  as in `~/src/dev_perproc.sql`. It holds 6 rows of test data.
+  `perproc.lis` and `dev_perproc.lis` both have 426-byte lines.
+- **`onestop`** (production): `perproc` has the 19 columns of
+  `~/src/prod_perproc.sql`, the layout before 2026-12-08, which lacks
+  `app_loc_type`, `proc_beg_dt`, `process_days` and `day_type`. It
+  has no rows. Cron still runs the old `~/get_and_load`, which runs
+  the old `~/load_perproc -p`, which expects 382-byte lines, so every
+  nightly load fails: `cron_log.log` ends on 2026-12-09 with "first
+  line of perproc.lis is 426 characters long, expected 382".
+
+`~/lis/perproc_summary.flds` (record length 50) has four fields:
+
+| #  | Field          | Location | Length | Kind     |
+|----|----------------|----------|--------|----------|
+| 1  | `.AGENCY_CODE` | 1        | 2      | text     |
+| 2  | `.APPL_STATUS` | 3        | 24     | text     |
+| 3  | `.COUNT`       | 27       | 4      | number   |
+| 4  | `.UPDATE_DATE` | 31       | 8      | MDY date |
+
+Each record says how many applications (`.COUNT`) had a given
+`.APPL_STATUS` on `.UPDATE_DATE`, so the file is a history and grows
+each day. `.AGENCY_CODE` is key 0, which the `.flds` flags call the
+primary key, but it allows duplicates. The user says that
+`.APPL_STATUS` and `.UPDATE_DATE` together are unique, which POISE
+can't express. There is no `perproc_summary` table in either
+database, and nothing on VMS writes a summary listing for the ftp
+script to fetch yet.
+
+#### E3 Design
+
+Decided on 2026-12-10: generated layouts hold only data, one shared
+module holds the logic, and the program that runs it stays small and
+hand-written.
+
+There are three parts:
+
+- **`fldstoloader`** is a new program in this repository, like
+  `fldstosql`, built on `dmssql.py` and taking its options, including
+  E2's field selection. It writes one layout module per `.flds` file.
+- **`dmslis.py`** is a new standalone module in this repository. It
+  holds the line length check, slicing, the conversion of values by
+  kind, the debug output and the load loop, given a layout and a
+  database cursor. It depends only on the Python standard library and
+  psycopg. `dmssql.py` imports its conversion function, so
+  `dmstosqldb` and the loaders convert values with the same code.
+- **`load_lis`** is the hand-written program on the `onestop` account.
+  It keeps `new_load_perproc`'s options (`-p`, `-d`, `-f`, `-s`) and
+  connection code, and takes the layout name: `load_lis perproc -d`,
+  `load_lis perproc_summary -p`. `-s` still shows each statement with
+  its values through `psycopg.ClientCursor.mogrify`.
+
+A layout module, such as `layouts/perproc.py`, holds:
+
+- A header saying the file is generated and must not be edited, with
+  the `.flds` file, the VMS file name from its first line, and the
+  command that made it.
+- `TABLE`: the table name.
+- `LISTING`: the listing's default file name, such as `perproc.lis`.
+  `-d` uses the `dev_` form, as now, and `-f` overrides it.
+- `LINE_LENGTH`: the end of the last field kept, 426 for perproc.
+- `FIELDS`: one tuple per column, `(column, start, end, kind)`, where
+  `start` and `end` are Python slice positions (0-based) and `kind`
+  is `'text'`, `'mdy_date'`, `'ymd_date'` or `'number'` (with the
+  scale, when it isn't 0).
+- `MODE`: how the table is loaded (E3.2a), with `KEY`, the tuple of
+  key columns, when the mode needs one.
+- The SQL for the mode, with named parameters, so the values are
+  passed as a dict and their order can't be wrong.
+
+On the `onestop` account, `~/src` holds:
+
+- A copy of `dmslis.py`.
+- `layouts/`, a package of generated layout modules.
+- `onestop.sel`, an E2 selection file holding each file's rules, such
+  as `PERPROC.DSC stop-after .UPLOAD_DATE`.
+- `onestop.keys`, an E4 keys file, such as
+  `PERPROC_SUMMARY.DSC .APPL_STATUS,.UPDATE_DATE`.
+- A `Makefile` with a list of files and one pattern rule,
+  `layouts/%.py: ../lis/%.flds onestop.sel onestop.keys`, that runs
+  `fldstoloader`.
+  Another rule runs `fldstosql` with the same selection file to make
+  each table's SQL, so the table and its loader can't disagree.
+  A third copies `dmslis.py` from a checkout of this repository.
+
+The generated layouts and the copy of `dmslis.py` are committed in
+the `~/src` git repository. So the nightly cron job (`get_and_load`)
+needs only Python and psycopg, not this repository, and a layout
+change shows up as a diff that can be reviewed before it is used.
+
+`new_load_perproc` becomes a one-line wrapper that runs
+`load_lis perproc` with its arguments, until `get_and_load` calls
+`load_lis` directly.
+
+Rejected:
+
+- **Reading `.flds` files when the loader runs.** It makes the cron
+  job depend on this repository and on the `.flds` files, and a layout
+  change would go straight into production with no review.
+- **Generating a whole program for each file.** Its options,
+  connection code and error handling would be repeated in every
+  generated program, and regenerating would overwrite any change made
+  to them.
+- **A hand copy of the conversion code on the `onestop` account.** It
+  would drift from `dmssql.py`, and the drift would affect every
+  table.
+
+#### E3 Order
+
+E3 needs E4's declared keys for perproc_summary, so do E4 before
+Phase E3.2. Phases E3.1 to E3.3 are in this repository. Phase E3.4
+changes files on the `onestop` account, so the user does it or
+approves each change. Phase E3.5 must pass before `get_and_load` runs
+`load_lis` for perproc. Phase E3.6 also waits for a summary listing
+on VMS.
+
+Production gets no data until its cron job changes, and that need not
+wait for E3: once the production table has the 23 columns, cron can
+run `new_get_and_load`, which runs the current `new_load_perproc -p`.
+That is the user's decision, and outside this plan.
+
+#### Phase E3.1: Types and conversions
+
+`dmssql.py` stores dates as TEXT in the POISE form (`MMDDYYYY`, zero
+padded) and text as TEXT with the trailing blanks removed and NULL for
+a blank field. The perproc table and its data differ, so add options,
+off by default, used by all three programs.
+
+##### E3.1a. The conversion function
+
+Move the conversion of a field's text to its value, now in the loop
+at the end of `dmssql.py`, into a function in `dmslis.py` that takes
+the field's kind, its text and the options below, and returns the
+value and any warnings. `dmssql.py` calls it and prints the warnings
+with its record details. The `example/` regression run must give the
+same output as before the move.
+
+##### E3.1b. Dates as dates
+
+`--date-type`: MDY and YMD date fields become `date` columns in
+PostgreSQL, and their values are converted to ISO. A blank date is
+NULL. A date that isn't a valid date gets a `???>` warning and NULL,
+like a bad number. SQLite has no date type, so there it only changes
+the values to ISO, which SQLite's date functions understand.
+
+##### E3.1c. Text as VARCHAR
+
+`--varchar`: text columns become `VARCHAR(n)`, where `n` is the field
+length, as in `dev_perproc.sql`. Values longer than the field can't
+happen, since they come from fixed width fields.
+
+##### E3.1d. Text as the perproc loader stores it
+
+`--strip-text`: strip text at both ends and store a blank field as
+`''`, not NULL. Decided on 2026-12-10, to match the data already in
+the perproc table, so that queries using `= ''` keep working.
+
+##### E3.1e. Numbers
+
+Keep `dmssql.py`'s conversion, which already handles POISE's
+`-   12.23` form and scales. A field that isn't a number gets a
+`???>` warning and NULL instead of stopping the run. Whole numbers of
+9 digits or fewer are already `INTEGER`, as in `dev_perproc.sql`.
+
+Code prefixes, like `.PGM_CODE`'s `PGM`, aren't used, since
+`--use-code-prefixes` is off by default.
+
+#### Phase E3.2: Load modes
+
+##### E3.2a. The modes
+
+- **`upsert`**: `insert into T (…) values (…) on conflict (K) do
+  update set c = excluded.c, …` for each line. It gives the same
+  result as perproc's check, then update or insert, in one statement
+  and without a race between the check and the write. Like the
+  current loader, it never deletes rows that are no longer in the
+  listing, which suits perproc_summary's history. `on conflict (K)`
+  needs a unique index on exactly those columns. `fldstosql` makes one
+  for a key without duplicates and for each E4 declared key, and both
+  `dev_perproc.sql` and `prod_perproc.sql` have `idx_perproc_appl_no`.
+- **`replace`**: delete every row of the table, then insert every
+  line, in one transaction, so readers never see a half-loaded table
+  and a failed load leaves the old rows. This is for files with no
+  unique key, or whose listing is the whole of the data each time.
+
+PostgreSQL's unique indexes and `on conflict` treat NULLs as never
+equal, so a line with a blank key field would be inserted again on
+every load. The loader rejects such a line with a `???>` warning.
+
+Before writing anything, the loader checks the listing for lines with
+the same key, and stops with both line numbers if it finds any.
+Otherwise `upsert` would silently keep the last of them, and
+`replace` would fail partway.
+
+##### E3.2b. Choosing the mode
+
+`fldstoloader` uses `upsert` keyed on:
+
+1. the field whose flags make it POISE's primary key, if it doesn't
+   allow duplicates, as for perproc's `.APPL_NO`;
+2. otherwise the first key declared for the file in the E4 keys file,
+   as for perproc_summary's `.APPL_STATUS,.UPDATE_DATE`. A primary
+   key that allows duplicates, like `.AGENCY_CODE`, can't be used.
+
+Without either, it is an error unless `--mode replace` is given, so a
+file is never loaded in a mode nobody chose. It is also an error if a
+key field is left out by the selection.
+
+#### Phase E3.3: `fldstoloader` and `dmslis.py`
+
+Write the program, the module format and the load loop described in
+E3 Design.
+
+- Virtual fields (`.WHOLE_REC`, links) aren't in the listing, so they
+  are left out, as they are by `dmstosqldb`.
+- When the file has a `.TRANSFER` field, `fldstoloader` checks that
+  the layout covers exactly its locations, and stops if not, so a
+  `.TRANSFER` lengthened on VMS can't leave a stale `stop-after` rule.
+- `dmslis.py` reports a line of the wrong length, as
+  `new_load_perproc` does, and a bad value with the line number, the
+  field and the key value.
+- Document `fldstoloader`, the layout format, the load modes and the
+  steps for adding a file (E3.6) in `README.rst`.
+
+#### Phase E3.4: Set up the `onestop` account
+
+On the `onestop` account, with the user's approval:
+
+- Add `dmslis.py`, `onestop.sel`, `onestop.keys`, the `Makefile`,
+  `load_lis` and the generated `layouts/perproc.py`.
+- Make `new_load_perproc` the wrapper.
+- Commit them in `~/src`.
+- Drop and recreate the production `perproc` table from the generated
+  SQL, with the grants in `dev_perproc_privs.sql`. It has no rows, so
+  nothing needs to be moved.
+
+#### Phase E3.5: Check perproc against the current loader
+
+Load the same `perproc.lis` with the current loader and with
+`load_lis` into two scratch tables made from `dev_perproc.sql`, and
+compare them row by row with `except` in both directions. Compare the
+`-s` output of the two as well, allowing for the change from update or
+insert to upsert. Then load `dev_onestop` with `load_lis` and check
+it for a few nights before `-p` uses it.
+
+#### Phase E3.6: Add perproc_summary
+
+These are the steps for adding any file, with perproc_summary first:
+
+1. Run DMSFIELDS on VMS and copy the `.flds` file to `~/lis`. Make
+   VMS write the file's listing where the ftp script can fetch it.
+2. Add the file's rules to `onestop.sel`, its keys to `onestop.keys`,
+   and its name, and `--mode` if it needs one, to the `Makefile`.
+3. Run `make`, then create the table from the generated SQL in
+   `dev_onestop`, and in `onestop` when it is ready.
+4. Add the file to the ftp expect script `new_get_permit_process` and
+   to `get_and_load`.
+
+For perproc_summary that means no rules if the listing holds the whole
+record, `PERPROC_SUMMARY.DSC .APPL_STATUS,.UPDATE_DATE` in
+`onestop.keys`, and so `upsert` on (`appl_status`, `update_date`).
+
+There is no old loader to compare against, so check the first load by
+comparing a sample of rows with the `.DTA` file's listing on VMS. The
+conversions are already tested with E3.1a.
+
+#### E3 Open questions
+
+- The names `fldstoloader`, `dmslis.py`, `load_lis`, `onestop.sel` and
+  `onestop.keys`.
+- Should `fldstosql`'s generated SQL replace `dev_perproc.sql` and
+  `prod_perproc.sql`, and should the grants in `dev_perproc_privs.sql`
+  be generated for each table too?
+- What will the perproc_summary listing contain: the whole 50-byte
+  record, or the 38 bytes of its fields? The layout's line length
+  must match.
+- Should the ftp expect script loop over a list of files, so step 4 of
+  E3.6 touches only `get_and_load`?
+
+### Enhancement E4: Declaring unique keys
+
+Lets the user declare unique keys that POISE can't express, including
+keys made of several fields, in a keys file. Each declared key gets a
+unique index in the SQL `fldstosql` generates and the tables
+`dmstosqldb` creates, and `fldstoloader` (E3) can key an upsert on
+one.
+
+#### E4 Background
+
+A POISE key is one field, and allows duplicates or doesn't. A file
+can have a combination of fields that is unique without any one of
+them being unique. In `PERPROC_SUMMARY.DTA`, `.APPL_STATUS` and
+`.UPDATE_DATE` together are unique, while its only POISE key,
+`.AGENCY_CODE`, allows duplicates. Without a declared key, such a
+file's table gets no unique index, and E3's loader can't upsert into
+it.
+
+#### E4 Design
+
+Proposed by the user on 2026-12-10: a keys file, given with
+`--keys FILE` to all three programs, separate from E2's selection
+file.
+
+```
+# VMS file                     unique keys
+PERPROC_SUMMARY.DSC            .APPL_STATUS,.UPDATE_DATE
+DUA2:[MINES]OWNERS.DSC         .ID .NAME,.DATE
+```
+
+- Each line names a file, then gives one or more keys separated by
+  spaces. The fields of a key are separated by commas, with no
+  spaces. The second line declares two keys: `.ID`, and `.NAME` with
+  `.DATE`.
+- A key may be a single field, for a field POISE doesn't know is
+  unique.
+- Files are named as in the selection file (E2.3b): with or without
+  the device and directory, ignoring the `;version` and case, with
+  `--strict-short-names` applying the same way. Share that code with
+  `Selection_File`.
+- Fields are named as in E2.1a: with or without the leading `.`, in
+  either case, or by field number.
+- `#` starts a comment, blank lines are ignored, and several lines may
+  name the same file. Errors give the keys file's name and line
+  number.
+
+#### E4 Order
+
+Do Phase E4.1, then E4.2. Both come before Phase E3.2, which uses
+them.
+
+#### Phase E4.1: Reading the keys file
+
+- Add `--keys FILE` to `add_common_arguments` and a class like
+  `Selection_File` that reads it.
+- These stop the run: a field that isn't in the `.flds` file, a field
+  named twice in one key, the same key declared twice, and a key field
+  that the selection leaves out. A key the user declared is never
+  silently dropped.
+- A virtual field (`.WHOLE_REC`, links) can't be part of a key.
+- With `-v`, `fldstosql` reports lines for files that weren't in the
+  run, as for the selection file (E2.3c).
+
+#### Phase E4.2: Unique indexes
+
+For each declared key, `fldstosql` and `dmstosqldb` create
+`CREATE UNIQUE INDEX idx_T_a_b ON T (a, b)`, named like the existing
+key indexes. With `dmstosqldb`, data that breaks the key stops the
+load with the database's error, naming the index, which is the check
+the user wants.
+
+- A declared key of one field that is also a POISE key without
+  duplicates is the same index, so it isn't made twice.
+- E1's `_poise` indexes, which compare values the way POISE does, are
+  for single POISE keys. Declared keys get only the plain index for
+  now.
+- Index names go through `dialect.shorten`, which already cuts names
+  longer than PostgreSQL's 63-byte limit and adds a hash, so two keys
+  can't end up with the same name.
+- Document the keys file in `README.rst`, next to "Leaving Fields
+  Out".
+
+#### E4 Open questions
+
+- Should declared keys also get `_poise` indexes (E1) when `--unique`
+  is given?
 
 ## Bug Fixes
 
