@@ -361,22 +361,46 @@ spacing doesn't matter for them.  For text key fields, this means:
 * An SQL join or a foreign key check compares the values exactly, so
   it can miss matches that POISE would find, such as ``ab`` against
   ``AB``, or ``AB`` with a leading space against ``AB``.  To match the
-  way POISE does, join
-  on ``upper(ltrim(a.code)) = upper(ltrim(b.code))``.
+  way POISE does, compare the values with leading spaces and tabs
+  removed and converted to uppercase (see below for the expressions
+  to use).
 * PostgreSQL doesn't check existing rows when the
   ``--foreign-keys-file`` statements add a constraint (``NOT VALID``),
   so such rows don't cause an error there, but ``ALTER TABLE ...
   VALIDATE CONSTRAINT`` and SQLite3's ``PRAGMA foreign_key_check``
   will report them, and updating them will fail.
-* The ``--unique`` indexes are on the values as loaded, which is a
-  weaker rule than POISE's: POISE would not allow both ``ab`` and
-  ``AB`` in a key that doesn't allow duplicates, but the index would.
-  Since the data came from POISE, this never makes loading fail.
+* A unique index on the values as loaded is a weaker rule than
+  POISE's: POISE would not allow both ``ab`` and ``AB`` in a key that
+  doesn't allow duplicates, but the index would.  So for each text key
+  that doesn't allow duplicates, ``--unique`` creates a second unique
+  index, named ``idx_``\ *table*\ ``_``\ *column*\ ``_poise``, on the
+  value as POISE compares it:
+
+  * SQLite3: ``upper(ltrim(code, ' ' || char(9)))``
+  * PostgreSQL: ``upper(ltrim(code, E' \t'))``
+
+  A record whose key matches an earlier record's key the POISE way is
+  rejected with an ``IntegrityError`` message, just as a record with
+  an exact duplicate key is.  Since the data came from POISE, this
+  should only happen if the data and the key file disagree.
+
+  The index also makes joins and look-ups that match the POISE way
+  fast, but only if they use exactly the same expression; for
+  example, in SQLite3::
+
+      SELECT * FROM example e JOIN codes c
+        ON upper(ltrim(c.code, ' ' || char(9)))
+         = upper(ltrim(e.code, ' ' || char(9)));
+
+  ``upper(ltrim(c.code))`` gives the same answers for data without
+  tabs, but the database won't use the index for it.
 
 To find out whether this matters for a particular key field, look for
 values that POISE would have changed::
 
-    SELECT code FROM example WHERE code <> upper(ltrim(code));
+    SELECT code FROM example WHERE code <> upper(ltrim(code, ' ' || char(9)));
+
+(in PostgreSQL, ``ltrim(code, E' \t')``).
 
 PostgreSQL
 ==========

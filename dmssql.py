@@ -90,6 +90,14 @@ class Dialect:
         """Try to find the name of the column that caused an integrity error."""
         return None
 
+    def poise_key_sql (self, column):
+        """An SQL expression for COLUMN as POISE compares it when it looks
+        up a key: leading spaces and tabs removed and lowercase letters
+        converted to uppercase.  (POISE removes trailing spaces too, but
+        the loader has already done that.)  See "How POISE Matches Key
+        Values" in README.rst."""
+        raise NotImplementedError
+
 
 class SQLiteDialect (Dialect):
     name = 'sqlite'
@@ -124,6 +132,9 @@ class SQLiteDialect (Dialect):
             return str (ex).split ()[3].split ('.')[1]
         except IndexError:
             return None
+
+    def poise_key_sql (self, column):
+        return f"upper(ltrim({column}, ' ' || char(9)))"
 
 
 class PostgreSQLDialect (Dialect):
@@ -194,6 +205,9 @@ class PostgreSQLDialect (Dialect):
         m = re.search (r'Key \(([^)]*)\)=', str (ex))
         return m.group (1) if m else None
 
+    def poise_key_sql (self, column):
+        return f"upper(ltrim({column}, E' \\t'))"
+
 
 DIALECTS = {'sqlite': SQLiteDialect, 'postgresql': PostgreSQLDialect}
 
@@ -216,7 +230,8 @@ def add_common_arguments (parser, virtual_linkage_default=None):
     parser.add_argument ('--verbose', '-v', dest='verbose', action='count', default=0, help='Use verbose output.  Specifying more than once ' +
                          'increases verbosity.')
     parser.add_argument ('--debug', '-d', dest='debug', action='count', default=0, help='Use debug output.  Repeat for more debugging output.')
-    parser.add_argument ('--unique', '-u', dest='unique', action='store_true', help='Add uniqueness constraints for "no duplicates" keys.')
+    parser.add_argument ('--unique', '-u', dest='unique', action='store_true', help='Add uniqueness constraints for "no duplicates" keys.  ' +
+                         'Text keys also get a unique index on the value trimmed and uppercased, as POISE compares keys.')
     parser.add_argument ('--whole-rec', '-w', dest='whole_rec', action='store_true', help='Include .WHOLE_REC fields, which by tradition are ' +
                          'overlays that cover the entire record and are only used for copying quickly from one file to another file with ' +
                          'exactly the same fields, and so are not useful.')
@@ -728,6 +743,15 @@ def generate_schema (dms_file, opts, dialect):
                 create_index += ' /* Should have been UNIQUE. */'
             if opts.indexes:
                 schema.indexes.append (create_index)
+                if opts.unique and field.is_unique () and data_type == 'TEXT':
+                    # POISE trims and uppercases keys before comparing
+                    # them, so it wouldn't allow both "ab" and "AB" in a
+                    # key that doesn't allow duplicates, but the index
+                    # above would.  This one has POISE's rule, and makes
+                    # joins on the same expression fast.
+                    indexname = dialect.shorten ('idx_' + tablename + '_' + field.name + '_poise')
+                    schema.indexes.append (f'CREATE UNIQUE INDEX {indexname} ON {tablename} ({dialect.poise_key_sql (field.name)})' +
+                                           ' /* POISE key matching */')
             comment += '*/'
         schema.columns.append ((field, data_type, comment))
     return schema
