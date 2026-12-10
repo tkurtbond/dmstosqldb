@@ -24,7 +24,8 @@ import hashlib
 import os
 import re
 import sys
-from decimal import Decimal
+
+import dmslis
 
 # Where diagnostic messages go.  fldstosql changes this to sys.stderr when
 # it writes SQL to stdout, so the messages don't end up mixed into the SQL.
@@ -58,15 +59,24 @@ class Dialect:
     max_identifier_length = None  # None means no limit we need to worry about.
     inline_foreign_keys = True    # Can FOREIGN KEY constraints go in CREATE TABLE?
     drop_cascade = False          # Does DROP TABLE need CASCADE?
+    decimal_numbers = False       # Store scaled numbers as Decimal instead of float?
+    has_date_type = False         # Is there a DATE column type?
 
     def placeholder (self, name):
         raise NotImplementedError
 
     def column_type (self, field, opts):
-        raise NotImplementedError
+        kind = field_kind (field)
+        if opts.date_type and kind in dmslis.DATE_KINDS and self.has_date_type:
+            return 'DATE'
+        if opts.varchar and kind in ('text', 'raw') and not (opts.use_code_prefixes and field.has_code_prefix ()):
+            # A code prefix would make the value longer than the field.
+            return f'VARCHAR({field.length})'
+        return self.base_column_type (field, opts)
 
-    def scale_number (self, n, scale):
-        return n * 10 ** scale
+    def base_column_type (self, field, opts):
+        """The column type without --date-type and --varchar."""
+        raise NotImplementedError
 
     def bad_number_value (self, v):
         """What to store when a numeric field doesn't contain a number."""
@@ -107,7 +117,7 @@ class SQLiteDialect (Dialect):
     def placeholder (self, name):
         return f':{name}'
 
-    def column_type (self, field, opts):
+    def base_column_type (self, field, opts):
         # SQLite wants dates to be stored as datatype TEXT.
         if field.is_numeric () and not (field.is_mdy () or field.is_ymd () or field.is_lat_long ()):
             if field.scale < 0:
@@ -156,11 +166,13 @@ class PostgreSQLDialect (Dialect):
     # CASCADE drops those foreign key constraints (not the tables they are
     # on), so rerun the ALTER TABLE statements after reloading.
     drop_cascade = True
+    decimal_numbers = True        # Exact, for NUMERIC columns.
+    has_date_type = True
 
     def placeholder (self, name):
         return f'%({name})s'
 
-    def column_type (self, field, opts):
+    def base_column_type (self, field, opts):
         if field.is_numeric () and not (field.is_mdy () or field.is_ymd () or field.is_lat_long ()):
             if opts.use_code_prefixes and field.has_code_prefix ():
                 return 'TEXT'   # The code prefix makes the value a string.
@@ -174,9 +186,6 @@ class PostgreSQLDialect (Dialect):
             else:
                 return f'NUMERIC({field.length},0)'
         return 'TEXT'
-
-    def scale_number (self, n, scale):
-        return Decimal (n).scaleb (scale)
 
     def bad_number_value (self, v):
         # PostgreSQL won't store a string in a numeric column.
@@ -277,6 +286,13 @@ def add_common_arguments (parser, virtual_linkage_default=None):
     # Declaring unique keys.  See "Declaring Unique Keys" in README.rst.
     parser.add_argument ('--keys', '-k', dest='keys_file', default=None, metavar='FILE', help='Read unique keys that POISE doesn\'t ' +
                          'know about, including keys made of several fields, from FILE.  Each gets a unique index.')
+    # Types and conversions.  See "Types and Conversions" in README.rst.
+    parser.add_argument ('--date-type', dest='date_type', action='store_true', help='Store MDY and YMD dates in ISO form ' +
+                         '(YYYY-MM-DD), in DATE columns for PostgreSQL.  A date that isn\'t valid is stored as NULL.')
+    parser.add_argument ('--varchar', dest='varchar', action='store_true', help='Make text columns VARCHAR(n), where n is the ' +
+                         'length of the field, instead of TEXT.')
+    parser.add_argument ('--strip-text', dest='strip_text', action='store_true', help='Strip blanks from both ends of text values, ' +
+                         'and store a blank text field as \'\' instead of NULL.')
 
 def check_common_arguments (parser, opts, dialect):
     if opts.foreign_keys_file and dialect.inline_foreign_keys:
@@ -503,6 +519,18 @@ class DMS_Field:                # Information about a POISE DMS field.
             return False
         else:
             return self.code_prefix
+
+def field_kind (field):
+    """The kind of FIELD's values, one of dmslis.KINDS."""
+    if field.is_mdy ():
+        return 'mdy_date'
+    if field.is_ymd ():
+        return 'ymd_date'
+    if field.is_lat_long ():
+        return 'raw'
+    if field.is_numeric ():
+        return 'number'
+    return 'text'
 
 # Contains information about foreign keys.
 class Foreign_Key:
@@ -1155,6 +1183,9 @@ def generate_schema (dms_file, opts, dialect):
         if field.is_unused ():
             if opts.verbose > 3: msg (f'---> Skipping unused field #{field.number} in CREATE statements.')
             continue
+        if opts.date_type and field_kind (field) in dmslis.DATE_KINDS and field.length != 8:
+            fatal (f'{field.name} (field #{field.number}) of {tablename} is a {field.length} digit date, which --date-type can\'t ' +
+                   'convert, since the century of a two-digit year would have to be guessed.  Leave it out, or don\'t use --date-type.')
         data_type = dialect.column_type (field, opts)
         comment = ''
         if field.is_key ():
@@ -1175,7 +1206,7 @@ def generate_schema (dms_file, opts, dialect):
                 create_index += f' /* declared key, {declared_key.source} */'
             if opts.indexes:
                 add_index (indexname, create_index, f'key {field.name}')
-                if opts.unique and field.is_unique () and data_type == 'TEXT':
+                if opts.unique and field.is_unique () and (data_type == 'TEXT' or data_type.startswith ('VARCHAR')):
                     # POISE trims and uppercases keys before comparing
                     # them, so it wouldn't allow both "ab" and "AB" in a
                     # key that doesn't allow duplicates, but the index
@@ -1372,68 +1403,34 @@ def extract_values (data, schema, opts, dialect, lineno, num_records):
             v = cleaned
         decoded_d = v   # Save it for code prefixes.
         if opts.debug > 4: msg (f'{field.name+":":13} initial v: {v!r}')
-        if field.is_mdy () or field.is_ymd ():
-            # It is a date field.
-            s = v.strip ()
-            if s == '':
-                v = None
-            # POISE stores dates as numeric, with leading spaces, which means that they need zero padded, if they are MDY.  If
-            # not, the year is first so the date won't need to be zero padded.
-            elif field.is_mdy ():
-                if field.length == 6 or field.length == 8:
-                    v = s.zfill (field.length)
-                else:
-                    sys.stderr.write (f'???> Unexpected date length {field.length} in field {field.name} on line number {lineno}\n')
-        # SQL dates are stored as datatype TEXT, so we don't try to convert to numeric those that we know are MDY or
-        # YMD.  There may be fields that weren't entered as /DATE so POISE doesn't know those are dates.  You'll have to look
-        # at the POISE description listings to figure that out from the description of the field.
-        #
-        # See DMS_Field.is_lat_long() for why latitude and longitude aren't converted.
-        if field.is_numeric () and not (field.is_mdy () or field.is_ymd () or field.is_lat_long ()):
-            # Only change v if the conversion to a number succeeds.  If it
-            # does not, what we store depends on the database; see
+        # Convert the text to the value to store.  See dmslis.convert ()
+        # for how each kind of field is converted.  Dates are only converted
+        # to ISO form with --date-type.  There may be fields that weren't
+        # entered as /DATE so POISE doesn't know those are dates.  You'll
+        # have to look at the POISE description listings to figure that out
+        # from the description of the field.  See DMS_Field.is_lat_long()
+        # for why latitude and longitude aren't converted.
+        kind = field_kind (field)
+        text = v
+        v, problem = dmslis.convert (kind, text, field.scale, date_type=opts.date_type, strip_text=opts.strip_text,
+                                     decimal=dialect.decimal_numbers)
+        if problem and problem.what == 'number':
+            msg (f'???> Invalid value "{text}" (data was {orig_d}) for numeric field {field.name}, location {field.location}, length {field.length} in file {dms_file.filename} on line {lineno}, record {num_records}{dms_file.field1_info (values, details=True)} (table name {schema.tablename})')
+            msg ( '???- ', problem.detail)
+            # What we store depends on the database; see
             # Dialect.bad_number_value().
-            n_string = v.strip ()
-            # Numeric fields without data just have blanks (because these
-            # are fixed width fields, so they have to have something),
-            # By the time we get here blanks have been discarded.
-            if n_string == '':
-                v = None
-            else:
-                try:
-                    # The number "-12.23" in an 8 character numeric field
-                    # is stored as "-   12.23".  So, if the first character
-                    # of the value is "-", drop it, trim the spaces, and
-                    # use that.  Remember to multiply by -1!
-                    if n_string[0] == '-':
-                        n_is_neg = True
-                        n_string = n_string[1:].strip ()
-                    else:
-                        n_is_neg = False
-                    n = int (n_string)
-                    if n_is_neg:
-                        n = n * -1
-                    # Only adjust for decimal point if the actual data was
-                    # an integer.
-
-                    # Numbers are stored without the decimal point, so if
-                    # the scale is negative, we need to multiply it the
-                    # scale factor.
-                    if field.scale < 0:
-                        n = dialect.scale_number (n, field.scale)
-                    # If we have gotten to here, we can save the number as the value.
-                    v = n
-                except ValueError as ex:
-                    msg (f'???> Invalid value "{v}" (data was {orig_d}) for numeric field {field.name}, location {field.location}, length {field.length} in file {dms_file.filename} on line {lineno}, record {num_records}{dms_file.field1_info (values, details=True)} (table name {schema.tablename})')
-                    msg ( '???- ', ex)
-                    v = dialect.bad_number_value (v)
-                    if v is None:
-                        msg ( '???- Storing NULL instead.')
-        elif not field.is_numeric () and not field.is_lat_long ():
-            # It is a non-numeric field.  Strip blanks off the end of field, since those were just padding for the fixed width fields in
-            # POISE records.
-            v = v.rstrip ()
-            if v == '': v = None
+            v = dialect.bad_number_value (text)
+            if v is None:
+                msg ( '???- Storing NULL instead.')
+        elif problem and problem.what == 'date_length':
+            sys.stderr.write (f'???> Unexpected date length {field.length} in field {field.name} on line number {lineno}\n')
+        elif problem:
+            msg (f'???> Invalid date "{text}" (data was {orig_d}) for date field {field.name} in file {dms_file.filename} on line {lineno}, record {num_records}{dms_file.field1_info (values, details=True)} (table name {schema.tablename})')
+            msg (f'???- {problem.detail}; storing NULL instead.')
+        if kind in dmslis.DATE_KINDS and not field.is_numeric () and isinstance (v, str):
+            # A date field that POISE doesn't say is numeric is text too.
+            v = v.rstrip () if not opts.strip_text else v.strip ()
+            if v == '' and not opts.strip_text: v = None
         if opts.use_code_prefixes and field.has_code_prefix ():
             # Be sure you understand the implications of using code prefixes.  See the help for '--use-code-prefixes'!
             # If we get this far and the field is numeric, the concatenation will fail because v is a number.

@@ -615,6 +615,44 @@ wait for E3: once the production table has the 23 columns, cron can
 run `new_get_and_load`, which runs the current `new_load_perproc -p`.
 That is the user's decision, and outside this plan.
 
+Phases E3.1 to E3.3 were done on 2026-12-10. `README.rst`'s "Types
+and Conversions" and "Loading Listings" describe them for users.
+What the `onestop` account needs is drafted in this repository's
+`onestop/` (`load_lis`, the `Makefile`, `onestop.sel` and
+`onestop.keys`), ready for Phase E3.4. Tested on a scratch
+PostgreSQL cluster with copies of the `onestop` files:
+`fldstosql` with the `onestop/` options gives `dev_perproc.sql`'s
+table exactly, and `load_lis` and a copy of `new_load_perproc` give
+the same rows from `perproc.lis`, on a first load and on a reload.
+The `example/` regression run gives the same output as before. The
+work differs from the plan in these ways:
+
+- `FIELDS` tuples always have five items, `(column, start, end,
+  kind, scale)`, with a scale of 0 when there is none.
+- The layout also holds `DATE_TYPE` and `STRIP_TEXT`, so a load
+  converts values as the options the table was made with say.
+- `fldstoloader` has `--line-length N`, for a listing that holds
+  more of the record than the last column, and `--listing NAME`.
+  `--mode replace` writes a `DELETE_SQL` as well as the `SQL`.
+- `load_lis` has `--db CONNINFO`, which loads into any database, for
+  testing. Its `-p` and `-d` connect as `new_load_perproc` does.
+- With `--date-type`, a date field that isn't 8 digits long stops the
+  run, since only 8-digit dates can be converted to ISO.
+- With `--strip-text`, a blank text key field is `''`, which is a
+  value, so the line is loaded. Only a key field that is NULL (a blank
+  date or number) leaves the line out.
+- `dmslis.py` reads the whole listing and checks every line's length
+  and key before writing anything, so a bad listing loads nothing.
+- The `_poise` index (E1) is made for `VARCHAR` keys too, so the
+  generated perproc SQL has `idx_perproc_appl_no_poise`, which
+  `dev_perproc.sql` doesn't. The grants aren't generated (see the
+  open questions).
+- In SQLite a number that isn't a number is still stored as its text,
+  as before; only PostgreSQL stores NULL.
+- A field the selection leaves out is skipped in each line, even at
+  the start of the record, since the slices use the `.flds`
+  locations. The `.TRANSFER` check counts left-out fields too.
+
 #### Phase E3.1: Types and conversions
 
 `dmssql.py` stores dates as TEXT in the POISE form (`MMDDYYYY`, zero

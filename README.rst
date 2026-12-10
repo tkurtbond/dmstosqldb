@@ -144,11 +144,21 @@ Programs Provided
   connecting to a database or reading any ``.DTA`` files.  Diagnostic
   messages go to stderr, so the output can be fed directly to
   :cmd:`sqlite3` or :cmd:`psql`.
-* :file:`dmssql.py` — The Python module shared by :cmd:`dmstosqldb`
-  and :cmd:`fldstosql`: reading ``.flds`` files, generating SQL, and
-  decoding ``.DTA`` records.  Everything that differs between SQL
-  databases is in its ``Dialect`` classes, so supporting another
-  database should mostly mean adding another ``Dialect`` subclass.
+* :cmd:`fldstoloader` — Writes a layout module for loading a POISE
+  listing of a ``.DTA`` file into PostgreSQL.  See `Loading
+  Listings`_.
+* :file:`dmssql.py` — The Python module shared by :cmd:`dmstosqldb`,
+  :cmd:`fldstosql` and :cmd:`fldstoloader`: reading ``.flds`` files,
+  generating SQL, and decoding ``.DTA`` records.  Everything that
+  differs between SQL databases is in its ``Dialect`` classes, so
+  supporting another database should mostly mean adding another
+  ``Dialect`` subclass.
+* :file:`dmslis.py` — A standalone module, needing only Python and
+  psycopg, that converts field values and loads listings.
+  :file:`dmssql.py` uses its conversions too.
+* :file:`onestop/` — The loader for listings on the ``onestop``
+  account: :cmd:`load_lis`, its :file:`Makefile`, and its selection
+  and keys files.
 * :cmd:`test_dmstosqldb` — Run the data converter on just the data
   from :file:`example.dta`.
 * :cmd:`process_dtas` — A convenient way to run the data converter on
@@ -336,6 +346,153 @@ with ``--unique``.  The message names all of the key's fields::
 A declared key doesn't make it possible to add a foreign key that
 points at that field (see `Virtual Fields That Look Up Through Keys
 That Allow Duplicates`_).
+
+Types and Conversions
+=====================
+
+By default dates are stored as text in the POISE form (``MMDDYYYY``,
+zero padded, for MDY dates), text fields as ``TEXT`` with trailing
+blanks removed and NULL for a blank field.  These options, off by
+default, change that.  They work with :cmd:`dmstosqldb`,
+:cmd:`fldstosql` and :cmd:`fldstoloader`:
+
+* ``--date-type`` — Store MDY and YMD dates in ISO form
+  (``YYYY-MM-DD``).  In PostgreSQL the columns are ``DATE``.  SQLite
+  has no date type, so there only the values change, to a form
+  SQLite's date functions understand.  A blank date is NULL.  A date
+  that isn't a valid date gets a ``???>`` warning and is stored as
+  NULL.  Only 8-digit dates can be converted, so a date field of
+  another length is an error that stops the run.
+* ``--varchar`` — Make text columns ``VARCHAR(n)``, where ``n`` is
+  the field's length, instead of ``TEXT``.
+* ``--strip-text`` — Strip blanks from both ends of text values, and
+  store a blank text field as ``''`` instead of NULL.
+
+A number field that isn't a number gets a ``???>`` warning, and is
+stored as NULL in PostgreSQL and as its text in SQLite.  All three
+programs convert values with the same
+function, ``convert`` in :file:`dmslis.py`.
+
+Loading Listings
+================
+
+On VMS, a POISE listing of a ``.DTA`` file holds each record, or the
+first part of it, as one line of fixed-width text.  :cmd:`fldstoloader`
+reads a file's ``.flds`` file and writes a *layout*: a Python module
+holding only data, which says where each column is in a line, how to
+convert it, and the SQL that loads it.  :file:`dmslis.py` loads any
+listing given its layout, so loading another file means generating
+another layout, not writing another program.  Only PostgreSQL is
+supported.
+
+For example::
+
+  fldstoloader --date-type --varchar --strip-text \
+      --field-selection onestop.sel --keys onestop.keys \
+      perproc_summary.flds > layouts/perproc_summary.py
+
+writes::
+
+  TABLE = 'perproc_summary'
+  LISTING = 'perproc_summary.lis'
+  LINE_LENGTH = 38
+  DATE_TYPE = True
+  STRIP_TEXT = True
+
+  # (column, start, end, kind, scale): the column's value is in line[start:end].
+  FIELDS = [
+      ('agency_code', 0, 2, 'text', 0),
+      ('appl_status', 2, 26, 'text', 0),
+      ('count', 26, 30, 'number', 0),
+      ('update_date', 30, 38, 'mdy_date', 0),
+  ]
+
+  # upsert, keyed on the key .APPL_STATUS,.UPDATE_DATE declared at onestop.keys line 3.
+  MODE = 'upsert'
+  KEY = ('appl_status', 'update_date')
+  SQL = """INSERT INTO perproc_summary (...) VALUES (...)
+  ON CONFLICT (appl_status, update_date) DO UPDATE SET ..."""
+
+after a header naming the ``.flds`` file and the command that made
+it.  Don't edit a layout: change the options or the ``.flds`` file
+and run :cmd:`fldstoloader` again.  The layout records the type
+options, so a load converts values the same way as the table was
+created.  Use the same field selection, keys and type options with
+``fldstosql -b postgresql --unique`` to make the table, so that the
+table and its loader agree.
+
+* Fields left out by the field selection (see `Leaving Fields Out`_)
+  and virtual fields aren't in the layout.
+* ``LINE_LENGTH`` is the end of the last column, or ``--line-length
+  N`` when the listing holds more of the record than that.  A line of
+  any other length stops the load.
+* ``LISTING`` is the table name followed by ``.lis``, or ``--listing
+  NAME``.
+* When the file has a ``.TRANSFER`` field, the portion of the record
+  VMS transfers, the layout must cover exactly its locations, or
+  :cmd:`fldstoloader` stops.  So a ``.TRANSFER`` lengthened on VMS
+  can't go unnoticed.
+
+Load Modes
+----------
+
+* ``upsert`` — Insert each line, or update the row with the same key:
+  ``INSERT ... ON CONFLICT (key) DO UPDATE``.  It never deletes rows,
+  so it suits files that keep history.  The table needs a unique
+  index on exactly the key's columns, which ``fldstosql --unique``
+  makes.
+* ``replace`` — Delete every row of the table, then insert every
+  line, for files with no unique key or whose listing is all of the
+  data each time.
+
+The default is ``upsert``, keyed on the POISE primary key if it
+doesn't allow duplicates, or else on the first key declared for the
+file with ``--keys`` (see `Declaring Unique Keys`_).  With neither,
+:cmd:`fldstoloader` stops unless ``--mode replace`` is given, so a
+file is never loaded in a mode nobody chose.  It also stops if a key
+field is left out by the field selection.
+
+Before writing anything, the loader reads the whole listing.  It
+stops, loading nothing, if a line has the wrong length or two lines
+have the same key.  A line whose key has no value is left out with a
+``???>`` warning, since PostgreSQL never treats NULLs as equal, and
+it would be inserted again on every load.  A value that can't be
+converted gets a ``???>`` warning naming the line, its key and the
+field, and is stored as NULL.  The whole load is one transaction.
+
+The onestop Account
+-------------------
+
+:file:`onestop/` holds what the ``onestop`` account's :file:`~/src`
+needs: :cmd:`load_lis`, which loads a listing given the name of its
+layout::
+
+  load_lis perproc -d               load dev_perproc.lis into dev_onestop
+  load_lis perproc_summary -p       load perproc_summary.lis into onestop
+  load_lis perproc -d -f other.lis  load other.lis instead
+  load_lis perproc -d -s            show each statement instead of each field
+
+and a :file:`Makefile` that runs :cmd:`fldstoloader` and
+:cmd:`fldstosql` for each file in :file:`../lis`, using
+:file:`onestop.sel` and :file:`onestop.keys`, to make
+:file:`layouts/{name}.py` and :file:`sql/{name}.sql`.  ``make
+dmslis.py`` copies :file:`dmslis.py` from a checkout of this
+repository.  The layouts and the copy of :file:`dmslis.py` are
+committed in :file:`~/src`, so the nightly load needs only Python and
+psycopg, and a changed layout shows up as a diff to review.
+
+To add a file:
+
+1. Run DMSFIELDS on VMS and copy the ``.flds`` file to :file:`~/lis`.
+   Make VMS write the file's listing where the ftp script fetches it.
+2. Add the file's rules to :file:`onestop.sel`, its keys to
+   :file:`onestop.keys`, and its name to ``FILES`` in the
+   :file:`Makefile`, with any extra options, such as ``--mode
+   replace``, in ``LOADER_OPTIONS_name``.
+3. Run ``make`` and review the diff.  Create the table from
+   :file:`sql/{name}.sql` in ``dev_onestop``, and in ``onestop`` when
+   it is ready, with the grants it needs.
+4. Add the file to the ftp script and to :cmd:`get_and_load`.
 
 Limitations
 ===========

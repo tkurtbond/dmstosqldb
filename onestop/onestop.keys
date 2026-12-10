@@ -1,0 +1,3 @@
+# Unique keys that POISE can't express.  See "Declaring Unique Keys"
+# in the dmstosqldb README.rst.
+PERPROC_SUMMARY.DSC .APPL_STATUS,.UPDATE_DATE

@@ -1,0 +1,4 @@
+# Which fields of each file are loaded.  See "Choosing Which Fields
+# Become Columns" in the dmstosqldb README.rst.  The listing of
+# PERPROC.DTA holds the record up to .UPLOAD_DATE (its .TRANSFER).
+PERPROC.DSC stop-after .UPLOAD_DATE

@@ -1,0 +1,140 @@
+#! /usr/bin/env python3
+#> fldstoloader -- write the layout module that dmslis.py uses to load a
+#> listing of a POISE DMS file into PostgreSQL.
+#
+# Run "fldstoloader -h" for help, and see "Loading Listings" in
+# README.rst.
+#
+# A listing holds the first part of each record of a .DTA file, one
+# record per line.  The layout says where each column's field is in a
+# line, how to convert it, and the SQL that loads a line.  It uses the
+# same options as fldstosql, so give both programs the same options (and
+# the same --field-selection and --keys files) and the table and its
+# loader will agree.
+
+import argparse
+import shlex
+import sys
+
+import dmslis
+import dmssql
+
+parser = argparse.ArgumentParser (description='Read the field definitions (.flds file) of a POISE DMS file and write a layout module ' +
+                                  'for loading a listing of it into PostgreSQL with dmslis.py.')
+parser.add_argument ('fields_file', help='A file containing the field descriptions for a POISE DMS file.')
+parser.add_argument ('--output', '-o', dest='output', default=None, help='Write the layout module to OUTPUT instead of stdout.')
+parser.add_argument ('--mode', dest='mode', choices=['upsert', 'replace'], default=None, help='How to load the table.  upsert ' +
+                     'inserts each line, or updates the row with the same key, and never deletes rows.  replace deletes every row, ' +
+                     'then inserts every line.  The default is upsert, keyed on the POISE primary key if it doesn\'t allow duplicates, ' +
+                     'or else on the first key declared with --keys.')
+parser.add_argument ('--listing', dest='listing', default=None, help='The default file name of the listing.  (Default: the table ' +
+                     'name followed by ".lis".)')
+parser.add_argument ('--line-length', dest='line_length', type=int, default=None, help='The length of each line of the listing, ' +
+                     'when it holds more of the record than the last column.  (Default: the end of the last column.)')
+dmssql.add_common_arguments (parser)
+
+args = parser.parse_args ()
+if args.dbms not in (None, 'postgresql'):
+    parser.error ('the loaders only load PostgreSQL databases.')
+dialect = dmssql.get_dialect ('postgresql')
+for (option, value) in [('--use-code-prefixes', args.use_code_prefixes), ('--virtual-linkage', args.virtual_linkages_filename),
+                        ('--partial-graph', args.partial_graph), ('--foreign-keys-file', args.foreign_keys_file)]:
+    if value:
+        parser.error (f'{option} isn\'t supported by fldstoloader.')
+dmssql.check_common_arguments (parser, args, dialect)
+# Messages go to stderr, so they can't end up in the layout.
+dmssql.message_stream = sys.stderr
+
+dms_file = dmssql.read_fields_file (args.fields_file, args, dialect)
+schema = dmssql.generate_schema (dms_file, args, dialect)
+vms_name = dms_file.filename.upper ()
+fields = schema.column_fields ()
+
+# Where each column is in a line.  POISE locations start at 1, and the
+# layout has Python slice positions, which start at 0.
+layout_fields = [(field.name, field.location - 1, field.location - 1 + field.length, dmssql.field_kind (field), field.scale)
+                 for field in fields]
+last_end = max (end for (_, _, end, _, _) in layout_fields)
+line_length = args.line_length or last_end
+if line_length < last_end:
+    dmssql.fatal (f'--line-length {line_length} is shorter than the end of the last column of {schema.tablename}, {last_end}.')
+
+# The .TRANSFER field ("portion of record to transfer") covers what the
+# listing holds, so a .TRANSFER lengthened on VMS can't leave a stale
+# field selection rule.
+all_fields = list (dms_file.fields ()) + [field for (field, reason) in dms_file.left_out.values ()]
+transfer = next ((field for field in all_fields if field.name == 'transfer'), None)
+if transfer:
+    transfer_end = transfer.location - 1 + transfer.length
+    if transfer.location != 1 or transfer_end != line_length:
+        dmssql.fatal (f'.TRANSFER (field #{transfer.number}) of {vms_name} covers locations {transfer.location} to {transfer_end}, but ' +
+                      f'the listing of table {schema.tablename} would cover 1 to {line_length}.  Change the field selection, or ' +
+                      '--line-length, to match.')
+
+# The key: the POISE primary key if it doesn't allow duplicates, or else
+# the first declared key.
+key = None
+primary = next ((field for field in all_fields if 'primary key' in field.flags and field.is_unique ()), None)
+if primary:
+    if primary.name in dms_file.left_out:
+        dmssql.fatal (f'the primary key {primary.name} (field #{primary.number}) of {vms_name} is left out by ' +
+                      f'{dms_file.left_out[primary.name][1]}, so it can\'t key the load.')
+    key = (primary.name,)
+    key_source = f'the POISE primary key {primary.name}'
+elif dms_file.declared_keys:
+    declared = dms_file.declared_keys[0]
+    key = tuple (declared.columns ())
+    key_source = f'the key {declared.text} declared at {declared.source}'
+mode = args.mode or 'upsert'
+if mode == 'upsert' and not key:
+    dmssql.fatal (f'{vms_name} has no POISE primary key that doesn\'t allow duplicates, and no key declared with --keys, so it can\'t ' +
+                  'be loaded with upsert.  Declare a key, or use --mode replace.')
+
+columns = [name for (name, _, _, _, _) in layout_fields]
+insert = (f'INSERT INTO {schema.tablename} ({", ".join (columns)})\n' +
+          f'VALUES ({", ".join (dialect.placeholder (name) for name in columns)})')
+if mode == 'upsert':
+    others = [name for name in columns if name not in key]
+    if others:
+        action = 'DO UPDATE SET ' + ', '.join (f'{name} = excluded.{name}' for name in others)
+    else:
+        action = 'DO NOTHING'
+    sql = insert + f'\nON CONFLICT ({", ".join (key)}) {action}'
+else:
+    sql = insert
+
+out = open (args.output, 'w') if args.output else sys.stdout
+command = ' '.join (shlex.quote (arg) for arg in sys.argv)
+out.write (f'''# Generated by fldstoloader from {args.fields_file} ({vms_name}) with
+#
+#   {command}
+#
+# Don't edit it: change the options, the field selection or keys file, or
+# the .flds file, and run fldstoloader again.  See "Loading Listings" in
+# README.rst.
+
+TABLE = {schema.tablename!r}
+LISTING = {(args.listing or schema.tablename + '.lis')!r}
+LINE_LENGTH = {line_length!r}
+DATE_TYPE = {bool (args.date_type)!r}
+STRIP_TEXT = {bool (args.strip_text)!r}
+
+# (column, start, end, kind, scale): the column's value is in line[start:end].
+FIELDS = [
+''')
+for field in layout_fields:
+    out.write (f'    {field!r},\n')
+out.write (f''']
+
+# {mode}{f", keyed on {key_source}" if key else ""}.
+MODE = {mode!r}
+KEY = {key!r}
+''')
+if mode == 'replace':
+    out.write (f'DELETE_SQL = {f"DELETE FROM {schema.tablename}"!r}\n')
+out.write (f'SQL = """{sql}"""\n')
+if out is not sys.stdout:
+    out.close ()
+
+# With -v, report the --field-selection and --keys lines that weren't used.
+dmssql.report_selection (args)
