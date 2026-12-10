@@ -278,6 +278,56 @@ We leave this as an exercise for the reader.
 * PostgreSQL does not provide a way to turn off global foreign key
   constraint enforcement.
 
+Virtual Fields That Look Up Through Keys That Allow Duplicates
+--------------------------------------------------------------
+
+Each virtual field becomes a foreign key constraint from the field it
+keys on to the foreign file's look-up key.  SQL requires the column a
+foreign key references to be a primary key or to have a unique
+constraint.  POISE has no such rule: a virtual field can look up its
+data through any key of the foreign file, including one that allows
+duplicates.  When it does, POISE just uses the first matching record
+(``FIO___SET_LINK`` calls ``FIO_FIND_KEY`` once, and ``FIO_FIND_KEY``
+returns the first occurrence of the key; see :file:`FIOSETLNK.BAS` and
+:file:`FIOFNDKEY.BAS` in the SPL sources).  That is a look-up, not a
+relationship SQL can enforce:
+
+* PostgreSQL refuses to add the constraint (“there is no unique
+  constraint matching given keys for referenced table”).
+* SQLite3_ accepts it in ``CREATE TABLE``, but once ``PRAGMA
+  foreign_keys = ON`` is in effect, every statement that has to check
+  it, and ``PRAGMA foreign_key_check``, fails with “foreign key
+  mismatch”.
+
+So the program writes those constraints commented out, after a note
+saying why, both in ``CREATE TABLE`` and in the
+``--foreign-keys-file`` statements; for example::
+
+    -- Not added: codes.vcode is a key that allows duplicates, so it can't have
+    -- the unique constraint SQL requires.  (POISE uses the first matching record.)
+    -- , CONSTRAINT fk_example_code_codes_vcode
+    --   FOREIGN KEY (code) REFERENCES codes (vcode) /* for description as desc_by_pk, value as value_by_k1 */
+
+The same is done if the referenced field isn't a key at all.  To find
+out, the program reads the foreign file's ``.flds`` file, which it
+looks for in the same directory as the ``.flds`` file being processed,
+by the name part of the foreign file's VMS file name (ignoring case),
+so ``DUA300:[MPL.TKB.DMSFIELDS.EXAMPLE]CODES.DSC`` is found as
+:file:`codes.flds`.  If it isn't there the constraint is written
+normally, and ``-v`` reports that it couldn't be checked.  The
+virtual linkages file and the graph files still include these
+linkages.
+
+Keys that don't allow duplicates only get unique indexes with
+``--unique``, so without it the remaining constraints can't be
+enforced either: SQLite3_ also reports “foreign key mismatch” for them
+with ``PRAGMA foreign_keys = ON``, and PostgreSQL refuses to add them.
+Use ``--unique`` if you want the foreign keys to work.
+
+Note also that POISE ignores leading spaces and alphabetic case when
+it looks up a key, but SQL comparisons, including foreign key checks,
+are exact, so a join in SQL can miss a match that POISE would find.
+
 PostgreSQL
 ==========
 
@@ -314,17 +364,10 @@ The differences from SQLite3_ are:
   `Foreign Key Constraints`_).  To get approach 1, use
   ``--foreign-keys-file=FILE`` to append ``ALTER TABLE ... ADD
   CONSTRAINT ... NOT VALID`` statements to *FILE*, and run it with
-  :cmd:`psql` after all the tables are loaded.  PostgreSQL also
-  requires the referenced columns to have a unique constraint, so load
-  with ``--unique``.  Even then, virtual fields that look up data
-  through a key that allows duplicates can't become foreign keys (POISE
-  just uses the first matching record).  To catch these, the program
-  looks for the foreign file's ``.flds`` file in the same directory as
-  the ``.flds`` file being processed.  If the foreign field allows
-  duplicates or isn't a key, the ``ALTER TABLE`` statement is written
-  commented out, with a note saying why.  If the foreign ``.flds`` file
-  isn't there, the statement is written normally (``-v`` reports
-  this).
+  :cmd:`psql` after all the tables are loaded.  Load with
+  ``--unique``, since the referenced columns need unique constraints;
+  see `Virtual Fields That Look Up Through Keys That Allow
+  Duplicates`_ for the constraints that can never be added.
 * Tables are dropped with ``DROP TABLE IF EXISTS ... CASCADE``, so a
   table can be reloaded after the ``--foreign-keys-file`` statements
   have been run.  This drops the foreign key constraints that refer to

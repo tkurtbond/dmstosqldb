@@ -553,8 +553,10 @@ def find_foreign_dms_file (dms_file, link_file_name, opts, dialect):
 
 def foreign_key_problem (dms_file, field, foreign_tablename, link_file_key, opts, dialect):
     """Return why the foreign key for virtual FIELD can't be added, or None.
-    PostgreSQL requires the referenced column to have a unique constraint,
-    which a key that allows duplicates never has.  (POISE just uses the
+    SQL requires the referenced column to have a unique constraint, which a
+    key that allows duplicates never has.  (PostgreSQL refuses to add such
+    a constraint; SQLite accepts it, but with "PRAGMA foreign_keys = ON"
+    every statement that has to check it fails with "foreign key mismatch".)  (POISE just uses the
     first matching record when it looks up a virtual field through such a
     key.)"""
     foreign = find_foreign_dms_file (dms_file, field.linkage.link_file_name, opts, dialect)
@@ -569,7 +571,7 @@ def foreign_key_problem (dms_file, field, foreign_tablename, link_file_key, opts
         return f'{foreign_tablename}.{link_file_key} is not a key.'
     if not target.is_unique ():
         return (f'{foreign_tablename}.{link_file_key} is a key that allows duplicates, so it can\'t have\n' +
-                '-- the unique constraint PostgreSQL requires.  (POISE uses the first matching record.)')
+                '-- the unique constraint SQL requires.  (POISE uses the first matching record.)')
     return None
 
 ################################################################################
@@ -679,8 +681,7 @@ def process_virtual_field (schema, field, opts, dialect):
         schema.foreign_keys[constraint_name].destinations.append (field_message)
     else:
         fk = Foreign_Key (constraint_name, link_key, foreign_tablename, link_file_key, field_message)
-        if not dialect.inline_foreign_keys:
-            fk.problem = foreign_key_problem (schema.dms_file, field, foreign_tablename, link_file_key, opts, dialect)
+        fk.problem = foreign_key_problem (schema.dms_file, field, foreign_tablename, link_file_key, opts, dialect)
         schema.foreign_keys[constraint_name] = fk
 
     # Generate partial graph information.
@@ -741,11 +742,13 @@ def create_table_sql (schema, dialect):
         create += f'{field.name} {data_type}{comment}\n'
     for fk in schema.foreign_keys.values ():
         item = ('  ' if first else ', ') + fk.constraint () + ' ' + fk.comment ()
-        if dialect.inline_foreign_keys:
+        if dialect.inline_foreign_keys and not fk.problem:
             first = False
             create += item + '\n'
         else:
             # Can't add them here, so just record them as comments.
+            if fk.problem:
+                create += f'-- Not added: {fk.problem}\n'
             create += ''.join ('-- ' + line + '\n' for line in item.split ('\n'))
     create += ')'
     return create
