@@ -9,7 +9,7 @@
 # Commit the results in ~/src, after reviewing the diff.
 
 # A checkout of the dmstosqldb repository.
-DMSTOSQLDB = $(HOME)/src/dmstosqldb
+DMSTOSQLDB = $(HOME)/dmstosqldb
 
 # The files loaded, named as their .flds files in ../lis.
 FILES = perproc perproc_summary

@@ -765,8 +765,17 @@ On the `onestop` account, with the user's approval:
 - Make `new_load_perproc` the wrapper.
 - Commit them in `~/src`.
 - Drop and recreate the production `perproc` table from the generated
-  SQL, with the grants in `dev_perproc_privs.sql`. It has no rows, so
-  nothing needs to be moved.
+  SQL. It has no rows, so nothing needs to be moved. `onestopout`
+  should get only `SELECT` on it, not the `ALL` that
+  `dev_perproc_privs.sql` grants.
+
+Decided on 2026-12-10: the user cloned this repository into
+`~/dmstosqldb` on `onestop`, which the `Makefile` uses. The production
+table waits until the people who use `onestopout` are ready for the
+new `perproc`. Until then both `perproc` and `perproc_summary` are
+tested in `dev_onestop`, where `perproc_summary` is created from the
+generated SQL with `SELECT` for `onestopout`. The first summary
+listing, `~/perproc_summary.lis`, came from VMS on 2026-12-10.
 
 #### Phase E3.5: Check perproc against the current loader
 
