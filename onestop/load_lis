@@ -7,10 +7,13 @@
 #
 #   load_lis perproc -d            load dev_perproc.lis into dev_onestop
 #   load_lis perproc_summary -p    load perproc_summary.lis into onestop
+#   load_lis perproc -d -f ~/pending/perproc20261210.lis -m ~/processed
+#                                  load it, then move it to ~/processed/2026/12/
 
 import argparse
 import datetime
 import importlib
+import os
 import re
 import sys
 
@@ -30,6 +33,8 @@ def main ():
                        help='load LISTING into the database named by the libpq connection string CONNINFO, for testing')
     parser.add_argument ('-f', dest='data_file', metavar='FILENAME',
                          help='load from FILENAME instead of the layout\'s listing')
+    parser.add_argument ('-m', dest='move_to', metavar='DIR',
+                         help='after a successful load, move the listing, which must be named LAYOUTYYYYMMDD.lis, to DIR/YYYY/MM/')
     parser.add_argument ('-s', dest='show_sql', action='store_true',
                          help='print the SQL statements (with values filled in) instead of the field-by-field debugging output')
     args = parser.parse_args ()
@@ -52,6 +57,10 @@ def main ():
         parser.error ('you must specify either production (-p) or development (-d).')
     if args.data_file is not None:
         data_file = args.data_file
+    if args.move_to is not None:
+        # Check the name before loading, so a load is never left unmoved
+        # because of a bad name.
+        dest_dir = processed_dir (args.layout, data_file, args.move_to, parser)
 
     start = datetime.datetime.now ().strftime ('%Y-%m-%d %H:%M:%S')
     print ('===== %s %s' % (start, '=' * 54))
@@ -63,6 +72,30 @@ def main ():
         except (dmslis.Load_Error, OSError) as e:
             print (f'load_lis: error: {e}; nothing was loaded.', file=sys.stderr)
             sys.exit (1)
+    # Here the load has been committed.
+    if args.move_to is not None:
+        dest = os.path.join (dest_dir, os.path.basename (data_file))
+        try:
+            os.makedirs (dest_dir, exist_ok=True)
+            if os.path.exists (dest):
+                raise FileExistsError (f'{dest} already exists')
+            os.rename (data_file, dest)
+        except OSError as e:
+            print (f'load_lis: error: {data_file} was loaded but not moved: {e}', file=sys.stderr)
+            sys.exit (1)
+        print (f'Moved {data_file} to {dest}')
+
+def processed_dir (layout_name, data_file, move_to, parser):
+    """Return MOVE_TO/YYYY/MM for DATA_FILE, named LAYOUT_NAMEYYYYMMDD.lis."""
+    name = os.path.basename (data_file)
+    m = re.fullmatch (re.escape (layout_name) + r'(\d{4})(\d{2})(\d{2})\.lis', name)
+    if not m:
+        parser.error (f'-m needs a listing named {layout_name}YYYYMMDD.lis, not {name}.')
+    try:
+        datetime.date (*map (int, m.groups ()))
+    except ValueError:
+        parser.error (f'{name} does not hold a valid date.')
+    return os.path.join (os.path.expanduser (move_to), m.group (1), m.group (2))
 
 if __name__ == '__main__':
     main ()

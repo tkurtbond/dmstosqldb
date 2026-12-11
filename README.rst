@@ -471,6 +471,14 @@ layout::
   load_lis perproc_summary -p       load perproc_summary.lis into onestop
   load_lis perproc -d -f other.lis  load other.lis instead
   load_lis perproc -d -s            show each statement instead of each field
+  load_lis perproc -d -f ~/pending/perproc20261210.lis -m ~/processed
+                                    load it, then move it to ~/processed/2026/12/
+
+With ``-m``, the listing must be named :file:`{layout}{YYYYMMDD}.lis`,
+as :cmd:`get_perproc` fetches it, and is moved only after its load is
+committed.  The year and month in its name choose the directory.  A
+listing is never moved over one already there; :cmd:`load_lis` reports
+it and exits 1, leaving the file where it was.
 
 and a :file:`Makefile` that runs :cmd:`fldstoloader` and
 :cmd:`fldstosql` for each file in :file:`../lis`, using
