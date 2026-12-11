@@ -33,7 +33,10 @@ from decimal import Decimal
 #   ymd_date  A date stored as the number YYYYMMDD or YYMMDD.
 #   raw       Kept as it is (latitudes and longitudes; see
 #             DMS_Field.is_lat_long () in dmssql.py).
-KINDS = ('text', 'number', 'mdy_date', 'ymd_date', 'raw')
+#   numeric_text  A field POISE calls numeric that is kept as text, as
+#             it is, with --text-fields or --text-fields-file; a blank
+#             field is None.
+KINDS = ('text', 'number', 'mdy_date', 'ymd_date', 'raw', 'numeric_text')
 DATE_KINDS = ('mdy_date', 'ymd_date')
 
 # Why a field's text couldn't be converted.  WHAT is 'number' (not a
@@ -63,6 +66,8 @@ def convert (kind, text, scale=0, date_type=False, strip_text=False, decimal=Tru
         return (text if text != '' else None), None
     if kind == 'raw':
         return text, None
+    if kind == 'numeric_text':
+        return (text if text.strip () != '' else None), None
     s = text.strip ()
     if s == '':
         # Fixed width fields are blank when they have no value.

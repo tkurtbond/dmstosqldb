@@ -9,8 +9,9 @@ usage: $0 [-p] converter db_name base_directory [converter_args ...]
 converter is the program that reads a field description file and a
 .DTA file and writes the data therein to an SQLite database.
 
-db_name is the path to the SQLite database in which to put the data.
-It does not have to already exist.
+db_name is the path to the SQLite database in which to put the data
+(it does not have to already exist), or with --dbms=postgresql, the
+name, connection string or URI of an existing PostgreSQL database.
 
 base_directory is the path to the directory hierarchy holding the 
 field description files (*.flds) and .DTA files.
@@ -33,15 +34,15 @@ echo base_directory: $base_directory
 shift 3
 ((i = 0))
 # add "| head -3 " after the find for debugging.
-find $base_directory -iname \*.dta -print | sed 's#^\./##' |
-    while read dta_filename
+find "$base_directory" -iname \*.dta -print | sed 's#^\./##' |
+    while IFS= read -r dta_filename
     do
         ((i++))
         echo "Working on file $i, $dta_filename"
-        flds_filename=$(dirname $dta_filename)/$(basename $dta_filename .dta).flds
-        [[ -e $flds_filename ]] || {
+        flds_filename=$(dirname "$dta_filename")/$(basename "$dta_filename" .dta).flds
+        [[ -e "$flds_filename" ]] || {
             echo '***> ' $dta_filename has no matching $flds_filename, skipping
             continue
         }
-        $converter "$@" $db_name $flds_filename $dta_filename 
+        "$converter" "$@" "$db_name" "$flds_filename" "$dta_filename"
     done

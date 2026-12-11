@@ -121,6 +121,10 @@ for data in dmssql.dta_records (args.data_file, dms_file):
         print (f'???> IntegrityError on data from line {lineno}, record {num_records} dms file {dms_file.filename}{key_info}{dms_file.field1_info (values)}')
         print (f'???- values: {values}')
         print ( '???- ', ex)
+    # Each savepoint's lock is held until the transaction ends, so
+    # commit now and then to keep from running out of shared memory.
+    if use_savepoints and args.commit_every > 0 and num_records_processed % args.commit_every == 0:
+        con.commit ()
 
 con.commit ()
 

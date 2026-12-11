@@ -352,7 +352,8 @@ Types and Conversions
 
 By default dates are stored as text in the POISE form (``MMDDYYYY``,
 zero padded, for MDY dates), text fields as ``TEXT`` with trailing
-blanks removed and NULL for a blank field.  These options, off by
+blanks removed and NULL for a blank field, and numeric fields as
+numbers.  These options, off by
 default, change that.  They work with :cmd:`dmstosqldb`,
 :cmd:`fldstosql` and :cmd:`fldstoloader`:
 
@@ -367,8 +368,30 @@ default, change that.  They work with :cmd:`dmstosqldb`,
   the field's length, instead of ``TEXT``.
 * ``--strip-text`` — Strip blanks from both ends of text values, and
   store a blank text field as ``''`` instead of NULL.
+* ``--text-fields FIELD,...`` — Store the numeric fields listed as
+  ``TEXT``, as they are (leading blanks and all), in every file that
+  has them, instead of converting them to numbers.  A blank field is
+  NULL.  This is for fields POISE calls numeric that aren't numbers:
+  overlays of several fields with blanks between the parts, and
+  identifiers that sometimes have letters.  Give field names, with or
+  without the dot; it may be given more than once.
+* ``--text-fields-file FILE`` — The same, for particular files: each
+  line gives a VMS file name, matched as for ``--field-selection``,
+  then a comma separated list of fields, by name or number::
 
-A number field that isn't a number gets a ``???>`` warning, and is
+    # VMS file                      fields
+    DUA1:[MINES.DEEP]CODETR.DSC     .NUMERIC_NO
+
+  A field that doesn't exist is an error.  With ``-v`` each field
+  stored as text is reported, and so is a date or text field named in
+  the file, which is left alone.
+
+``.LATITUDE`` and ``.LONGITUDE`` are always kept as text, as they
+are, since they are overlays of degree, minute and second fields that
+are rarely zero padded.
+
+A number field that isn't a number, and isn't one of those, gets a
+``???>`` warning, and is
 stored as NULL in PostgreSQL and as its text in SQLite.  All three
 programs convert values with the same
 function, ``convert`` in :file:`dmslis.py`.
@@ -784,7 +807,14 @@ The differences from SQLite3_ are:
   ``--foreign-keys-file`` statements after reloading.
 * With ``--unique``, or when the file has declared keys, each
   ``INSERT`` is protected by a savepoint.  A duplicate key then rejects
-  only that record instead of aborting the whole load.
+  only that record instead of aborting the whole load.  PostgreSQL
+  holds a lock for each savepoint until the transaction ends, so a
+  large file in one transaction runs out of shared memory ("out of
+  shared memory", with a hint to raise ``max_locks_per_transaction``).
+  So :cmd:`dmstosqldb` commits every 10,000 records;
+  ``--commit-every N`` changes that, and ``--commit-every 0`` commits
+  only at the end.  A load that stops partway then leaves the records
+  committed before it in the table.
 
 .. _PostgreSQL: https://www.postgresql.org/
 .. _psycopg: https://www.psycopg.org/

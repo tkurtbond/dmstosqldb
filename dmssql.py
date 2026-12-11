@@ -69,7 +69,7 @@ class Dialect:
         kind = field_kind (field)
         if opts.date_type and kind in dmslis.DATE_KINDS and self.has_date_type:
             return 'DATE'
-        if opts.varchar and kind in ('text', 'raw') and not (opts.use_code_prefixes and field.has_code_prefix ()):
+        if opts.varchar and kind in ('text', 'raw', 'numeric_text') and not (opts.use_code_prefixes and field.has_code_prefix ()):
             # A code prefix would make the value longer than the field.
             return f'VARCHAR({field.length})'
         return self.base_column_type (field, opts)
@@ -119,7 +119,7 @@ class SQLiteDialect (Dialect):
 
     def base_column_type (self, field, opts):
         # SQLite wants dates to be stored as datatype TEXT.
-        if field.is_numeric () and not (field.is_mdy () or field.is_ymd () or field.is_lat_long ()):
+        if field.is_numeric () and not (field.is_mdy () or field.is_ymd () or field.is_numeric_text ()):
             if field.scale < 0:
                 return 'REAL'
             else:
@@ -173,7 +173,7 @@ class PostgreSQLDialect (Dialect):
         return f'%({name})s'
 
     def base_column_type (self, field, opts):
-        if field.is_numeric () and not (field.is_mdy () or field.is_ymd () or field.is_lat_long ()):
+        if field.is_numeric () and not (field.is_mdy () or field.is_ymd () or field.is_numeric_text ()):
             if opts.use_code_prefixes and field.has_code_prefix ():
                 return 'TEXT'   # The code prefix makes the value a string.
             if field.scale < 0:
@@ -244,6 +244,10 @@ def add_common_arguments (parser, virtual_linkage_default=None):
     parser.add_argument ('--debug', '-d', dest='debug', action='count', default=0, help='Use debug output.  Repeat for more debugging output.')
     parser.add_argument ('--unique', '-u', dest='unique', action='store_true', help='Add uniqueness constraints for "no duplicates" keys.  ' +
                          'Text keys also get a unique index on the value trimmed and uppercased, as POISE compares keys.')
+    parser.add_argument ('--commit-every', dest='commit_every', type=int, default=10000, metavar='N',
+                         help='PostgreSQL with savepoints (--unique or declared keys): commit every N records '
+                         '(default %(default)s; 0 commits only at the end).  Each savepoint holds a lock '
+                         'until the transaction ends, so a large file in one transaction runs out of shared memory.')
     parser.add_argument ('--whole-rec', '-w', dest='whole_rec', action='store_true', help='Include .WHOLE_REC fields, which by tradition are ' +
                          'overlays that cover the entire record and are only used for copying quickly from one file to another file with ' +
                          'exactly the same fields, and so are not useful.')
@@ -287,6 +291,12 @@ def add_common_arguments (parser, virtual_linkage_default=None):
     parser.add_argument ('--keys', '-k', dest='keys_file', default=None, metavar='FILE', help='Read unique keys that POISE doesn\'t ' +
                          'know about, including keys made of several fields, from FILE.  Each gets a unique index.')
     # Types and conversions.  See "Types and Conversions" in README.rst.
+    parser.add_argument ('--text-fields', dest='text_fields', action='append', default=[], metavar='FIELD,...', help='Store the ' +
+                         'numeric fields listed as text, as they are, in every file that has them, instead of converting them to ' +
+                         'numbers.  For overlays and identifiers that hold blanks or letters.  May be given more than once.')
+    parser.add_argument ('--text-fields-file', dest='text_fields_file', default=None, metavar='FILE', help='Read which numeric ' +
+                         'fields of which files to store as text from FILE: on each line a VMS file name, then a comma separated list ' +
+                         'of fields.')
     parser.add_argument ('--date-type', dest='date_type', action='store_true', help='Store MDY and YMD dates in ISO form ' +
                          '(YYYY-MM-DD), in DATE columns for PostgreSQL.  A date that isn\'t valid is stored as NULL.')
     parser.add_argument ('--varchar', dest='varchar', action='store_true', help='Make text columns VARCHAR(n), where n is the ' +
@@ -317,12 +327,22 @@ def check_common_arguments (parser, opts, dialect):
     opts.command_line_selection = Field_Selection (rules) if rules else None
     fields_files = getattr (opts, 'fields_files', None) or [opts.fields_file]
     opts.command_line_fields_files = {os.path.abspath (f) for f in fields_files}
-    if opts.strict_short_names and not (opts.field_selection or opts.keys_file):
-        parser.error ('--strict-short-names is only useful with --field-selection or --keys.')
+    if opts.strict_short_names and not (opts.field_selection or opts.keys_file or opts.text_fields_file):
+        parser.error ('--strict-short-names is only useful with --field-selection, --keys, or --text-fields-file.')
     if opts.strict_short_names and not os.path.isdir (opts.strict_short_names):
         parser.error (f'--strict-short-names: {opts.strict_short_names} is not a directory.')
     opts.selection_file = Selection_File (opts.field_selection) if opts.field_selection else None
     opts.keys = Keys_File (opts.keys_file) if opts.keys_file else None
+    opts.text_fields_names = set ()
+    try:
+        for value in opts.text_fields:
+            for (kind, name, text) in parse_field_refs (value):
+                if kind != 'name':
+                    parser.error (f'--text-fields: give field names, not numbers ({text}), since it applies to every file.')
+                opts.text_fields_names.add (name)
+    except ValueError as e:
+        parser.error (f'--text-fields: {e}')
+    opts.text_fields_lines = Text_Fields_File (opts.text_fields_file) if opts.text_fields_file else None
 
 ################################################################################
 ### Names
@@ -483,6 +503,7 @@ class DMS_Field:                # Information about a POISE DMS field.
         self.flags = set (flags)       # Other information about the field.
         self.linkage = linkage         # Information about linkage in a virtual field.
         self.code_prefix = code_prefix # Code Prefix for field, or None
+        self.as_text = False           # Keep a numeric field as text?  See --text-fields.
     def __str__ (self):
         return f'DMS_Field(number={self.number},name="{self.name}",location={self.location},length={self.length},scale={self.scale},flags={self.flags},linkage={self.linkage},code_prefix={self.code_prefix})'
     def __repr__ (self):
@@ -510,6 +531,12 @@ class DMS_Field:                # Information about a POISE DMS field.
         # value that was erroneously entered as minutes and seconds only.
         # So don't declare them as numbers or convert them, use TEXT instead.
         return self.name == 'latitude' or self.name == 'longitude'
+    def is_numeric_text (self):
+        # A field POISE calls numeric that is stored as text: latitude and
+        # longitude, and the fields given by --text-fields and
+        # --text-fields-file, such as overlays of several fields that have
+        # blanks in the middle.
+        return self.is_lat_long () or self.as_text
     def is_unused (self):
         # Unused fields, which are reserved for future use, have
         # location of 1 and a length of 0.
@@ -528,6 +555,8 @@ def field_kind (field):
         return 'ymd_date'
     if field.is_lat_long ():
         return 'raw'
+    if field.as_text and field.is_numeric ():
+        return 'numeric_text'
     if field.is_numeric ():
         return 'number'
     return 'text'
@@ -830,6 +859,52 @@ class Keys_File (Per_File_Lines):
         """Return the keys for the file VMS_NAME, each (refs, text, source)."""
         return [(refs, text, entry.source) for entry in self.entries_for (vms_name, opts) for (refs, text) in entry.value]
 
+class Text_Fields_File (Per_File_Lines):
+    """A --text-fields-file: a VMS file name, then a comma separated list
+    of numeric fields to store as text."""
+    description = 'text fields file'
+    expected = 'a file name and fields'
+    unused = 'the text fields for {} were not used.'
+
+    def parse (self, rest, where):
+        try:
+            return parse_field_refs (rest)
+        except ValueError as e:
+            fatal (f'{where}: {e}')
+
+    def refs_for (self, vms_name, opts):
+        """Return the field references for the file VMS_NAME, each (ref, source)."""
+        return [(ref, entry.source) for entry in self.entries_for (vms_name, opts) for ref in entry.value]
+
+def mark_text_fields (fields_file, vms_name, lines, fields, opts, foreign):
+    """Set as_text on the FIELDS that --text-fields and --text-fields-file
+    say to store as text.  LINES are (number, name, parts) for every line
+    of the .flds file."""
+    names = getattr (opts, 'text_fields_names', None) or set ()
+    lines_file = getattr (opts, 'text_fields_lines', None)
+    if not names and not lines_file:
+        return
+    by_number = {field.number: field for field in fields}
+    chosen = {}                 # field number -> source
+    for (number, name, parts) in lines:
+        if name in names:
+            chosen.setdefault (number, 'command line')
+    if lines_file:
+        find = field_finder (fields_file, vms_name, [(number, name) for (number, name, parts) in lines])
+        for (ref, source) in lines_file.refs_for (vms_name, opts):
+            chosen.setdefault (lines[find (ref, source)][0], source)
+    for (number, source) in chosen.items ():
+        field = by_number.get (number)
+        if field is None:
+            continue            # Left out, so it doesn't matter.
+        if not field.is_numeric () or field.is_mdy () or field.is_ymd () or field.is_lat_long ():
+            if not foreign and opts.verbose > 0 and source != 'command line':
+                msg (f'???> {source}: {field.name} of {vms_name.upper ()} is not a plain numeric field, so storing it as text changes nothing.')
+            continue
+        field.as_text = True
+        if not foreign and opts.verbose > 0:
+            msg (f'---> Storing numeric field {field.name} (field #{number}) as text ({source})')
+
 class Declared_Key:
     """A unique key from a --keys file: FIELDS are its DMS_Fields, in
     order, TEXT is how the keys file wrote it, and SOURCE is where."""
@@ -885,7 +960,7 @@ def report_selection (opts):
     """With -v, report the lines of the --field-selection and --keys files
     that weren't used."""
     if opts.verbose > 0:
-        for lines_file in (opts.selection_file, opts.keys):
+        for lines_file in (opts.selection_file, opts.keys, getattr (opts, 'text_fields_lines', None)):
             if lines_file:
                 lines_file.report ()
 
@@ -946,6 +1021,7 @@ def read_fields_file (fields_file, opts, dialect, foreign=False):
         fields.append (field)
     # We want the original filename, since that may help us figure out
     # what the table name should be.
+    mark_text_fields (fields_file, filename, lines, fields, opts, foreign)
     dms_file = DMS_File (filename, record_length, fields)
     # Remember where it came from, so we can find the .flds files of
     # the files its virtual fields refer to.
