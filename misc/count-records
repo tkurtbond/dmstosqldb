@@ -3,7 +3,15 @@ if [[ -n $1 ]]
 then
     log_file="$1"
 else
-    log_dir=/Volumes/MHSTWork/work/specific
+    # The SIS data has PII, so it is kept only in the encrypted container
+    # mounted at $MHSTWORK (default /run/media/tkb/MHSTWork).  Refuse to run
+    # unless the container is mounted there.
+    mhst_work=${MHSTWORK:-/run/media/tkb/MHSTWork}
+    mountpoint -q "$mhst_work" || {
+        echo 1>&2 "$0: $mhst_work is not mounted; open and mount the encrypted container first."
+        exit 1
+    }
+    log_dir=$mhst_work/work/specific
     log_file=$(ls $log_dir/process_sis_dtas_*.log | sort -r | head -1)
 fi
 

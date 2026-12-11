@@ -2,7 +2,15 @@
 # check_linkage -- Find all the virtual fields that use field numbers in specifying linkage information, and pass them to explain_linkage.
 # Hint: there were some, but Hayes is going to fix them!
 dir=$(dirname $0)
-find /Volumes/MHSTWork/data/specific \
+# The SIS data has PII, so it is kept only in the encrypted container
+# mounted at $MHSTWORK (default /run/media/tkb/MHSTWork).  Refuse to run
+# unless the container is mounted there.
+mhst_work=${MHSTWORK:-/run/media/tkb/MHSTWork}
+mountpoint -q "$mhst_work" || {
+    echo 1>&2 "$0: $mhst_work is not mounted; open and mount the encrypted container first."
+    exit 1
+}
+find "$mhst_work"/data/specific \
      -type f -name \*.flds -exec grep -H -e virtual \{\} + | # find virtual fields, prefixing their field definitions with the .dta name.
     sed -E 's#^([^:]+):(.+)$#\1|\2#' | grep -E ',K?[0-9]+' |   # Change the ":" ending the filename to a "|" and find linkage info with field numbers.
     $dir/explain_linkage

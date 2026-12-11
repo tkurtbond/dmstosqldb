@@ -97,7 +97,7 @@ for line in sys.stdin:
         else:
             tables[foreign_table] = set ([link_file_key])
     else:
-        sys.exit (f'{sys.argv[0]}\: fatal error: invalid line type on line {lineno}: {line_type}')
+        sys.exit (f'{sys.argv[0]}: fatal error: invalid line type on line {lineno}: {line_type}')
 
 for table in tables:
     label = generate_table_label (table, tables[table])

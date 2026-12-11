@@ -2,6 +2,14 @@
 #> check_filenames -- Extract all the filespecs from .flds files and pass them to check_filenames1 to see if any are duplicated.
 # Hint: There are some.
 dir=$(dirname $0)
-find /Volumes/MHSTWork/data/specific \
+# The SIS data has PII, so it is kept only in the encrypted container
+# mounted at $MHSTWORK (default /run/media/tkb/MHSTWork).  Refuse to run
+# unless the container is mounted there.
+mhst_work=${MHSTWORK:-/run/media/tkb/MHSTWork}
+mountpoint -q "$mhst_work" || {
+    echo 1>&2 "$0: $mhst_work is not mounted; open and mount the encrypted container first."
+    exit 1
+}
+find "$mhst_work"/data/specific \
      -type f -name \*.flds -exec head -n1 \{\} \; |
     $dir/check_filenames1
