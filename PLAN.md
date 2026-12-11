@@ -786,6 +786,42 @@ compare them row by row with `except` in both directions. Compare the
 insert to upsert. Then load `dev_onestop` with `load_lis` and check
 it for a few nights before `-p` uses it.
 
+Progress on 2026-12-11: VMS now writes dated listings,
+`perprocYYYYMMDD.lis` and `perproc_summaryYYYYMMDD.lis` (no underscore
+before the date), instead of `perproc.lis`, so the old cron job had
+failed nightly. These are committed in `~/src` on `onestop`:
+
+- `get_perproc` (an expect script, replacing
+  `new_get_permit_process`) lists each pattern on mplvax
+  (172.22.1.22) with `nlist PATTERN;*`, fetches the newest version of
+  each file into `~/pending` as `name.part`, and renames it when the
+  server replies 226. Only then does it delete every version of the
+  file on VMS by name: a delete without a version removes only the
+  newest, and `nlist` without `;*` doesn't show versions. No files
+  for a pattern is a warning, not an error.
+- `load_lis -m DIR` moves a loaded `LAYOUTYYYYMMDD.lis` to
+  `DIR/YYYY/MM/` after the load is committed, never over a file
+  already there. The name is checked before loading. `load_lis -q`
+  prints only warnings and the count of lines loaded (`dmslis.load`
+  takes `quiet`).
+- `new_get_and_load -p|-d` runs `get_perproc`, then loads each
+  listing in `~/pending` with `load_lis -q -m ~/processed`, oldest
+  first. If one fails, the later listings of that layout stay in
+  `~/pending`, so an older listing is never loaded over a newer one.
+  Each run's output goes to
+  `~/log/YYYY/MM/get_and_load-YYYYMMDD-HHMMSS.log`, and one status
+  line to the standard output.
+
+Tested by hand with `-d`: the 12-09 and 12-10 perproc listings and the
+12-10 summary listing were loaded into `dev_onestop` and moved to
+`~/processed/2026/12/`. An early 12-09 summary listing, with dates as
+`YYYY-MM-DD` (40-character lines), failed its line-length check and
+was deleted by the user. Since 2026-12-11, cron runs
+`~/src/new_get_and_load -d` at 17:00, so the nightly loads into
+`dev_onestop` are what remains of this phase. The old crontab is in
+`~/crontab.save.2026-12-11`. Production still waits on the people
+who use `onestopout`.
+
 #### Phase E3.6: Add perproc_summary
 
 These are the steps for adding any file, with perproc_summary first:
@@ -796,8 +832,9 @@ These are the steps for adding any file, with perproc_summary first:
    and its name, and `--mode` if it needs one, to the `Makefile`.
 3. Run `make`, then create the table from the generated SQL in
    `dev_onestop`, and in `onestop` when it is ready.
-4. Add the file to the ftp expect script `new_get_permit_process` and
-   to `get_and_load`.
+4. Add the file's pattern, such as `perproc_summary2*.lis`, to the
+   list in `~/src/get_perproc`. `new_get_and_load` loads any
+   `LAYOUTYYYYMMDD.lis` in `~/pending` with no change.
 
 For perproc_summary that means no rules if the listing holds the whole
 record, `PERPROC_SUMMARY.DSC .APPL_STATUS,.UPDATE_DATE` in
@@ -816,9 +853,13 @@ conversions are already tested with E3.1a.
   be generated for each table too?
 - What will the perproc_summary listing contain: the whole 50-byte
   record, or the 38 bytes of its fields? The layout's line length
-  must match.
+  must match. Answered 2026-12-11: 38 bytes, with dates as
+  `MMDDYYYY`.
 - Should the ftp expect script loop over a list of files, so step 4 of
-  E3.6 touches only `get_and_load`?
+  E3.6 touches only `get_and_load`? Answered 2026-12-11:
+  `get_perproc` loops over a list of patterns, so a new file means
+  adding its pattern there and its layout to `~/src/layouts`;
+  `new_get_and_load` picks up any `LAYOUTYYYYMMDD.lis` by itself.
 
 ### Enhancement E4: Declaring unique keys
 
