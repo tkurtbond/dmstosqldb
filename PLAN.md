@@ -791,6 +791,18 @@ SELECT ON TABLES TO onestopout`: a table `onestop` creates, such as
 the recreated production `perproc` or `perproc_summary`, gives
 `onestopout` `SELECT` with no grant by hand.
 
+Changed on 2026-12-11 (commit `27f92de` in `~/src`): in the
+`Makefile`, the layouts now depend on `dmslis.py` and on
+`$(DMSTOSQLDB)/fldstoloader`, so a `make` that remakes the layouts
+also brings `dmslis.py` up to date, and a new `dmslis.py` or
+`fldstoloader` remakes them. A layout can use a kind the older
+`dmslis.py` lacks, such as E5's `numeric_text`, and the cron load
+would then fail. `dmslis.py` is copied only when it differs, so its
+time changes only with its contents, and through a temporary file,
+because cron runs the files in `~/src` as they are. The committed
+copy of `dmslis.py` stays: a `make install` of dmstosqldb (E6) can't
+change what cron runs until the user remakes and commits it.
+
 #### Phase E3.5: Check perproc against the current loader
 
 Load the same `perproc.lis` with the current loader and with
@@ -998,6 +1010,80 @@ the user wants.
   point at it? Today `foreign_key_problem` refuses keys that allow
   duplicates, even if they are declared unique.
 
+### Enhancement E5: Numeric fields stored as text
+
+Lets the user store numeric fields that hold non-numeric data as text,
+so the data is kept in PostgreSQL as well as SQLite.
+
+#### E5 Background
+
+Loading the whole SIS export (in SIS-data, 2026-12-11) found invalid
+values in numeric fields, mostly in overlay and identifier fields:
+`.CASE_NO_SEQ`, with letters and a capital O in old case numbers,
+`.REG`, and `DEEP:CODETR.DSC .NUMERIC_NO`. SQLite stores the text
+anyway, by manifest typing; PostgreSQL can't. A value PostgreSQL can't
+store is now stored as `NULL`, with the warning
+`???- Storing NULL instead.`
+
+#### E5 Design and status
+
+Done on 2026-12-11 (commit `04eae92`), at the user's choice of
+keeping the values as text over cleaning them:
+
+- `--text-fields FIELD,...` names fields to store as text in every
+  file; `--text-fields-file FILE` names them per file, in the lines
+  of `--field-selection` (`Text_Fields_File`, a `Per_File_Lines`).
+- The fields get the new kind `numeric_text` in `dmslis.py`: kept as
+  they are, blank as `NULL`. Their columns are text in both
+  databases. A file entry that isn't a plain numeric field is
+  fatal; with `-v` each field stored as text is reported.
+- Latitude and longitude fields already behaved this way;
+  `is_numeric_text()` covers both.
+
+In SIS-data, `--text-fields=reg,case_no_seq` and
+`sis-text-fields.txt` leave 3 invalid values in the whole export
+(two `.SSN`, one `.ZIP`), which PostgreSQL stores as `NULL`.
+
+### Enhancement E6: `make install`
+
+Done on 2026-12-11 (commit `826289d`), and installed in `~/.local` on
+the development machine. `make install` puts `dmstosqldb`,
+`fldstosql`, `fldstoloader`, `complete_graph` and `process_dtas`,
+with `dmssql.py` and `dmslis.py`, in `$(LIBEXECDIR)/dmstosqldb`,
+because the programs import the modules from their own directory,
+and relative symbolic links to the programs in `$(BINDIR)`; Python
+follows the link to find the modules. The variables are uppercase,
+at the user's choice: `PREFIX` (default `~/.local`), `EXEC_PREFIX`,
+`BINDIR`, `LIBEXECDIR`, `INSTALL` and `DESTDIR`. `make uninstall`
+removes what it installed. The `misc` and `onestop` scripts aren't
+installed. SIS-data's scripts now use the installed programs on
+`PATH`, or else `../dmstosqldb` (SIS-data `4745f24`).
+
+Rejected: copying the modules into Python's user site-packages, whose
+path changes with each Python version, and packaging with
+`pyproject.toml` and pip or pipx, which needs a package layout.
+
+On `onestop`, cron runs `~/src` by absolute paths with the committed
+`dmslis.py`, and cron's `PATH` lacks `~/.local/bin`, so nothing there
+uses an install; see E3.4.
+
 ## Bug Fixes
 
-None yet.
+### Bug B1: PostgreSQL loads with savepoints run out of locks
+
+Found on 2026-12-11, loading the SIS export with `--unique`: a file
+of 354,374 records failed with `out of shared memory` (hint:
+`max_locks_per_transaction`). Each record is inserted inside a
+savepoint, so a duplicate key rolls back alone, and each savepoint
+holds a lock until the transaction ends.
+
+Fixed the same day (commit `04eae92`): `--commit-every N` (default
+10000) commits every N records when savepoints are in use. The whole
+SIS export then loaded into PostgreSQL with `--unique` in 15 m 47 s,
+with 15,081 duplicate keys left out and no tracebacks.
+
+### Bug B2: `process_dtas` and unusual file names
+
+`process_dtas` read file names without `read -r` and used them
+unquoted, so a backslash or space in a path broke it. Fixed on
+2026-12-11 (commit `04eae92`).
