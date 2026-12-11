@@ -35,8 +35,11 @@ def main ():
                          help='load from FILENAME instead of the layout\'s listing')
     parser.add_argument ('-m', dest='move_to', metavar='DIR',
                          help='after a successful load, move the listing, which must be named LAYOUTYYYYMMDD.lis, to DIR/YYYY/MM/')
-    parser.add_argument ('-s', dest='show_sql', action='store_true',
+    output = parser.add_mutually_exclusive_group ()
+    output.add_argument ('-s', dest='show_sql', action='store_true',
                          help='print the SQL statements (with values filled in) instead of the field-by-field debugging output')
+    output.add_argument ('-q', dest='quiet', action='store_true',
+                         help='print neither, only warnings and the number of lines loaded')
     args = parser.parse_args ()
     if not re.fullmatch (r'[a-z0-9_]+', args.layout):
         parser.error (f'{args.layout} is not the name of a layout.')
@@ -68,7 +71,7 @@ def main ():
     # Leaving the "with" commits, or rolls back if there was an error.
     with psycopg.connect (**connect) as conn:
         try:
-            dmslis.load (layout, conn, data_file, show_sql=args.show_sql)
+            dmslis.load (layout, conn, data_file, show_sql=args.show_sql, quiet=args.quiet)
         except (dmslis.Load_Error, OSError) as e:
             print (f'load_lis: error: {e}; nothing was loaded.', file=sys.stderr)
             sys.exit (1)

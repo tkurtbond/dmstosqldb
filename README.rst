@@ -471,6 +471,7 @@ layout::
   load_lis perproc_summary -p       load perproc_summary.lis into onestop
   load_lis perproc -d -f other.lis  load other.lis instead
   load_lis perproc -d -s            show each statement instead of each field
+  load_lis perproc -d -q            show neither, only warnings and the count
   load_lis perproc -d -f ~/pending/perproc20261210.lis -m ~/processed
                                     load it, then move it to ~/processed/2026/12/
 

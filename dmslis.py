@@ -185,13 +185,14 @@ def read_listing (layout, path, out=sys.stdout):
             rows.append ((lineno, values))
     return rows
 
-def load (layout, conn, path, show_sql=False, out=sys.stdout):
+def load (layout, conn, path, show_sql=False, quiet=False, out=sys.stdout):
     """Load the listing PATH into LAYOUT.TABLE through the psycopg
     connection CONN.  Everything is checked before anything is written.
     The caller commits, or rolls back if this raises an exception.
 
     Prints each line's values, or with SHOW_SQL each statement with its
-    values filled in, to OUT."""
+    values filled in, to OUT.  With QUIET it prints neither, only the
+    warnings and the count of lines loaded."""
     rows = read_listing (layout, path, out)
     if show_sql:
         import psycopg
@@ -207,7 +208,7 @@ def load (layout, conn, path, show_sql=False, out=sys.stdout):
         for (lineno, values) in rows:
             if show_sql:
                 show (layout.SQL, values)
-            else:
+            elif not quiet:
                 print (f'Line # {lineno}:', file=out)
                 for (column, *_) in layout.FIELDS:
                     print (f'{column:>{width}}: |{values[column]}|', file=out)
