@@ -44,6 +44,39 @@ example database.
    The programs were developed under macOS, but should be easy to run
    on any Unix, Linux, or BSD.
 
+Installing
+==========
+
+The programs can be run from the checkout, as :file:`./dmstosqldb`
+and so on, or installed with::
+
+    make install
+
+which puts them in :file:`~/.local`.  Install them elsewhere with the
+usual variables::
+
+    make install PREFIX=/usr/local
+    make install BINDIR=~/bin LIBEXECDIR=~/lib
+    make install DESTDIR=/tmp/stage PREFIX=/usr/local
+
+``make uninstall``, with the same variables, removes them again.
+
+:cmd:`dmstosqldb`, :cmd:`fldstosql`, :cmd:`fldstoloader`,
+:cmd:`complete_graph` and :cmd:`process_dtas` go, with the modules
+:file:`dmssql.py` and :file:`dmslis.py`, in
+:file:`{LIBEXECDIR}/dmstosqldb` (by default
+:file:`~/.local/libexec/dmstosqldb`), because the programs import the
+modules from their own directory.  :file:`{BINDIR}` (by default
+:file:`~/.local/bin`) gets a relative symbolic link to each program;
+Python follows the link to find the modules.  The scripts in
+:file:`misc` and :file:`onestop` are not installed.
+
+:file:`{BINDIR}` must be on your ``PATH``, ahead of any other copy.
+Programs run from :cmd:`cron` get a minimal ``PATH`` without
+:file:`~/.local/bin`, so call them there by their full path, or set
+``PATH`` in the script or the crontab.  After changing the checkout,
+run ``make install`` again, or the installed copy will be out of date.
+
 Example Files
 =============
 
