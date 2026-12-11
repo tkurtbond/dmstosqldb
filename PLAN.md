@@ -777,6 +777,20 @@ tested in `dev_onestop`, where `perproc_summary` is created from the
 generated SQL with `SELECT` for `onestopout`. The first summary
 listing, `~/perproc_summary.lis`, came from VMS on 2026-12-10.
 
+Privileges, fixed on 2026-12-11: `perproc` in both `onestop` and
+`dev_onestop` had `ALL` for `onestopout`, from
+`dev_perproc_privs.sql`. The user revoked it and granted `SELECT`, so
+`onestopout` now has only `SELECT` on every table in both databases,
+with `CONNECT` on the database and `USAGE`, not `CREATE`, on `public`.
+`~/src/dev_perproc_privs.sql`, which despite its name targets
+`onestop`, now grants `SELECT` (commit `afe33b1`). The existing
+default privileges covered only tables made by `postgres`, so both
+databases now also have
+`ALTER DEFAULT PRIVILEGES FOR ROLE onestop IN SCHEMA public GRANT
+SELECT ON TABLES TO onestopout`: a table `onestop` creates, such as
+the recreated production `perproc` or `perproc_summary`, gives
+`onestopout` `SELECT` with no grant by hand.
+
 #### Phase E3.5: Check perproc against the current loader
 
 Load the same `perproc.lis` with the current loader and with
@@ -850,7 +864,9 @@ conversions are already tested with E3.1a.
   `onestop.keys`.
 - Should `fldstosql`'s generated SQL replace `dev_perproc.sql` and
   `prod_perproc.sql`, and should the grants in `dev_perproc_privs.sql`
-  be generated for each table too?
+  be generated for each table too? The grants are answered
+  2026-12-11: the default privileges for `onestop` give `onestopout`
+  `SELECT` on each new table, so none need generating.
 - What will the perproc_summary listing contain: the whole 50-byte
   record, or the 38 bytes of its fields? The layout's line length
   must match. Answered 2026-12-11: 38 bytes, with dates as
